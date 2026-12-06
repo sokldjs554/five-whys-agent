@@ -53,7 +53,7 @@ def in_scope(question: str) -> bool:
 # The reporter (gateway) and the downstream service (orders) play different
 # roles. Only bind the log source when the question identifies both and describes
 # a wait that expired; a general mention of a proxy is not that observation.
-_GATEWAY_KO = re.compile(r"게이트\s*웨이|프록시|관문|앞단")
+_GATEWAY_KO = re.compile(r"게이트\s*웨이|프록시|관문|앞단|중계(?:기|\s*서버)")
 _ORDER_TARGET = re.compile(r"주문|오더|order-service", re.I)
 _EXPIRED_WAIT = re.compile(
     r"타임\s*아웃|시간.{0,5}(?:초과|만료)|(?:기한|제한\s*시간|대기\s*시간).{0,18}(?:지나|지난|지났|넘|안\s*왔|못)|"
@@ -61,9 +61,12 @@ _EXPIRED_WAIT = re.compile(
 )
 
 
+def order_gateway_source(question: str) -> bool:
+    return bool(_GATEWAY_KO.search(question) and _ORDER_TARGET.search(question))
+
+
 def korean_gateway_timeout(question: str) -> bool:
-    return bool(_GATEWAY_KO.search(question) and _ORDER_TARGET.search(question)
-                and _EXPIRED_WAIT.search(question))
+    return bool(order_gateway_source(question) and _EXPIRED_WAIT.search(question))
 
 
 def current_log_query(question):
@@ -154,7 +157,9 @@ def current_evidence(data, question):
     if len(deployments) > 1:
         raise DeskError("conflict")
     deployment = next((r for r in deployments if "customer_ref" in r["description"]), None)
-    if korean_gateway_timeout(question):
+    # Even when the symptom could not be normalized for planning, evidence
+    # from another service cannot establish what the named intermediary saw.
+    if order_gateway_source(question):
         logs = [r for r in logs if r["service"] == "api-gateway"]
     match = next(((r, msg) for r in logs if (msg := log_observation(r))), None)
     if not (deployment and match):

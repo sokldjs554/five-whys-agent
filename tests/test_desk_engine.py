@@ -238,3 +238,14 @@ def test_korean_gateway_witness_requires_gateway_log():
     with pytest.raises(DeskError) as exc:
         current_evidence({"list_change_events": [CHANGE], "search_logs": [LOG]}, question)
     assert exc.value.reason == "insufficient_evidence"
+
+
+def test_named_intermediary_needs_its_own_witness_even_without_timeout_keyword():
+    from fivewhys.desk.evidence import current_evidence, korean_gateway_timeout
+    from fivewhys.desk.mcp_tools import DeskError
+
+    question = "주문 중계 서버의 기록은 어느 배포를 가리키나요?"
+    assert not korean_gateway_timeout(question)
+    with pytest.raises(DeskError) as exc:
+        current_evidence({"list_change_events": [CHANGE], "search_logs": [LOG]}, question)
+    assert exc.value.reason == "insufficient_evidence"
