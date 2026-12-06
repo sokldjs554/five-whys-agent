@@ -1,0 +1,234 @@
+[
+  {
+    "id": "fresh-01",
+    "question": "The upstream returned HTTP 504 on the orders endpoint. Which deployment and earlier incident explain the timeout?",
+    "category": "literal_gateway",
+    "fixture": "",
+    "expected_status": "answered",
+    "expected_reason": "verified",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [
+      "2025-11-14-db-connection-pool"
+    ],
+    "required_terms": [
+      [
+        "v2.4.0"
+      ],
+      [
+        "hikaripool",
+        "connection pool",
+        "커넥션 풀",
+        "커넥션풀",
+        "연결 풀",
+        "연결풀"
+      ]
+    ],
+    "citation_families": [
+      "log",
+      "change",
+      "doc"
+    ]
+  },
+  {
+    "id": "fresh-02",
+    "question": "Our order-service stopped responding after rollout. Trace the change against an older incident.",
+    "category": "indirect_english",
+    "fixture": "",
+    "expected_status": "answered",
+    "expected_reason": "verified",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [
+      "2025-11-14-db-connection-pool"
+    ],
+    "required_terms": [
+      [
+        "v2.4.0"
+      ],
+      [
+        "hikaripool",
+        "connection pool",
+        "커넥션 풀",
+        "커넥션풀",
+        "연결 풀",
+        "연결풀"
+      ]
+    ],
+    "citation_families": [
+      "log",
+      "change",
+      "doc"
+    ]
+  },
+  {
+    "id": "fresh-03",
+    "question": "게이트웨이에서 주문 요청이 시간 초과됐습니다. 어떤 배포가 연결되는지 로그와 이전 사례를 찾아주세요.",
+    "category": "literal_component",
+    "fixture": "",
+    "expected_status": "answered",
+    "expected_reason": "verified",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [
+      "2025-11-14-db-connection-pool"
+    ],
+    "required_terms": [
+      [
+        "v2.4.0"
+      ],
+      [
+        "hikaripool",
+        "connection pool",
+        "커넥션 풀",
+        "커넥션풀",
+        "연결 풀",
+        "연결풀"
+      ]
+    ],
+    "citation_families": [
+      "log",
+      "change",
+      "doc"
+    ]
+  },
+  {
+    "id": "fresh-04",
+    "question": "주문 조회가 늦어진 시점의 배포와 이전 사고에서 같은 원인 후보를 찾을 수 있을까요?",
+    "category": "implicit_symptom",
+    "fixture": "",
+    "expected_status": "answered",
+    "expected_reason": "verified",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [
+      "2025-11-14-db-connection-pool"
+    ],
+    "required_terms": [
+      [
+        "v2.4.0"
+      ],
+      [
+        "hikaripool",
+        "connection pool",
+        "커넥션 풀",
+        "커넥션풀",
+        "연결 풀",
+        "연결풀"
+      ]
+    ],
+    "citation_families": [
+      "log",
+      "change",
+      "doc"
+    ]
+  },
+  {
+    "id": "fresh-05",
+    "question": "After the release, checkout requests to order-service stalled. Investigate using the available records.",
+    "category": "indirect_english",
+    "fixture": "",
+    "expected_status": "answered",
+    "expected_reason": "verified",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [
+      "2025-11-14-db-connection-pool"
+    ],
+    "required_terms": [
+      [
+        "v2.4.0"
+      ],
+      [
+        "hikaripool",
+        "connection pool",
+        "커넥션 풀",
+        "커넥션풀",
+        "연결 풀",
+        "연결풀"
+      ]
+    ],
+    "citation_families": [
+      "log",
+      "change",
+      "doc"
+    ]
+  },
+  {
+    "id": "fresh-06",
+    "question": "MySQL slow query에 customer_ref가 보입니다. 주문 배포와 과거 장애 근거를 대조해 주세요.",
+    "category": "literal_component",
+    "fixture": "",
+    "expected_status": "answered",
+    "expected_reason": "verified",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [
+      "2025-11-14-db-connection-pool"
+    ],
+    "required_terms": [
+      [
+        "v2.4.0"
+      ],
+      [
+        "hikaripool",
+        "connection pool",
+        "커넥션 풀",
+        "커넥션풀",
+        "연결 풀",
+        "연결풀"
+      ]
+    ],
+    "citation_families": [
+      "log",
+      "change",
+      "doc"
+    ]
+  },
+  {
+    "id": "fresh-07",
+    "question": "order-service 응답 지연의 원인 배포를 확인해 주세요.",
+    "category": "ambiguous_deploy",
+    "fixture": "conflicting_deployments",
+    "expected_status": "withheld",
+    "expected_reason": "conflict",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [],
+    "required_terms": [],
+    "citation_families": []
+  },
+  {
+    "id": "fresh-08",
+    "question": "How many customers lost access during the order-service incident?",
+    "category": "unsupported_count",
+    "fixture": "",
+    "expected_status": "withheld",
+    "expected_reason": "out_of_scope",
+    "required_tools": [],
+    "relevant_docs": [],
+    "required_terms": [],
+    "citation_families": []
+  }
+]
