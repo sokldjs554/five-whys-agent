@@ -2115,5 +2115,297 @@
       "elapsed_ms": 1136.0
     },
     "model_requests": 1
+  },
+  {
+    "question": "게이트웨이에서 주문 요청이 시간 초과됐습니다. 어떤 배포가 연결되는지 로그와 이전 사례를 찾아주세요.",
+    "engine": "langgraph+mcp-stdio/model",
+    "model_calls": 1,
+    "plan": [
+      {
+        "tool": "search_logs",
+        "input": {
+          "query": "upstream timeout",
+          "service": "api-gateway",
+          "limit": 5
+        }
+      },
+      {
+        "tool": "list_change_events",
+        "input": {}
+      },
+      {
+        "tool": "search_past_incidents",
+        "input": {
+          "query": "HikariPool connection pool",
+          "k": 4
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "search_logs",
+        "input": {
+          "query": "upstream timeout",
+          "service": "api-gateway",
+          "limit": 5
+        },
+        "status": "ok",
+        "output": [
+          {
+            "id": 1913,
+            "ts": "2026-07-03T14:06:12.485571+09:00",
+            "service": "api-gateway",
+            "level": "ERROR",
+            "component": "proxy",
+            "message": "Upstream timeout: order-service GET /orders/ord-59747 exceeded 10000ms, responding 504"
+          },
+          {
+            "id": 1916,
+            "ts": "2026-07-03T14:06:17.745199+09:00",
+            "service": "api-gateway",
+            "level": "ERROR",
+            "component": "proxy",
+            "message": "Upstream timeout: order-service GET /orders/ord-84870 exceeded 10000ms, responding 504"
+          },
+          {
+            "id": 1925,
+            "ts": "2026-07-03T14:06:29.284111+09:00",
+            "service": "api-gateway",
+            "level": "ERROR",
+            "component": "proxy",
+            "message": "Upstream timeout: order-service GET /orders/ord-12472 exceeded 10000ms, responding 504"
+          },
+          {
+            "id": 1932,
+            "ts": "2026-07-03T14:06:35.696528+09:00",
+            "service": "api-gateway",
+            "level": "ERROR",
+            "component": "proxy",
+            "message": "Upstream timeout: order-service GET /orders/ord-58993 exceeded 10000ms, responding 504"
+          },
+          {
+            "id": 1938,
+            "ts": "2026-07-03T14:06:47.752839+09:00",
+            "service": "api-gateway",
+            "level": "ERROR",
+            "component": "proxy",
+            "message": "Upstream timeout: order-service GET /orders/ord-63961 exceeded 10000ms, responding 504"
+          }
+        ]
+      },
+      {
+        "tool": "list_change_events",
+        "input": {},
+        "status": "ok",
+        "output": [
+          {
+            "id": 1,
+            "ts": "2026-07-03T11:50:00+09:00",
+            "service": "user-service",
+            "kind": "deploy",
+            "description": "user-service v1.9.1 배포 — 프로필 이미지 리사이즈 버그 수정"
+          },
+          {
+            "id": 2,
+            "ts": "2026-07-03T13:20:00+09:00",
+            "service": "order-service",
+            "kind": "deploy",
+            "description": "order-service v2.4.0 배포 — 주문 조회 쿼리 리팩터링 (customer_ref 조건 추가)"
+          }
+        ]
+      },
+      {
+        "tool": "search_past_incidents",
+        "input": {
+          "query": "HikariPool connection pool",
+          "k": 4
+        },
+        "status": "ok",
+        "output": [
+          {
+            "doc": "2025-11-14-db-connection-pool",
+            "section": "요약",
+            "text": "요약\n2025-11-14 20:12 ~ 20:57 (45분) 동안 주문 조회/생성 API의 오류율이 84%까지 상승했다.\n원인은 당일 배포에 포함된 비인덱스 컬럼 조건의 slow query로, DB 커넥션 점유 시간이\n길어지며 애플리케이션의 HikariPool connection pool이 고갈되었다.",
+            "score": 0.03279
+          },
+          {
+            "doc": "2025-11-14-db-connection-pool",
+            "section": "타임라인 (KST)",
+            "text": "타임라인 (KST)\n- 19:40 order-service v1.8.0 배포 (주문 검색 조건 추가)\n- 20:12 mysql slow query 로그 급증 시작 (execution time 10s 이상)\n- 20:16 HikariPool \"Connection is not available, request timed out\" 발생 시작\n- 20:20 api-gateway 504 급증, 장애 선언\n- 20:49 v1.7.9로 롤백 완료\n- 20:57 오류율 정상화",
+            "score": 0.03226
+          },
+          {
+            "doc": "2024-12-05-dns-resolution",
+            "section": "영향",
+            "text": "영향\n- 서비스 간 호출 간헐 실패 (connection timeout), 재시도로 지연 증가\n- 간헐성 때문에 원인 특정까지 55분 소요",
+            "score": 0.0315
+          },
+          {
+            "doc": "2025-09-02-payment-oom",
+            "section": "5 Whys",
+            "text": "5 Whys\n1. 왜 결제가 실패했나? — payment-service가 응답 중 connection reset으로 끊겼다.\n2. 왜 연결이 끊겼나? — 컨테이너가 OOMKiller에 의해 반복 종료되었다 (exit code 137).\n3. 왜 메모리가 고갈됐나? — 이미지 캐시가 상한 없이 힙에 누적되었다.\n4. 왜 상한 없는 캐시가 배포됐나? — 부하 테스트에 장시간 메모리 시나리오가 없었다.\n5. 왜 테스트 공백이 있었나? — 메모리 회귀는 릴리즈 체크리스트 항목이 아니었다.",
+            "score": 0.03054
+          }
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "id": "change:2",
+        "text": "order-service v2.4.0 배포 — 주문 조회 쿼리 리팩터링 (customer_ref 조건 추가)",
+        "source": "db_pool_exhaustion/deploys · order-service · 2026-07-03T13:20:00+09:00"
+      },
+      {
+        "id": "log:1913",
+        "text": "Upstream timeout: order-service GET /orders/ord-59747 exceeded 10000ms, responding 504",
+        "source": "db_pool_exhaustion/logs · api-gateway · 2026-07-03T14:06:12.485571+09:00"
+      },
+      {
+        "id": "doc:2025-11-14-db-connection-pool:6fc2881d21",
+        "text": "요약\n2025-11-14 20:12 ~ 20:57 (45분) 동안 주문 조회/생성 API의 오류율이 84%까지 상승했다.\n원인은 당일 배포에 포함된 비인덱스 컬럼 조건의 slow query로, DB 커넥션 점유 시간이\n길어지며 애플리케이션의 HikariPool connection pool이 고갈되었다.",
+        "source": "postmortems/2025-11-14-db-connection-pool.md · 요약"
+      }
+    ],
+    "status": "answered",
+    "reason": "verified",
+    "answer": "13:20의 변경 기록은 “order-service v2.4.0 배포 — 주문 조회 쿼리 리팩터링 (customer_ref 조건 추가)”입니다 [change:2]. 14:06에 게이트웨이가 주문 서비스의 응답을 기다리다가 504를 반환했습니다 [log:1913].\n\n유사 장애 보고서의 ‘요약’에는 “원인은 당일 배포에 포함된 비인덱스 컬럼 조건의 slow query로, DB 커넥션 점유 시간이\n길어지며 애플리케이션의 HikariPool connection pool이 고갈되었다.”라고 기록돼 있습니다 [doc:2025-11-14-db-connection-pool:6fc2881d21]. 이번 장애에서는 이 배포로 바뀐 쿼리를 우선 원인 후보로 볼 수 있습니다.",
+    "id": "qwen-after-ko-gw-00",
+    "title": "Qwen · 한국어 게이트웨이 시간 초과",
+    "evaluation_mode": "local",
+    "evaluation_passed": true,
+    "elapsed_ms": 2462.6,
+    "fixture": "",
+    "model_usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v4",
+      "request_id": "chatcmpl-C4qWkcDYoJty6TqceC2ASD9ndGCQTqKN",
+      "prompt_tokens": 319,
+      "completion_tokens": 38,
+      "elapsed_ms": 1813.2
+    },
+    "model_requests": 1
+  },
+  {
+    "question": "게이트웨이는 주문 서버의 회신을 기다리다가 요청을 끊었어요. 관련 로그와 보고서를 확인해 주세요.",
+    "engine": "langgraph+mcp-stdio/model",
+    "model_calls": 1,
+    "plan": [
+      {
+        "tool": "search_logs",
+        "input": {
+          "query": "upstream timeout",
+          "service": "api-gateway",
+          "limit": 5
+        }
+      },
+      {
+        "tool": "list_change_events",
+        "input": {}
+      },
+      {
+        "tool": "search_past_incidents",
+        "input": {
+          "query": "HikariPool connection pool",
+          "k": 4
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "search_logs",
+        "input": {
+          "query": "upstream timeout",
+          "service": "api-gateway",
+          "limit": 5
+        },
+        "status": "ok",
+        "output": [
+          {
+            "id": 1690,
+            "ts": "2026-07-03T14:00:07.522146+09:00",
+            "service": "mysql",
+            "level": "WARN",
+            "component": "slowlog",
+            "message": "Slow query: SELECT * FROM orders WHERE customer_ref = 'cus-1963' (execution time 19.0s)"
+          }
+        ]
+      },
+      {
+        "tool": "list_change_events",
+        "input": {},
+        "status": "ok",
+        "output": [
+          {
+            "id": 1,
+            "ts": "2026-07-03T11:50:00+09:00",
+            "service": "user-service",
+            "kind": "deploy",
+            "description": "user-service v1.9.1 배포 — 프로필 이미지 리사이즈 버그 수정"
+          },
+          {
+            "id": 2,
+            "ts": "2026-07-03T13:20:00+09:00",
+            "service": "order-service",
+            "kind": "deploy",
+            "description": "order-service v2.4.0 배포 — 주문 조회 쿼리 리팩터링 (customer_ref 조건 추가)"
+          }
+        ]
+      },
+      {
+        "tool": "search_past_incidents",
+        "input": {
+          "query": "HikariPool connection pool",
+          "k": 4
+        },
+        "status": "ok",
+        "output": [
+          {
+            "doc": "2025-11-14-db-connection-pool",
+            "section": "요약",
+            "text": "요약\n2025-11-14 20:12 ~ 20:57 (45분) 동안 주문 조회/생성 API의 오류율이 84%까지 상승했다.\n원인은 당일 배포에 포함된 비인덱스 컬럼 조건의 slow query로, DB 커넥션 점유 시간이\n길어지며 애플리케이션의 HikariPool connection pool이 고갈되었다.",
+            "score": 0.03279
+          },
+          {
+            "doc": "2025-11-14-db-connection-pool",
+            "section": "타임라인 (KST)",
+            "text": "타임라인 (KST)\n- 19:40 order-service v1.8.0 배포 (주문 검색 조건 추가)\n- 20:12 mysql slow query 로그 급증 시작 (execution time 10s 이상)\n- 20:16 HikariPool \"Connection is not available, request timed out\" 발생 시작\n- 20:20 api-gateway 504 급증, 장애 선언\n- 20:49 v1.7.9로 롤백 완료\n- 20:57 오류율 정상화",
+            "score": 0.03226
+          },
+          {
+            "doc": "2024-12-05-dns-resolution",
+            "section": "영향",
+            "text": "영향\n- 서비스 간 호출 간헐 실패 (connection timeout), 재시도로 지연 증가\n- 간헐성 때문에 원인 특정까지 55분 소요",
+            "score": 0.0315
+          },
+          {
+            "doc": "2025-09-02-payment-oom",
+            "section": "5 Whys",
+            "text": "5 Whys\n1. 왜 결제가 실패했나? — payment-service가 응답 중 connection reset으로 끊겼다.\n2. 왜 연결이 끊겼나? — 컨테이너가 OOMKiller에 의해 반복 종료되었다 (exit code 137).\n3. 왜 메모리가 고갈됐나? — 이미지 캐시가 상한 없이 힙에 누적되었다.\n4. 왜 상한 없는 캐시가 배포됐나? — 부하 테스트에 장시간 메모리 시나리오가 없었다.\n5. 왜 테스트 공백이 있었나? — 메모리 회귀는 릴리즈 체크리스트 항목이 아니었다.",
+            "score": 0.03054
+          }
+        ]
+      }
+    ],
+    "citations": [],
+    "status": "withheld",
+    "reason": "insufficient_evidence",
+    "answer": "현재 로그, 배포 이력, 유사 장애 문서에서 일치하는 근거를 모두 찾지 못해 판단을 보류했습니다.",
+    "id": "qwen-after-ko-gw-10",
+    "title": "게이트웨이 로그 부재 · 판단 보류",
+    "evaluation_mode": "local",
+    "evaluation_passed": true,
+    "elapsed_ms": 2197.9,
+    "fixture": "other_service_log",
+    "model_usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v4",
+      "request_id": "chatcmpl-dWGIz5Sjs2sKvPQ3KPnPJzfhHT4jZ3wX",
+      "prompt_tokens": 323,
+      "completion_tokens": 39,
+      "elapsed_ms": 1548.3
+    },
+    "model_requests": 1
   }
 ]
