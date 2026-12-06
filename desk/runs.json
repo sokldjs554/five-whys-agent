@@ -2273,16 +2273,16 @@
     "title": "Qwen · 한국어 게이트웨이 시간 초과",
     "evaluation_mode": "local",
     "evaluation_passed": true,
-    "elapsed_ms": 2462.6,
+    "elapsed_ms": 2143.0,
     "fixture": "",
     "model_usage": {
       "model": "qwen2.5-1.5b-instruct",
       "backend": "llama.cpp",
       "planner_version": "v4",
-      "request_id": "chatcmpl-C4qWkcDYoJty6TqceC2ASD9ndGCQTqKN",
+      "request_id": "chatcmpl-Tl4SMQLkfoSVTY0xVizviqLaI4MZWrOo",
       "prompt_tokens": 319,
       "completion_tokens": 38,
-      "elapsed_ms": 1813.2
+      "elapsed_ms": 1584.2
     },
     "model_requests": 1
   },
@@ -2395,16 +2395,16 @@
     "title": "게이트웨이 로그 부재 · 판단 보류",
     "evaluation_mode": "local",
     "evaluation_passed": true,
-    "elapsed_ms": 2197.9,
+    "elapsed_ms": 2161.4,
     "fixture": "other_service_log",
     "model_usage": {
       "model": "qwen2.5-1.5b-instruct",
       "backend": "llama.cpp",
       "planner_version": "v4",
-      "request_id": "chatcmpl-dWGIz5Sjs2sKvPQ3KPnPJzfhHT4jZ3wX",
+      "request_id": "chatcmpl-bYgbmn5rVedju3Wn0PoVMWQvbCjLkorX",
       "prompt_tokens": 323,
       "completion_tokens": 39,
-      "elapsed_ms": 1548.3
+      "elapsed_ms": 1604.0
     },
     "model_requests": 1
   }
