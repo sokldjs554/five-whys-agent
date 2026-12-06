@@ -1,0 +1,51 @@
+{
+  "victim": {
+    "id": "5c3651a96b9748ea9c2fc96fe0f1e7a6",
+    "question": "주문 장애 원인을 현재 로그와 배포 기록, 과거 커넥션 풀 보고서로 설명해 주세요.",
+    "engine": "local",
+    "status": "failed",
+    "created_at": 1796538795.6321704,
+    "started_at": 1796538795.6344757,
+    "finished_at": 1796538991.6057897,
+    "error": "WorkerExpired"
+  },
+  "control": {
+    "id": "49c13bc406b04331bf092d400ced55e4",
+    "question": "주문 장애 원인을 현재 로그와 배포 기록, 과거 커넥션 풀 보고서로 설명해 주세요.",
+    "engine": "rules",
+    "status": "completed",
+    "created_at": 1796538800.7237089,
+    "started_at": 1796538801.144142,
+    "finished_at": 1796538802.20841,
+    "error": null
+  },
+  "manual_retry": {
+    "id": "40cbd3239b66413094c88b4703394750",
+    "question": "주문 장애 원인을 현재 로그와 배포 기록, 과거 커넥션 풀 보고서로 설명해 주세요.",
+    "engine": "local",
+    "status": "completed",
+    "created_at": 1796538991.6642118,
+    "started_at": 1796538991.6660953,
+    "finished_at": 1796538993.7721596,
+    "error": null
+  },
+  "states": {
+    "5c3651a96b9748ea9c2fc96fe0f1e7a6": [
+      "running",
+      "failed"
+    ],
+    "49c13bc406b04331bf092d400ced55e4": [
+      "running",
+      "completed"
+    ],
+    "40cbd3239b66413094c88b4703394750": [
+      "running",
+      "completed"
+    ]
+  },
+  "real_model_response_ids": [
+    "chatcmpl-v1h7EIdZ87l3FGN8dTQKqCuR5e3kDhmQ",
+    "chatcmpl-wGvPM4x2hfcKrlXBpuILc73wtHBNkY6W"
+  ],
+  "seconds_until_failure": 195.97131395339966
+}

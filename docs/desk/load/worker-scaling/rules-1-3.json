@@ -1,0 +1,620 @@
+{
+ "workers": 1,
+ "engine": "rules",
+ "repeat": 3,
+ "stages": [
+  {
+   "rps": 0.5,
+   "posts": [
+    {
+     "i": 0,
+     "start": 1796539187619,
+     "status": 202,
+     "id": "1f04af0de6a54849a9fcbb5c5a9e8738"
+    },
+    {
+     "i": 1,
+     "start": 1796539189620,
+     "status": 202,
+     "id": "0bc7a8d3c530440987f9f9be7508ed16"
+    },
+    {
+     "i": 2,
+     "start": 1796539191621,
+     "status": 202,
+     "id": "c4717a2eb78f454295cefafcc2040e2b"
+    },
+    {
+     "i": 3,
+     "start": 1796539193622,
+     "status": 202,
+     "id": "4022f2419dba444db6bc8364440d06c0"
+    },
+    {
+     "i": 4,
+     "start": 1796539195620,
+     "status": 202,
+     "id": "7b1a893395234818ab40c8668c503707"
+    },
+    {
+     "i": 5,
+     "start": 1796539197621,
+     "status": 202,
+     "id": "5daedd8c14194b7ebd27bbcb592b6915"
+    },
+    {
+     "i": 6,
+     "start": 1796539199622,
+     "status": 202,
+     "id": "a9dd4646c71842a6a12493c2fac94466"
+    },
+    {
+     "i": 7,
+     "start": 1796539201621,
+     "status": 202,
+     "id": "566bd4d35c834dd9bbce972132a3e669"
+    }
+   ],
+   "jobs": [
+    {
+     "id": "1f04af0de6a54849a9fcbb5c5a9e8738",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 3.5710639999706473,
+     "start": 1796539187.6242445,
+     "end": 1796539188.7802434,
+     "queued_s": 0.002359628677368164,
+     "total_s": 1.1612434387207031,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "0bc7a8d3c530440987f9f9be7508ed16",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 2.0855120000078387,
+     "start": 1796539189.6251523,
+     "end": 1796539190.262536,
+     "queued_s": 0.0023431777954101562,
+     "total_s": 0.6425361633300781,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "c4717a2eb78f454295cefafcc2040e2b",
+     "case": "dev-03",
+     "states": [
+      "running",
+      "withheld"
+     ],
+     "reason": "out_of_scope",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.7358669999794074,
+     "start": 1796539191.6275132,
+     "end": 1796539191.6294215,
+     "queued_s": 0.0022783279418945312,
+     "total_s": 0.00842142105102539,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "4022f2419dba444db6bc8364440d06c0",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 2.272933999961424,
+     "start": 1796539193.631949,
+     "end": 1796539194.2466333,
+     "queued_s": 0.002294301986694336,
+     "total_s": 0.6246333122253418,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "7b1a893395234818ab40c8668c503707",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 2.7627040000197667,
+     "start": 1796539195.62702,
+     "end": 1796539196.202621,
+     "queued_s": 0.0022835731506347656,
+     "total_s": 0.5826210975646973,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "5daedd8c14194b7ebd27bbcb592b6915",
+     "case": "dev-03",
+     "states": [
+      "running",
+      "withheld"
+     ],
+     "reason": "out_of_scope",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.3087860000950968,
+     "start": 1796539197.6276424,
+     "end": 1796539197.629648,
+     "queued_s": 0.0026977062225341797,
+     "total_s": 0.008647918701171875,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "a9dd4646c71842a6a12493c2fac94466",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.827916000024743,
+     "start": 1796539199.6311343,
+     "end": 1796539200.1971226,
+     "queued_s": 0.002640247344970703,
+     "total_s": 0.575122594833374,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "566bd4d35c834dd9bbce972132a3e669",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.7052410000815144,
+     "start": 1796539201.627365,
+     "end": 1796539202.2084677,
+     "queued_s": 0.002353191375732422,
+     "total_s": 0.5874676704406738,
+     "calls": 0,
+     "usage": null
+    }
+   ],
+   "completed_per_min": 32.90044625121152,
+   "quality_per_min": 32.90044625121152,
+   "queue_p95": 0.0026977062225341797,
+   "completion_p95": 1.1612434387207031
+  },
+  {
+   "rps": 1.0,
+   "posts": [
+    {
+     "i": 0,
+     "start": 1796539203925,
+     "status": 202,
+     "id": "172bee703d4249fe86f8137197b5622b"
+    },
+    {
+     "i": 1,
+     "start": 1796539204926,
+     "status": 202,
+     "id": "8a08c832c715402f88561c7b14ccbd81"
+    },
+    {
+     "i": 2,
+     "start": 1796539205926,
+     "status": 202,
+     "id": "a4b53848578845fd9788f77992ed53d4"
+    },
+    {
+     "i": 3,
+     "start": 1796539206926,
+     "status": 202,
+     "id": "75155f1a5b3d4eea8fc6d2b5a995c072"
+    },
+    {
+     "i": 4,
+     "start": 1796539207926,
+     "status": 202,
+     "id": "7cc29793756b40838a1be47e1319f3cc"
+    },
+    {
+     "i": 5,
+     "start": 1796539208926,
+     "status": 202,
+     "id": "48a466e09b3747e3ab95526293d84733"
+    },
+    {
+     "i": 6,
+     "start": 1796539209927,
+     "status": 202,
+     "id": "0fbc8c8b5beb435da2b034fe036a6127"
+    },
+    {
+     "i": 7,
+     "start": 1796539210926,
+     "status": 202,
+     "id": "fa6981ff85b6416484b0bde8c9928d3b"
+    }
+   ],
+   "jobs": [
+    {
+     "id": "172bee703d4249fe86f8137197b5622b",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 2.571321999994325,
+     "start": 1796539203.9303088,
+     "end": 1796539204.5272386,
+     "queued_s": 0.002521038055419922,
+     "total_s": 0.602238655090332,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "8a08c832c715402f88561c7b14ccbd81",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.53920200000357,
+     "start": 1796539204.9307458,
+     "end": 1796539205.5717673,
+     "queued_s": 0.0023245811462402344,
+     "total_s": 0.6457672119140625,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "a4b53848578845fd9788f77992ed53d4",
+     "case": "dev-03",
+     "states": [
+      "running",
+      "withheld"
+     ],
+     "reason": "out_of_scope",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.0605129999703422,
+     "start": 1796539205.9315662,
+     "end": 1796539205.9344394,
+     "queued_s": 0.003049135208129883,
+     "total_s": 0.008439302444458008,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "75155f1a5b3d4eea8fc6d2b5a995c072",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.3317109999206878,
+     "start": 1796539206.930504,
+     "end": 1796539207.5162668,
+     "queued_s": 0.0025463104248046875,
+     "total_s": 0.5902667045593262,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "7cc29793756b40838a1be47e1319f3cc",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.3669429999936256,
+     "start": 1796539207.9326406,
+     "end": 1796539208.555003,
+     "queued_s": 0.0048220157623291016,
+     "total_s": 0.6290028095245361,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "48a466e09b3747e3ab95526293d84733",
+     "case": "dev-03",
+     "states": [
+      "running",
+      "withheld"
+     ],
+     "reason": "out_of_scope",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 0.9929519999332115,
+     "start": 1796539208.932773,
+     "end": 1796539208.9352245,
+     "queued_s": 0.0029876232147216797,
+     "total_s": 0.009224414825439453,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "0fbc8c8b5beb435da2b034fe036a6127",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.349015999949188,
+     "start": 1796539209.937643,
+     "end": 1796539210.5419362,
+     "queued_s": 0.0026531219482421875,
+     "total_s": 0.614936113357544,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "fa6981ff85b6416484b0bde8c9928d3b",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.4501080000854927,
+     "start": 1796539210.9311357,
+     "end": 1796539211.5547967,
+     "queued_s": 0.002398967742919922,
+     "total_s": 0.6287965774536133,
+     "calls": 0,
+     "usage": null
+    }
+   ],
+   "completed_per_min": 62.91124339788712,
+   "quality_per_min": 62.91124339788712,
+   "queue_p95": 0.0048220157623291016,
+   "completion_p95": 0.6457672119140625
+  },
+  {
+   "rps": 4.0,
+   "posts": [
+    {
+     "i": 0,
+     "start": 1796539212223,
+     "status": 202,
+     "id": "e53f6cfd1fd6465d801ded9cc4896218"
+    },
+    {
+     "i": 1,
+     "start": 1796539212474,
+     "status": 202,
+     "id": "0e5729e68f934d2893e47c1db6ca12ea"
+    },
+    {
+     "i": 2,
+     "start": 1796539212724,
+     "status": 202,
+     "id": "3e4f35445332430586e13ff8bfa63540"
+    },
+    {
+     "i": 3,
+     "start": 1796539212974,
+     "status": 202,
+     "id": "95e697e6c38148a48e0972f94b33eaed"
+    },
+    {
+     "i": 4,
+     "start": 1796539213225,
+     "status": 202,
+     "id": "f01e8eb0f03844be86381bb36e32bf33"
+    },
+    {
+     "i": 5,
+     "start": 1796539213474,
+     "status": 202,
+     "id": "f49aebf310f04a388929e33e458d95d9"
+    },
+    {
+     "i": 6,
+     "start": 1796539213724,
+     "status": 202,
+     "id": "59a2c7e1dfb640c7b11f3e1db98c8adf"
+    },
+    {
+     "i": 7,
+     "start": 1796539213974,
+     "status": 202,
+     "id": "b9444b7e33534ce8a0be673ba221a026"
+    }
+   ],
+   "jobs": [
+    {
+     "id": "e53f6cfd1fd6465d801ded9cc4896218",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 2.7041109999572654,
+     "start": 1796539212.2273242,
+     "end": 1796539212.8709342,
+     "queued_s": 0.0022161006927490234,
+     "total_s": 0.6479341983795166,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "0e5729e68f934d2893e47c1db6ca12ea",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.5084259999866845,
+     "start": 1796539212.8739362,
+     "end": 1796539213.434943,
+     "queued_s": 0.39809417724609375,
+     "total_s": 0.9609429836273193,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "3e4f35445332430586e13ff8bfa63540",
+     "case": "dev-03",
+     "states": [
+      "running",
+      "withheld"
+     ],
+     "reason": "out_of_scope",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.0251290000269364,
+     "start": 1796539213.4374921,
+     "end": 1796539213.4393709,
+     "queued_s": 0.711097002029419,
+     "total_s": 0.7153708934783936,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "95e697e6c38148a48e0972f94b33eaed",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.25302300000385,
+     "start": 1796539213.4412162,
+     "end": 1796539214.0260324,
+     "queued_s": 0.4653599262237549,
+     "total_s": 1.052032470703125,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "f01e8eb0f03844be86381bb36e32bf33",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 2.520616999959202,
+     "start": 1796539214.0287113,
+     "end": 1796539214.6219935,
+     "queued_s": 0.801241397857666,
+     "total_s": 1.396993637084961,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "f49aebf310f04a388929e33e458d95d9",
+     "case": "dev-03",
+     "states": [
+      "running",
+      "withheld"
+     ],
+     "reason": "out_of_scope",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.2016749999474996,
+     "start": 1796539214.6241162,
+     "end": 1796539214.6250322,
+     "queued_s": 1.147892713546753,
+     "total_s": 1.1510322093963623,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "59a2c7e1dfb640c7b11f3e1db98c8adf",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 2.5160489999507263,
+     "start": 1796539214.6255507,
+     "end": 1796539215.1728294,
+     "queued_s": 0.8990540504455566,
+     "total_s": 1.4488294124603271,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "b9444b7e33534ce8a0be673ba221a026",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 3.243321000013566,
+     "start": 1796539215.1740947,
+     "end": 1796539215.8033192,
+     "queued_s": 1.1980476379394531,
+     "total_s": 1.8293192386627197,
+     "calls": 0,
+     "usage": null
+    }
+   ],
+   "completed_per_min": 134.06625993952034,
+   "quality_per_min": 134.06625993952034,
+   "queue_p95": 1.1980476379394531,
+   "completion_p95": 1.8293192386627197
+  }
+ ],
+ "db_ids_verified": 24,
+ "python": "3.12.14",
+ "cpu_quota": "400000 100000",
+ "memory_limit": "17179869184"
+}

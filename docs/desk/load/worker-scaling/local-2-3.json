@@ -1,0 +1,764 @@
+{
+ "workers": 2,
+ "engine": "local",
+ "repeat": 3,
+ "stages": [
+  {
+   "rps": 0.5,
+   "posts": [
+    {
+     "i": 0,
+     "start": 1796539321873,
+     "status": 202,
+     "id": "f5ded2b35c9c405c979367314ee3d72f"
+    },
+    {
+     "i": 1,
+     "start": 1796539323873,
+     "status": 202,
+     "id": "35e18a2b64c745be83723362283b2ca6"
+    },
+    {
+     "i": 2,
+     "start": 1796539325874,
+     "status": 202,
+     "id": "f70ff45f13a041d4892289dfcc42a4ff"
+    },
+    {
+     "i": 3,
+     "start": 1796539327873,
+     "status": 202,
+     "id": "06ec7b29999843baa6fcc5f46faa543d"
+    },
+    {
+     "i": 4,
+     "start": 1796539329874,
+     "status": 202,
+     "id": "74cfed37c26a4965b6ad201b11c5a50f"
+    },
+    {
+     "i": 5,
+     "start": 1796539331874,
+     "status": 202,
+     "id": "29a4e3bccc94414382aee401c3fd8636"
+    },
+    {
+     "i": 6,
+     "start": 1796539333874,
+     "status": 202,
+     "id": "d2d16e331f864962ae99284cd0f40da2"
+    },
+    {
+     "i": 7,
+     "start": 1796539335874,
+     "status": 202,
+     "id": "d5248f54976c41f19f097418acd3e9a9"
+    }
+   ],
+   "jobs": [
+    {
+     "id": "f5ded2b35c9c405c979367314ee3d72f",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 3.383251999935055,
+     "start": 1796539321.8782127,
+     "end": 1796539324.4754014,
+     "queued_s": 0.0023174285888671875,
+     "total_s": 2.6024014949798584,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-0rTRuDv9QZvKQyvrKS9tK6mBrKhl4vmd",
+      "prompt_tokens": 320,
+      "completion_tokens": 41,
+      "elapsed_ms": 1434.2
+     }
+    },
+    {
+     "id": "35e18a2b64c745be83723362283b2ca6",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.9943849999890517,
+     "start": 1796539323.884825,
+     "end": 1796539326.5333183,
+     "queued_s": 0.008110523223876953,
+     "total_s": 2.660318374633789,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-aPLIgC74XLzE0lzrFiwadhDIrQu5bB0U",
+      "prompt_tokens": 306,
+      "completion_tokens": 35,
+      "elapsed_ms": 1194.4
+     }
+    },
+    {
+     "id": "f70ff45f13a041d4892289dfcc42a4ff",
+     "case": "dev-03",
+     "states": [
+      "running",
+      "withheld"
+     ],
+     "reason": "out_of_scope",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.414454999917325,
+     "start": 1796539325.8870418,
+     "end": 1796539325.8908355,
+     "queued_s": 0.010212421417236328,
+     "total_s": 0.016835451126098633,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "06ec7b29999843baa6fcc5f46faa543d",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.3675540000122055,
+     "start": 1796539327.8778841,
+     "end": 1796539329.89153,
+     "queued_s": 0.002218961715698242,
+     "total_s": 2.0185301303863525,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-6W1ftfRiBrDuljPN1cmQ9eNJuNyLFppw",
+      "prompt_tokens": 320,
+      "completion_tokens": 41,
+      "elapsed_ms": 1378.4
+     }
+    },
+    {
+     "id": "74cfed37c26a4965b6ad201b11c5a50f",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.6320520001045224,
+     "start": 1796539329.8792334,
+     "end": 1796539331.7836988,
+     "queued_s": 0.002637147903442383,
+     "total_s": 1.909698724746704,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-rKGEAV7MKPZ643eItk1bCLxMYPFmuDsh",
+      "prompt_tokens": 306,
+      "completion_tokens": 35,
+      "elapsed_ms": 1289.7
+     }
+    },
+    {
+     "id": "29a4e3bccc94414382aee401c3fd8636",
+     "case": "dev-03",
+     "states": [
+      "running",
+      "withheld"
+     ],
+     "reason": "out_of_scope",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.1528820000421547,
+     "start": 1796539331.8785331,
+     "end": 1796539331.880272,
+     "queued_s": 0.0021820068359375,
+     "total_s": 0.006271839141845703,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "d2d16e331f864962ae99284cd0f40da2",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 2.7525949999471777,
+     "start": 1796539333.8791287,
+     "end": 1796539335.8625958,
+     "queued_s": 0.002035856246948242,
+     "total_s": 1.988595724105835,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-UHjVc7PSJI8u5htc6DahAfBPkQuRwo7L",
+      "prompt_tokens": 320,
+      "completion_tokens": 41,
+      "elapsed_ms": 1432.1
+     }
+    },
+    {
+     "id": "d5248f54976c41f19f097418acd3e9a9",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.4303789999985383,
+     "start": 1796539335.8794332,
+     "end": 1796539337.6376324,
+     "queued_s": 0.0032012462615966797,
+     "total_s": 1.7636322975158691,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-6EERbV7ZYh4g5ZPDYuHKwqp5pGPwq4lj",
+      "prompt_tokens": 306,
+      "completion_tokens": 35,
+      "elapsed_ms": 1213.6
+     }
+    }
+   ],
+   "completed_per_min": 30.44790299505634,
+   "quality_per_min": 30.44790299505634,
+   "queue_p95": 0.010212421417236328,
+   "completion_p95": 2.660318374633789
+  },
+  {
+   "rps": 1.0,
+   "posts": [
+    {
+     "i": 0,
+     "start": 1796539338169,
+     "status": 202,
+     "id": "2f3b23a295ec49b0a5b99ee7824420ee"
+    },
+    {
+     "i": 1,
+     "start": 1796539339169,
+     "status": 202,
+     "id": "32168778ef38436f93b46108446ed324"
+    },
+    {
+     "i": 2,
+     "start": 1796539340172,
+     "status": 202,
+     "id": "9082945d69d9445b93b688e431600ae1"
+    },
+    {
+     "i": 3,
+     "start": 1796539341170,
+     "status": 202,
+     "id": "e2f5d752cc114e9298136e079070536e"
+    },
+    {
+     "i": 4,
+     "start": 1796539342170,
+     "status": 202,
+     "id": "ed05a9ae029b47f59b5549133f7598f2"
+    },
+    {
+     "i": 5,
+     "start": 1796539343170,
+     "status": 202,
+     "id": "78844aef4a324f85beb2eb2d6c00c325"
+    },
+    {
+     "i": 6,
+     "start": 1796539344170,
+     "status": 202,
+     "id": "17ea35edf7c245a094a0df4fb62e270a"
+    },
+    {
+     "i": 7,
+     "start": 1796539345170,
+     "status": 202,
+     "id": "4a5dcee95d5c4ac982a84cd83d493b55"
+    }
+   ],
+   "jobs": [
+    {
+     "id": "2f3b23a295ec49b0a5b99ee7824420ee",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 5.498669999951744,
+     "start": 1796539338.1729376,
+     "end": 1796539340.5045962,
+     "queued_s": 0.0020055770874023438,
+     "total_s": 2.3355963230133057,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-1EN8WMUSv02VdFcuVa0CC7pkUSYaCHmN",
+      "prompt_tokens": 320,
+      "completion_tokens": 41,
+      "elapsed_ms": 1495.1
+     }
+    },
+    {
+     "id": "32168778ef38436f93b46108446ed324",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 2.867318000085106,
+     "start": 1796539339.1767483,
+     "end": 1796539341.516411,
+     "queued_s": 0.004190683364868164,
+     "total_s": 2.3474111557006836,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-lileCK3aJLsugcb7BD3G98A4gRUSQOZL",
+      "prompt_tokens": 306,
+      "completion_tokens": 35,
+      "elapsed_ms": 1292.5
+     }
+    },
+    {
+     "id": "9082945d69d9445b93b688e431600ae1",
+     "case": "dev-03",
+     "states": [
+      "running",
+      "withheld"
+     ],
+     "reason": "out_of_scope",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 2.1092980000503303,
+     "start": 1796539340.5086906,
+     "end": 1796539340.5118585,
+     "queued_s": 0.33313465118408203,
+     "total_s": 0.3398585319519043,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "e2f5d752cc114e9298136e079070536e",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 2.205943999911142,
+     "start": 1796539341.515242,
+     "end": 1796539343.8877006,
+     "queued_s": 0.34029483795166016,
+     "total_s": 2.717700481414795,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-7SlmRo6lKjNDMvf3B6hkXZkZiC98oNhe",
+      "prompt_tokens": 320,
+      "completion_tokens": 41,
+      "elapsed_ms": 1558.0
+     }
+    },
+    {
+     "id": "ed05a9ae029b47f59b5549133f7598f2",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 2.4879170000531303,
+     "start": 1796539342.5203197,
+     "end": 1796539344.9705458,
+     "queued_s": 0.34658074378967285,
+     "total_s": 2.8005456924438477,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-Gsyn3bZqu8DFENqWAm889uabM7O7CkYc",
+      "prompt_tokens": 306,
+      "completion_tokens": 35,
+      "elapsed_ms": 1369.0
+     }
+    },
+    {
+     "id": "78844aef4a324f85beb2eb2d6c00c325",
+     "case": "dev-03",
+     "states": [
+      "running",
+      "withheld"
+     ],
+     "reason": "out_of_scope",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 1.6475249999530206,
+     "start": 1796539343.8961778,
+     "end": 1796539343.9007263,
+     "queued_s": 0.7222223281860352,
+     "total_s": 0.7307262420654297,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "17ea35edf7c245a094a0df4fb62e270a",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 7.483600999989903,
+     "start": 1796539344.176201,
+     "end": 1796539346.6750512,
+     "queued_s": 0.0032720565795898438,
+     "total_s": 2.5050511360168457,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-uKbyfFCUq4C7Wby0PTaBAtY99mKptqA7",
+      "prompt_tokens": 320,
+      "completion_tokens": 41,
+      "elapsed_ms": 1423.2
+     }
+    },
+    {
+     "id": "4a5dcee95d5c4ac982a84cd83d493b55",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 2.7904610000177854,
+     "start": 1796539345.1772633,
+     "end": 1796539347.6709898,
+     "queued_s": 0.0038700103759765625,
+     "total_s": 2.5009896755218506,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-tGD8geLAIY5al96aHE56ft9z3HZ1vdX3",
+      "prompt_tokens": 306,
+      "completion_tokens": 35,
+      "elapsed_ms": 1516.1
+     }
+    }
+   ],
+   "completed_per_min": 50.515734915391924,
+   "quality_per_min": 50.515734915391924,
+   "queue_p95": 0.7222223281860352,
+   "completion_p95": 2.8005456924438477
+  },
+  {
+   "rps": 4.0,
+   "posts": [
+    {
+     "i": 0,
+     "start": 1796539347778,
+     "status": 202,
+     "id": "a9cbce530ac94bc6843565a8a092cc87"
+    },
+    {
+     "i": 1,
+     "start": 1796539348028,
+     "status": 202,
+     "id": "b12172423333480a8914cf454705e7ec"
+    },
+    {
+     "i": 2,
+     "start": 1796539348281,
+     "status": 202,
+     "id": "c508c10f36504c368ecefa55f942e5ff"
+    },
+    {
+     "i": 3,
+     "start": 1796539348529,
+     "status": 202,
+     "id": "4ddc1e50241b458192023b2913ab0f89"
+    },
+    {
+     "i": 4,
+     "start": 1796539348779,
+     "status": 202,
+     "id": "b75ec9f7ed6542e3a5479a46f760dee7"
+    },
+    {
+     "i": 5,
+     "start": 1796539349028,
+     "status": 202,
+     "id": "ce917c6d569c48b885b08e1eb5dfb9ea"
+    },
+    {
+     "i": 6,
+     "start": 1796539349279,
+     "status": 202,
+     "id": "db3b726bf420450a9de76262e264493a"
+    },
+    {
+     "i": 7,
+     "start": 1796539349529,
+     "status": 202,
+     "id": "867e0eae55474594a14e42b4135aade9"
+    }
+   ],
+   "jobs": [
+    {
+     "id": "a9cbce530ac94bc6843565a8a092cc87",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 4.178467000087949,
+     "start": 1796539347.7814288,
+     "end": 1796539350.0994422,
+     "queued_s": 0.0019228458404541016,
+     "total_s": 2.321442127227783,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-4quTKidZNFBOu576qZEt82tLDh4DQkZM",
+      "prompt_tokens": 320,
+      "completion_tokens": 41,
+      "elapsed_ms": 1450.8
+     }
+    },
+    {
+     "id": "b12172423333480a8914cf454705e7ec",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 7.772436000095695,
+     "start": 1796539348.033005,
+     "end": 1796539351.524757,
+     "queued_s": 0.002263784408569336,
+     "total_s": 3.4967567920684814,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-Pw30WzOzo0zsrgARovc38zzXsXD2vzf6",
+      "prompt_tokens": 306,
+      "completion_tokens": 35,
+      "elapsed_ms": 2459.9
+     }
+    },
+    {
+     "id": "c508c10f36504c368ecefa55f942e5ff",
+     "case": "dev-03",
+     "states": [
+      "running",
+      "withheld"
+     ],
+     "reason": "out_of_scope",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 2.8811479999149014,
+     "start": 1796539350.1035192,
+     "end": 1796539350.105285,
+     "queued_s": 1.8157069683074951,
+     "total_s": 1.8242850303649902,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "4ddc1e50241b458192023b2913ab0f89",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 6.338600000049155,
+     "start": 1796539350.1099157,
+     "end": 1796539352.9408548,
+     "queued_s": 1.5749311447143555,
+     "total_s": 4.4118547439575195,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-zdQD0TMhEK832Ui7elzEyQXnKvc3TIrl",
+      "prompt_tokens": 320,
+      "completion_tokens": 41,
+      "elapsed_ms": 1480.4
+     }
+    },
+    {
+     "id": "b75ec9f7ed6542e3a5479a46f760dee7",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 6.710539999971843,
+     "start": 1796539351.5317678,
+     "end": 1796539354.0931733,
+     "queued_s": 2.7473068237304688,
+     "total_s": 5.314173221588135,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-ZGjujQMnZmd6MAv9TGaBjGaJT0Kl12h3",
+      "prompt_tokens": 306,
+      "completion_tokens": 35,
+      "elapsed_ms": 1355.4
+     }
+    },
+    {
+     "id": "ce917c6d569c48b885b08e1eb5dfb9ea",
+     "case": "dev-03",
+     "states": [
+      "running",
+      "withheld"
+     ],
+     "reason": "out_of_scope",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 4.261993000000075,
+     "start": 1796539352.9463224,
+     "end": 1796539352.9474785,
+     "queued_s": 3.913651943206787,
+     "total_s": 3.919478416442871,
+     "calls": 0,
+     "usage": null
+    },
+    {
+     "id": "db3b726bf420450a9de76262e264493a",
+     "case": "dev-01",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 35.66813799989177,
+     "start": 1796539352.9481518,
+     "end": 1796539355.5819945,
+     "queued_s": 3.6666479110717773,
+     "total_s": 6.3029944896698,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-881Kut806WY9nEfpCcpEF8roWTGr26R1",
+      "prompt_tokens": 320,
+      "completion_tokens": 41,
+      "elapsed_ms": 1421.7
+     }
+    },
+    {
+     "id": "867e0eae55474594a14e42b4135aade9",
+     "case": "dev-02",
+     "states": [
+      "running",
+      "completed"
+     ],
+     "reason": "verified",
+     "quality": true,
+     "same_id": true,
+     "read_ms": 2.5158299999930023,
+     "start": 1796539354.095784,
+     "end": 1796539356.4389896,
+     "queued_s": 4.559553861618042,
+     "total_s": 6.909989595413208,
+     "calls": 1,
+     "usage": {
+      "model": "qwen2.5-1.5b-instruct",
+      "backend": "llama.cpp",
+      "planner_version": "v2",
+      "request_id": "chatcmpl-kGtCEdcK5X3v9BO8IbfVbyXesTDMjYJ3",
+      "prompt_tokens": 306,
+      "completion_tokens": 35,
+      "elapsed_ms": 1457.0
+     }
+    }
+   ],
+   "completed_per_min": 55.42091913735479,
+   "quality_per_min": 55.42091913735479,
+   "queue_p95": 4.559553861618042,
+   "completion_p95": 6.909989595413208
+  }
+ ],
+ "db_ids_verified": 24,
+ "python": "3.12.14",
+ "cpu_quota": "400000 100000",
+ "memory_limit": "17179869184"
+}

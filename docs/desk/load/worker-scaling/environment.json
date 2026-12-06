@@ -1,0 +1,22 @@
+{
+  "application_source_tree": "7136d3d2cd81542caad90c4d67359a3eb720aa06",
+  "application_commit": "df6f4952aa1073b01d81b2966fa835b68fa2a8f7",
+  "kernel": "6.18.64",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_quota": "400000 100000",
+  "memory_limit": "17179869184",
+  "k6": "k6 v1.4.2 (commit/5b725e8a6a, go1.25.4, linux/amd64)",
+  "dependencies": {
+    "fastapi": "0.165.0",
+    "uvicorn": "0.54.0",
+    "mcp": "1.30.0",
+    "langgraph": "1.2.24",
+    "numpy": "2.5.5",
+    "pydantic": "2.14.4"
+  },
+  "llama_build": "b7757",
+  "model": "Qwen2.5-1.5B-Instruct Q4_K_M",
+  "slots": 1,
+  "threads": 3,
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+}
