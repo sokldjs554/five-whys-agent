@@ -11,15 +11,21 @@ TECH_PHRASE = re.compile(r"[A-Za-z][A-Za-z0-9_/-]*(?: [A-Za-z][A-Za-z0-9_/-]*)*"
 
 
 @lru_cache(maxsize=1)
-def report_vocabulary() -> dict[str, list[str]]:
+def _reports() -> dict[str, str]:
     folder = files("fivewhys").joinpath("data", "postmortems")
-    by_title = {}
+    reports = {}
     for path in sorted(folder.iterdir(), key=lambda p: p.name):
-        if not path.name.endswith(".md"):
-            continue
-        text = path.read_text(encoding="utf-8")
-        title = text.splitlines()[0].removeprefix("# 장애 보고서: ")
-        title = re.sub(r"\s*\(\d{4}-\d{2}-\d{2}\)\s*$", "", title)
+        if path.name.endswith(".md"):
+            body = path.read_text(encoding="utf-8")
+            title = body.splitlines()[0].removeprefix("# 장애 보고서: ")
+            reports[re.sub(r"\s*\(\d{4}-\d{2}-\d{2}\)\s*$", "", title)] = body
+    return reports
+
+
+@lru_cache(maxsize=1)
+def report_vocabulary() -> dict[str, list[str]]:
+    by_title = {}
+    for title, text in _reports().items():
         summary = re.search(r"^## 요약\s*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
         if summary:
             by_title[title] = list(dict.fromkeys(TECH_PHRASE.findall(summary[1])))
@@ -70,3 +76,36 @@ def relevant_vocabulary(question: str) -> dict[str, list[str]]:
     return {
         title: glossary[title] for title in ranked[:2] if scores[title] >= peak * 0.65
     }
+
+# Keep identifiers intact. A common suffix like "service" is a poor substitute
+# for an exact component, HTTP code, SQL column or path.
+_IDENTIFIER = re.compile(r"(?<![a-z0-9])[a-z0-9]+(?:[-_/][a-z0-9]+)+|\b[45]\d{2}\b", re.I)
+
+
+@lru_cache(maxsize=1)
+def _body_index():
+    return {
+        title: _features(body) | set(_IDENTIFIER.findall(body.lower()))
+        for title, body in _reports().items()
+    }
+
+
+def grounded_vocabulary(question: str) -> dict[str, list[str]]:
+    """Use full report text to disambiguate the terms offered to Qwen."""
+    glossary = report_vocabulary()
+    bodies = _body_index()
+    identifiers = set(_IDENTIFIER.findall(question.lower()))
+    if not any(identifiers & tokens for tokens in bodies.values()):
+        return relevant_vocabulary(question)
+    query = _features(question) | identifiers
+    scores = Counter()
+    for token in sorted(query):
+        matches = [title for title, terms in bodies.items() if token in terms]
+        for title in matches:
+            weight = 4 if token in identifiers else 1
+            scores[title] += weight / len(matches)
+    if not scores:
+        return relevant_vocabulary(question)
+    best = max(scores.values())
+    return {title: glossary[title] for title, value in scores.most_common(2)
+            if value >= best * 0.85}

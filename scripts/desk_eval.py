@@ -196,7 +196,7 @@ async def evaluate(args):
         "dependencies": {p: importlib.metadata.version(p) for p in ("mcp","langgraph","numpy","pydantic")},
         "frozen_inputs_sha256": hashlib.sha256((DATA/"freeze.json").read_bytes()).hexdigest(),
         "mode": args.mode, "split": args.split, "repetitions": args.repeats,
-        "planner_version": os.environ.get("FIVEWHYS_PLANNER_VERSION","v2") if args.mode == "local" else None,
+        "planner_version": os.environ.get("FIVEWHYS_PLANNER_VERSION","v3") if args.mode == "local" else None,
         "embedding_mode": "served" if os.environ.get("DESK_EMBEDDING_URL") else "hashing",
         "split_definition_sha256": hashlib.sha256((DATA/f"{args.split}.json").read_bytes()).hexdigest(),
         "implementation_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()

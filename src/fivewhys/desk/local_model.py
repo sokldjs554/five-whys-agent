@@ -6,11 +6,12 @@ import asyncio
 from contextvars import ContextVar
 import json
 import os
+import re
 from time import monotonic
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
-from .vocabulary import relevant_vocabulary
+from .vocabulary import grounded_vocabulary, relevant_vocabulary
 
 
 MODEL = "qwen2.5-1.5b-instruct"
@@ -49,9 +50,9 @@ class LocalPlanner:
         url: str = URL,
         model: str = MODEL,
         timeout: float = 45.0,
-        version: str = "v2",
+        version: str = "v3",
     ):
-        if version not in {"v1", "v2"}:
+        if version not in {"v1", "v2", "v3"}:
             raise ValueError("Unknown local planner version")
         self.version = version
         self.url = url
@@ -66,7 +67,7 @@ class LocalPlanner:
         return cls(
             url=os.environ.get("FIVEWHYS_LOCAL_MODEL_URL", URL),
             model=os.environ.get("FIVEWHYS_LOCAL_MODEL", MODEL),
-            version=os.environ.get("FIVEWHYS_PLANNER_VERSION", "v2"),
+            version=os.environ.get("FIVEWHYS_PLANNER_VERSION", "v3"),
         )
 
     @property
@@ -100,8 +101,9 @@ class LocalPlanner:
             ],
         }
         terms = {}
-        if self.version == "v2":
-            vocabulary = relevant_vocabulary(question)
+        if self.version != "v1":
+            vocabulary = (grounded_vocabulary(question) if self.version == "v3"
+                          else relevant_vocabulary(question))
             terms = dict.fromkeys(
                 term for options in vocabulary.values() for term in options
             )
@@ -110,6 +112,11 @@ class LocalPlanner:
                     schema["properties"][key] = {"type": "string", "enum": list(terms)}
                 context["historical_glossary"] = vocabulary
                 prompt = VOCAB_SYSTEM
+        # An explicit HTTP error code is a stronger raw log key than a historical
+        # report synonym. Keep the report query independent of this constraint.
+        codes = list(dict.fromkeys(re.findall(r"(?<![\w.])[45]\d{2}(?![\w.])", question))) if self.version == "v3" else []
+        if codes:
+            schema["properties"]["log_query"] = {"type": "string", "enum": codes}
         payload = {
             "model": self.model,
             "temperature": 0,
@@ -148,7 +155,8 @@ class LocalPlanner:
                 raise LocalModelError(
                     "Model returned an empty or overlong evidence query"
                 )
-            if terms and any(query not in terms for query in queries):
+            if ((codes and queries[0] not in codes) or
+                    (terms and (queries[1] not in terms or (not codes and queries[0] not in terms)))):
                 raise LocalModelError("Query was outside the offered corpus vocabulary")
             args = {
                 "search_logs": {"query": queries[0].strip(), "limit": 5},

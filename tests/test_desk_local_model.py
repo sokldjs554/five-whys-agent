@@ -83,3 +83,25 @@ def test_vocabulary_plan_rejects_terms_not_offered(monkeypatch):
     monkeypatch.setattr(planner, "_post", lambda payload: raw)
     with pytest.raises(LocalModelError, match="outside"):
         asyncio.run(planner("결제 OOM", SPECS))
+
+
+def test_report_body_disambiguates_component_and_http_error():
+    from fivewhys.desk.vocabulary import grounded_vocabulary
+
+    for question in ("order-service requests hang after a change", "api-gateway 504 order-service"):
+        assert list(grounded_vocabulary(question)) == ["주문 API 커넥션 풀 고갈"]
+    assert "SSL handshake" in sum(grounded_vocabulary("TLS 인증서 갱신 실패").values(), [])
+
+
+def test_http_code_scopes_only_log_search(monkeypatch):
+    planner = LocalPlanner()
+
+    def reply(payload):
+        schema = payload["response_format"]["json_schema"]["schema"]["properties"]
+        assert schema["log_query"]["enum"] == ["504"]
+        assert "HikariPool connection pool" in schema["report_query"]["enum"]
+        return completion('{"first_tool":"search_logs","log_query":"504","report_query":"HikariPool connection pool"}')
+
+    monkeypatch.setattr(planner, "_post", reply)
+    calls = asyncio.run(planner("Why did order-service return 504?", SPECS))
+    assert calls[0]["input"]["query"] == "504"
