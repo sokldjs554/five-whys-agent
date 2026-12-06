@@ -18,7 +18,7 @@ v2는 과거 보고서 제목·요약에서 뽑은 어휘로만 검색어 후보
 
 새 질문과 기대 결과는 플래너를 수정하기 전에 커밋했다. 한국어·영어 답변 가능 질문 6개와 배포 기록 충돌·자료에 없는 피해 고객 수 질문 2개다. 모델·도구 입력, 실제 반환값, 인용, 채점 결과와 패키지 버전은 각 폴더의 JSONL과 요약 JSON에 있다. 같은 합성 장애와 문서 9건을 사용했으며, 새 문항은 같은 작성자가 사전 고정했다. 반복 횟수는 서로 다른 사건의 수로 환산할 수 없다. [동결된 질문과 정답](https://github.com/sokldjs554/five-whys-agent/blob/348ed11/docs/desk/evaluation/search-transfer.json) · [수정 전 실행](before/) · [수정 후 실행](after/)
 
-남은 실패는 “게이트웨이에서 주문 요청이 시간 초과됐습니다”라는 한국어 질문이다. 세 번 모두 로그 검색어로 search-service를 골라 근거 있는 답변에 실패했다. 관련 문서가 검색 결과에 포함돼도 현재 사건에 맞는 로그가 필요하다. 이 문항을 보고 다시 튜닝하지 않았다. [보류된 실행](https://sokldjs554.github.io/five-whys-agent/desk/?run=qwen-after-fresh-03)
+v3에서 남은 실패는 “게이트웨이에서 주문 요청이 시간 초과됐습니다”라는 한국어 질문이다. 세 번 모두 로그 검색어로 search-service를 골라 근거 있는 답변에 실패했다. 관련 문서가 검색 결과에 포함돼도 현재 사건에 맞는 로그가 필요하다. v3 평가를 마친 뒤 별도의 v4 실험에서 이 사례를 개선했다. [v4 수정 전후 및 추가 한국어 표현](../ko-gateway-results/) [보류된 실행](https://sokldjs554.github.io/five-whys-agent/desk/?run=qwen-after-fresh-03)
 
 ## 회귀 확인
 

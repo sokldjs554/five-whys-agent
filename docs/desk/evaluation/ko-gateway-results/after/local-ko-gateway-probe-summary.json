@@ -1,0 +1,66 @@
+{
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "system": "Linux",
+    "machine": "x86_64",
+    "dependencies": {
+      "mcp": "1.30.0",
+      "langgraph": "1.2.24",
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4"
+    },
+    "frozen_inputs_sha256": "84f8e037ea1a6c5708051898ee06fb64f86bdf6e593df96e7261cc39f9a5ffd7",
+    "mode": "local",
+    "split": "ko-gateway-probe",
+    "repetitions": 3,
+    "planner_version": "v4",
+    "embedding_mode": "hashing",
+    "split_definition_sha256": "18fc2227102a309d18b313b53dc9dc82ed44e80a5367537a3814452fd08261a5",
+    "implementation_sha256": {
+      "engine.py": "e5b60b39a18768d710db6d8f23e8377d9bc7c2e6e03cb6b9787b05483d44a3e7",
+      "evidence.py": "8cb15d1eb4a9ba8af556a68e71bca61273d4863d63bea998b7afb7553c645a1d",
+      "local_model.py": "bda69836b92283e1cb563a7bee9ab13332c358a0938f68fc732f66f413119c8c",
+      "mcp_tools.py": "f682d544d8fa365f77664eec2ee0345d86667448d014726424c29888fc7dd8a6",
+      "vocabulary.py": "e3e718b89489621e4c19b6f12a9f2a381bacbb227429d0965de520f220cc97f2"
+    },
+    "started_utc": "2026-12-06T12:58:19.821715+00:00"
+  },
+  "summary": {
+    "cases": 4,
+    "runs": 12,
+    "retrieval_recall_micro": {
+      "found": 12,
+      "expected": 12
+    },
+    "tool_selection": {
+      "success": 12,
+      "total": 12
+    },
+    "tool_execution": {
+      "success": 36,
+      "attempted": 36
+    },
+    "grounded_answer": {
+      "success": 9,
+      "total": 12
+    },
+    "correct_abstention": {
+      "success": 0,
+      "total": 0
+    },
+    "end_to_end": {
+      "success": 9,
+      "total": 12
+    },
+    "failed_runs": {
+      "probe-4": 3
+    },
+    "mixed_outcome_cases": [],
+    "latency_ms_p50": 2006.0,
+    "latency_ms_p95": 2220.1,
+    "actual_local_model_requests": 12,
+    "prompt_tokens": 3876,
+    "completion_tokens": 429,
+    "planner_calls_reported_by_engine": 12
+  }
+}

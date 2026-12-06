@@ -1,0 +1,72 @@
+{
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "system": "Linux",
+    "machine": "x86_64",
+    "dependencies": {
+      "mcp": "1.30.0",
+      "langgraph": "1.2.24",
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4"
+    },
+    "frozen_inputs_sha256": "84f8e037ea1a6c5708051898ee06fb64f86bdf6e593df96e7261cc39f9a5ffd7",
+    "mode": "local",
+    "split": "ko-gateway",
+    "repetitions": 3,
+    "planner_version": "v3",
+    "embedding_mode": "hashing",
+    "split_definition_sha256": "ab9182d2707bc53afff06c3bbc0604c0fbb620ea4987d29b8e8170c7a8a18b3d",
+    "implementation_sha256": {
+      "engine.py": "e5b60b39a18768d710db6d8f23e8377d9bc7c2e6e03cb6b9787b05483d44a3e7",
+      "evidence.py": "f13bc14cb0c827488505aa8485d65358f256be26340caac817e4c87a29081e45",
+      "local_model.py": "f38699a743e6e93bbaea5245ccb1095c4f24e045a9a5100e20d55ef30346f750",
+      "mcp_tools.py": "f682d544d8fa365f77664eec2ee0345d86667448d014726424c29888fc7dd8a6",
+      "vocabulary.py": "e3e718b89489621e4c19b6f12a9f2a381bacbb227429d0965de520f220cc97f2"
+    },
+    "started_utc": "2026-12-06T12:52:22.607831+00:00"
+  },
+  "summary": {
+    "cases": 12,
+    "runs": 36,
+    "retrieval_recall_micro": {
+      "found": 21,
+      "expected": 21
+    },
+    "tool_selection": {
+      "success": 36,
+      "total": 36
+    },
+    "tool_execution": {
+      "success": 99,
+      "attempted": 99
+    },
+    "grounded_answer": {
+      "success": 0,
+      "total": 21
+    },
+    "correct_abstention": {
+      "success": 15,
+      "total": 15
+    },
+    "end_to_end": {
+      "success": 15,
+      "total": 36
+    },
+    "failed_runs": {
+      "ko-gw-00": 3,
+      "ko-gw-01": 3,
+      "ko-gw-02": 3,
+      "ko-gw-03": 3,
+      "ko-gw-04": 3,
+      "ko-gw-05": 3,
+      "ko-gw-06": 3
+    },
+    "mixed_outcome_cases": [],
+    "latency_ms_p50": 1808.8,
+    "latency_ms_p95": 3760.4,
+    "actual_local_model_requests": 33,
+    "prompt_tokens": 11169,
+    "completion_tokens": 1059,
+    "planner_calls_reported_by_engine": 33
+  }
+}
