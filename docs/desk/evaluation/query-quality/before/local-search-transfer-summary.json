@@ -1,0 +1,69 @@
+{
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "system": "Linux",
+    "machine": "x86_64",
+    "dependencies": {
+      "mcp": "1.30.0",
+      "langgraph": "1.2.24",
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4"
+    },
+    "frozen_inputs_sha256": "84f8e037ea1a6c5708051898ee06fb64f86bdf6e593df96e7261cc39f9a5ffd7",
+    "mode": "local",
+    "split": "search-transfer",
+    "repetitions": 3,
+    "planner_version": "v2",
+    "embedding_mode": "hashing",
+    "split_definition_sha256": "d6642b6f02f88e1ed3996ccc1790c30f7e4f6e62892ed8965e8ee3ea991160f0",
+    "implementation_sha256": {
+      "engine.py": "e5b60b39a18768d710db6d8f23e8377d9bc7c2e6e03cb6b9787b05483d44a3e7",
+      "evidence.py": "f13bc14cb0c827488505aa8485d65358f256be26340caac817e4c87a29081e45",
+      "local_model.py": "77e578cc32faad3262b6f9823b3175ec6ba95ef5934c0eb8af6e03824c8d9e18",
+      "mcp_tools.py": "f682d544d8fa365f77664eec2ee0345d86667448d014726424c29888fc7dd8a6",
+      "vocabulary.py": "8bb1c93aa5214f2ff2d5bb00e7a177f4f686bd7e746a28d26d3bd1803fb6ed22"
+    },
+    "started_utc": "2026-12-06T12:40:18.230857+00:00"
+  },
+  "summary": {
+    "cases": 8,
+    "runs": 24,
+    "retrieval_recall_micro": {
+      "found": 12,
+      "expected": 18
+    },
+    "tool_selection": {
+      "success": 24,
+      "total": 24
+    },
+    "tool_execution": {
+      "success": 63,
+      "attempted": 63
+    },
+    "grounded_answer": {
+      "success": 6,
+      "total": 18
+    },
+    "correct_abstention": {
+      "success": 6,
+      "total": 6
+    },
+    "end_to_end": {
+      "success": 12,
+      "total": 24
+    },
+    "failed_runs": {
+      "fresh-01": 3,
+      "fresh-02": 3,
+      "fresh-03": 3,
+      "fresh-05": 3
+    },
+    "mixed_outcome_cases": [],
+    "latency_ms_p50": 1818.0,
+    "latency_ms_p95": 3501.7,
+    "actual_local_model_requests": 21,
+    "prompt_tokens": 6885,
+    "completion_tokens": 669,
+    "planner_calls_reported_by_engine": 21
+  }
+}

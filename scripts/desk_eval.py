@@ -273,6 +273,18 @@ def export_replays(results_dir):
                 case_id = item["case"]
                 runs.append({**item["trace"], "id":f"claude-{case_id}", "title":titles[case_id],
                              "evaluation_mode":"claude", "evaluation_passed":item["score"]["passed"]})
+    for version, split, case_id, title in [
+        ("before", "challenge", "challenge-02", "Qwen 수정 전 · 게이트웨이 504"),
+        ("after", "challenge", "challenge-02", "Qwen 수정 후 · 게이트웨이 504"),
+        ("after", "challenge", "challenge-04", "Qwen 수정 후 · 주문 요청 정체"),
+        ("after", "search-transfer", "fresh-03", "Qwen 평가 실패 · 한국어 게이트웨이 질문"),
+    ]:
+        source = DATA/"query-quality"/version/f"local-{split}.jsonl"
+        record = next(r for r in map(json.loads, source.read_text().splitlines()) if r["id"] == case_id)
+        runs.append({**record["run"], "id":f"qwen-{version}-{case_id}", "title":title,
+                     "evaluation_mode":"local", "evaluation_passed":record["score"]["passed"],
+                     "elapsed_ms":record["latency_ms"], "fixture":record["fixture"],
+                     "model_usage":record["model_usage"], "model_requests":record["model_requests"]})
     write(ROOT/"desk-demo/runs.json",runs)
 
 
