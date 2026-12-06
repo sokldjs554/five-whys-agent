@@ -50,10 +50,26 @@ def in_scope(question: str) -> bool:
     )
 
 
+# The reporter (gateway) and the downstream service (orders) play different
+# roles. Only bind the log source when the question identifies both and describes
+# a wait that expired; a general mention of a proxy is not that observation.
+_GATEWAY_KO = re.compile(r"게이트\s*웨이|프록시|관문|앞단")
+_ORDER_TARGET = re.compile(r"주문|오더|order-service", re.I)
+_EXPIRED_WAIT = re.compile(
+    r"타임\s*아웃|시간.{0,5}(?:초과|만료)|(?:기한|제한\s*시간|대기\s*시간).{0,18}(?:지나|지난|지났|넘|안\s*왔|못)|"
+    r"(?:제때|제시간).{0,12}(?:못|않|없)|기다리.{0,16}(?:끊|종료|포기)|응답\s*지연"
+)
+
+
+def korean_gateway_timeout(question: str) -> bool:
+    return bool(_GATEWAY_KO.search(question) and _ORDER_TARGET.search(question)
+                and _EXPIRED_WAIT.search(question))
+
+
 def current_log_query(question):
     lower = question.lower()
     log_args = {"query": "HikariPool Connection is not available timed out", "service": "order-service"}
-    if "504" in lower or "게이트웨이" in lower or "gateway" in lower:
+    if "504" in lower or "게이트웨이" in lower or "gateway" in lower or korean_gateway_timeout(question):
         log_args = {"query": "Upstream timeout responding 504", "service": "api-gateway"}
     elif "customer_ref" in lower or "슬로우" in lower or "slow query" in lower:
         log_args = {"query": "slow query customer_ref", "service": "mysql"}
@@ -138,6 +154,8 @@ def current_evidence(data, question):
     if len(deployments) > 1:
         raise DeskError("conflict")
     deployment = next((r for r in deployments if "customer_ref" in r["description"]), None)
+    if korean_gateway_timeout(question):
+        logs = [r for r in logs if r["service"] == "api-gateway"]
     match = next(((r, msg) for r in logs if (msg := log_observation(r))), None)
     if not (deployment and match):
         raise DeskError("insufficient_evidence")

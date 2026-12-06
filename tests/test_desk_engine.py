@@ -226,3 +226,15 @@ def test_observed_symptom_and_named_reports_include_live_evidence():
 def test_live_observation_from_another_service_cannot_be_substituted():
     result = compare("Compare the DNS and disk full reports to the current billing-service incident.")
     assert result["reason"] == "out_of_scope" and result["steps"] == []
+
+
+def test_korean_gateway_witness_requires_gateway_log():
+    from fivewhys.desk.evidence import current_evidence, korean_gateway_timeout
+    from fivewhys.desk.mcp_tools import DeskError
+
+    question = "주문 프록시에서 응답 대기 시간이 넘었어요. 원인을 조사해 주세요."
+    assert korean_gateway_timeout(question)
+    assert not korean_gateway_timeout("주문 배포 후 프록시의 설정을 확인해 주세요.")
+    with pytest.raises(DeskError) as exc:
+        current_evidence({"list_change_events": [CHANGE], "search_logs": [LOG]}, question)
+    assert exc.value.reason == "insufficient_evidence"

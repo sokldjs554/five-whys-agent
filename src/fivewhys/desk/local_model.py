@@ -11,6 +11,7 @@ from time import monotonic
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
+from .evidence import korean_gateway_timeout
 from .vocabulary import grounded_vocabulary, relevant_vocabulary
 
 
@@ -50,9 +51,9 @@ class LocalPlanner:
         url: str = URL,
         model: str = MODEL,
         timeout: float = 45.0,
-        version: str = "v3",
+        version: str = "v4",
     ):
-        if version not in {"v1", "v2", "v3"}:
+        if version not in {"v1", "v2", "v3", "v4"}:
             raise ValueError("Unknown local planner version")
         self.version = version
         self.url = url
@@ -67,7 +68,7 @@ class LocalPlanner:
         return cls(
             url=os.environ.get("FIVEWHYS_LOCAL_MODEL_URL", URL),
             model=os.environ.get("FIVEWHYS_LOCAL_MODEL", MODEL),
-            version=os.environ.get("FIVEWHYS_PLANNER_VERSION", "v3"),
+            version=os.environ.get("FIVEWHYS_PLANNER_VERSION", "v4"),
         )
 
     @property
@@ -101,8 +102,10 @@ class LocalPlanner:
             ],
         }
         terms = {}
+        gateway = self.version == "v4" and korean_gateway_timeout(question)
+        vocabulary_query = question + " api-gateway order-service upstream timeout" if gateway else question
         if self.version != "v1":
-            vocabulary = (grounded_vocabulary(question) if self.version == "v3"
+            vocabulary = (grounded_vocabulary(vocabulary_query) if self.version in {"v3", "v4"}
                           else relevant_vocabulary(question))
             terms = dict.fromkeys(
                 term for options in vocabulary.values() for term in options
@@ -114,9 +117,10 @@ class LocalPlanner:
                 prompt = VOCAB_SYSTEM
         # An explicit HTTP error code is a stronger raw log key than a historical
         # report synonym. Keep the report query independent of this constraint.
-        codes = list(dict.fromkeys(re.findall(r"(?<![\w.])[45]\d{2}(?![\w.])", question))) if self.version == "v3" else []
-        if codes:
-            schema["properties"]["log_query"] = {"type": "string", "enum": codes}
+        codes = list(dict.fromkeys(re.findall(r"(?<![\w.])[45]\d{2}(?![\w.])", question))) if self.version in {"v3", "v4"} else []
+        log_terms = codes or (["upstream timeout"] if gateway else list(terms))
+        if log_terms:
+            schema["properties"]["log_query"] = {"type": "string", "enum": log_terms}
         payload = {
             "model": self.model,
             "temperature": 0,
@@ -155,14 +159,15 @@ class LocalPlanner:
                 raise LocalModelError(
                     "Model returned an empty or overlong evidence query"
                 )
-            if ((codes and queries[0] not in codes) or
-                    (terms and (queries[1] not in terms or (not codes and queries[0] not in terms)))):
+            if (log_terms and queries[0] not in log_terms) or (terms and queries[1] not in terms):
                 raise LocalModelError("Query was outside the offered corpus vocabulary")
             args = {
                 "search_logs": {"query": queries[0].strip(), "limit": 5},
                 "search_past_incidents": {"query": queries[1].strip(), "k": 4},
                 "list_change_events": {},
             }
+            if gateway:
+                args["search_logs"]["service"] = "api-gateway"
             usage = response["usage"]
             self._usage.set(
                 {
