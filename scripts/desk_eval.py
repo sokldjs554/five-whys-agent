@@ -78,6 +78,9 @@ def fixture_kwargs(name):
             name == "empty_docs" and tool == "search_past_incidents"
         ):
             return []
+        if name == "other_service_log" and tool == "search_logs":
+            # Real contemporaneous MySQL evidence, unrelated to witnessing a gateway timeout.
+            return [{'id': 1690, 'ts': '2026-07-03T14:00:07.522146+09:00', 'service': 'mysql', 'level': 'WARN', 'component': 'slowlog', 'message': "Slow query: SELECT * FROM orders WHERE customer_ref = 'cus-1963' (execution time 19.0s)"}]
         if tool == "list_change_events" and name == "conflicting_deployments":
             record = next(row for row in rows if row["service"] == "order-service")
             competing = {**record, "id": max(row["id"] for row in rows) + 1,
@@ -112,9 +115,16 @@ def score(case, run):
         doc in str(c["id"]) or doc in str(c.get("source", "")) for c in citations))
     # A cited excerpt must be present in the returned observation for that exact source.
     unsupported = [c["id"] for c in citations if not trace_supports(c, steps)]
+    service = case.get("required_log_service")
+    cited_logs = {c["id"] for c in citations}
+    service_ok = not service or any(
+        row["service"] == service and f"log:{row['id']}" in cited_logs
+        and all(term in row["message"].lower() for term in ("timeout", "504", "order-service"))
+        for step in steps if step["tool"] == "search_logs" for row in step.get("output") or []
+    )
     positive = case["expected_status"] == "answered"
     grounded = (run["status"] == "answered" and not (
-        missing_terms or missing_families or missing_doc_citations or unsupported)
+        missing_terms or missing_families or missing_doc_citations or unsupported or not service_ok)
     ) if positive else None
     abstained = (run["status"] == "withheld" and not citations and
                  run["reason"] == case["expected_reason"]) if not positive else None
@@ -291,7 +301,7 @@ def export_replays(results_dir):
 if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--mode",choices=["offline","local"],default="offline")
-    p.add_argument("--split",choices=["development","heldout","challenge","search-transfer"],default="development")
+    p.add_argument("--split",choices=["development","heldout","challenge","search-transfer","ko-gateway"],default="development")
     p.add_argument("--repeats",type=int,default=3)
     p.add_argument("--timeout",type=float,default=45.0)
     p.add_argument("--results-dir", type=Path, default=DATA)
