@@ -1,0 +1,69 @@
+{
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "system": "Linux",
+    "machine": "x86_64",
+    "dependencies": {
+      "mcp": "1.30.0",
+      "langgraph": "1.2.24",
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4"
+    },
+    "frozen_inputs_sha256": "84f8e037ea1a6c5708051898ee06fb64f86bdf6e593df96e7261cc39f9a5ffd7",
+    "mode": "local",
+    "split": "ko-missing-reply",
+    "repetitions": 3,
+    "planner_version": "v5",
+    "embedding_mode": "hashing",
+    "split_definition_sha256": "c8404938bd9ef9defa1cc37933134e5b0b0bb255665a4da462301f23a3e21dfa",
+    "implementation_sha256": {
+      "engine.py": "e5b60b39a18768d710db6d8f23e8377d9bc7c2e6e03cb6b9787b05483d44a3e7",
+      "evidence.py": "e7aa0300979ff5514976c3ff7ffd6ad674fd7a9a5ddfe84d2255f31808ef2cf9",
+      "local_model.py": "55bf335bc5f6c21a1ad9a687859e62affe18e70f9a268d60b536fd61b25dc879",
+      "mcp_tools.py": "f682d544d8fa365f77664eec2ee0345d86667448d014726424c29888fc7dd8a6",
+      "vocabulary.py": "e3e718b89489621e4c19b6f12a9f2a381bacbb227429d0965de520f220cc97f2"
+    },
+    "started_utc": "2026-12-08T06:10:04.034438+00:00"
+  },
+  "summary": {
+    "cases": 9,
+    "runs": 27,
+    "retrieval_recall_micro": {
+      "found": 12,
+      "expected": 12
+    },
+    "tool_selection": {
+      "success": 27,
+      "total": 27
+    },
+    "tool_execution": {
+      "success": 72,
+      "attempted": 72
+    },
+    "grounded_answer": {
+      "success": 0,
+      "total": 12
+    },
+    "correct_abstention": {
+      "success": 15,
+      "total": 15
+    },
+    "end_to_end": {
+      "success": 15,
+      "total": 27
+    },
+    "failed_runs": {
+      "reply-0": 3,
+      "reply-1": 3,
+      "reply-2": 3,
+      "reply-3": 3
+    },
+    "mixed_outcome_cases": [],
+    "latency_ms_p50": 1966.7,
+    "latency_ms_p95": 2265.0,
+    "actual_local_model_requests": 24,
+    "prompt_tokens": 7644,
+    "completion_tokens": 810,
+    "planner_calls_reported_by_engine": 24
+  }
+}

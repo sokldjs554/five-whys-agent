@@ -6,6 +6,8 @@
 
 [Claude 한국어 실행 바로 열기](https://sokldjs554.github.io/five-whys-agent/desk/?run=claude-dev-01) · [Claude 영어 실행](https://sokldjs554.github.io/five-whys-agent/desk/?run=claude-dev-02) · [GitHub Actions 실행 원본](evaluation/claude-actions.json)
 
+[한국어 중계기 질문의 수정 전후](evaluation/missing-reply/) · [실사용 파일럿에 쓸 접수율·지연 집계](load/pilot/)
+
 ## 두 보고서의 원인 비교
 
 예를 들어 “커넥션 풀 고갈 보고서와 캐시 스탬피드 보고서의 근본 원인을 비교해 줘”라고 입력한다. 두 문서의 이름을 확인한 뒤 MCP 검색에 문서와 ‘근본 원인’ 섹션을 지정한다. 현재 주문 장애에 대한 질문이 함께 있으면 현재 배포와 로그도 읽는다. 답변의 각 근거 번호를 눌러 보고서 제목, 원문, 해당 검색의 반환값을 확인할 수 있다. [두 보고서 비교 데모](https://sokldjs554.github.io/five-whys-agent/desk/?run=claude-hold-03) · [비교 코드](../../src/fivewhys/desk/comparison.py) · [비교 평가와 실패 재현](evaluation/comparison/)

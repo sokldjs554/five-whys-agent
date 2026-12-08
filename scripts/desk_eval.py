@@ -290,6 +290,8 @@ def export_replays(results_dir):
         ("query-quality", "after", "search-transfer", "fresh-03", "Qwen 평가 실패 · 한국어 게이트웨이 질문"),
         ("ko-gateway-results", "after", "ko-gateway", "ko-gw-00", "Qwen · 한국어 게이트웨이 시간 초과"),
         ("ko-gateway-results", "after", "ko-gateway", "ko-gw-10", "게이트웨이 로그 부재 · 판단 보류"),
+        ("missing-reply", "before", "ko-missing-reply", "reply-0", "뒷단의 회신을 못 받은 중계기 · 수정 전"),
+        ("missing-reply", "after", "ko-missing-reply", "reply-0", "뒷단의 회신을 못 받은 중계기 · 수정 후"),
     ]:
         source = DATA/suite/version/f"local-{split}.jsonl"
         record = next(r for r in map(json.loads, source.read_text().splitlines()) if r["id"] == case_id)
@@ -303,7 +305,7 @@ def export_replays(results_dir):
 if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--mode",choices=["offline","local"],default="offline")
-    p.add_argument("--split",choices=["development","heldout","challenge","search-transfer","ko-gateway","ko-gateway-probe","ko-missing-reply"],default="development")
+    p.add_argument("--split",choices=["development","heldout","challenge","search-transfer","ko-gateway","ko-gateway-probe","ko-missing-reply","ko-reply-probe"],default="development")
     p.add_argument("--repeats",type=int,default=3)
     p.add_argument("--timeout",type=float,default=45.0)
     p.add_argument("--results-dir", type=Path, default=DATA)

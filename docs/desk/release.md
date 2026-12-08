@@ -2,6 +2,10 @@
 
 [최종 회귀 수정·평가·공개 파일 대조](audit.md)
 
+## 중계기 회신 미수신 재생본
+
+Pages 버전 `1ec20cd`에는 수정 전 보류와 수정 후 세 가지 인용이 있는 답변이 추가돼 총 19건의 저장된 조사를 재생할 수 있다. 공개 Chromium 화면에서 1440px·390px 모두 해당 두 기록을 열고 도구 수와 인용 수, 504 로그 원문 이동, 가로 넘침을 확인했다. [구현 버전](https://github.com/sokldjs554/five-whys-agent/commit/1207bd7) · [공개 배포](https://github.com/sokldjs554/five-whys-agent/actions/runs/48000448575) · [데모 열기](https://sokldjs554.github.io/five-whys-agent/desk/?run=qwen-after-reply-0) · [PC 캡처](captures/missing-reply-1440.png) · [모바일 캡처](captures/missing-reply-390.png)
+
 ## 2026-12-08 공개본 대조
 
 공개 서버의 index.html·style.css·app.js·runs.json이 소스의 정적 파일과 바이트 단위로 일치했다. Pages에는 기록 17건이 있으며 한국어 게이트웨이 조사와 다른 서비스 로그만 남았을 때의 보류를 볼 수 있다. 검색 최적화 이후의 라이브 REST 검증은 별도 실행 기록으로 제공한다. [Pages 버전](https://github.com/sokldjs554/five-whys-agent/tree/822dcee/desk) · [공개 재생](https://sokldjs554.github.io/five-whys-agent/desk/?run=qwen-after-ko-gw-00) · [최적화 버전](https://github.com/sokldjs554/five-whys-agent/commit/d5afda1) · [현재 REST 검증](evaluation/retrieval-scale/)

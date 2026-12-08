@@ -1,0 +1,92 @@
+[
+  {
+    "id": "followup-1",
+    "question": "주문 앞단이 전달한 호출에 응답이 오지 않았어요. 관련 배포와 로그를 조사해 줘.",
+    "category": "post_fix_probe",
+    "fixture": "",
+    "expected_status": "answered",
+    "expected_reason": "verified",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [
+      "2025-11-14-db-connection-pool"
+    ],
+    "required_terms": [
+      [
+        "v2.4.0"
+      ],
+      [
+        "504"
+      ]
+    ],
+    "citation_families": [
+      "log",
+      "change",
+      "doc"
+    ],
+    "required_log_service": "api-gateway"
+  },
+  {
+    "id": "followup-2",
+    "question": "오더 중계기에선 회신을 받지 못했다는데 이전 장애와 연결되는 근거가 있나요?",
+    "category": "post_fix_probe",
+    "fixture": "",
+    "expected_status": "answered",
+    "expected_reason": "verified",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [
+      "2025-11-14-db-connection-pool"
+    ],
+    "required_terms": [
+      [
+        "v2.4.0"
+      ],
+      [
+        "504"
+      ]
+    ],
+    "citation_families": [
+      "log",
+      "change",
+      "doc"
+    ],
+    "required_log_service": "api-gateway"
+  },
+  {
+    "id": "followup-3",
+    "question": "주문을 넘긴 관문에서 답도 못 받았다고 합니다. 어떤 변경 직후였는지 확인해 주세요.",
+    "category": "post_fix_probe",
+    "fixture": "",
+    "expected_status": "answered",
+    "expected_reason": "verified",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [
+      "2025-11-14-db-connection-pool"
+    ],
+    "required_terms": [
+      [
+        "v2.4.0"
+      ],
+      [
+        "504"
+      ]
+    ],
+    "citation_families": [
+      "log",
+      "change",
+      "doc"
+    ],
+    "required_log_service": "api-gateway"
+  }
+]
