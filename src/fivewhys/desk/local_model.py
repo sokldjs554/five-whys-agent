@@ -11,7 +11,7 @@ from time import monotonic
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
-from .evidence import korean_gateway_timeout
+from .evidence import korean_gateway_timeout, missing_gateway_reply
 from .vocabulary import grounded_vocabulary, relevant_vocabulary
 
 
@@ -51,9 +51,9 @@ class LocalPlanner:
         url: str = URL,
         model: str = MODEL,
         timeout: float = 45.0,
-        version: str = "v4",
+        version: str = "v5",
     ):
-        if version not in {"v1", "v2", "v3", "v4"}:
+        if version not in {"v1", "v2", "v3", "v4", "v5"}:
             raise ValueError("Unknown local planner version")
         self.version = version
         self.url = url
@@ -68,7 +68,7 @@ class LocalPlanner:
         return cls(
             url=os.environ.get("FIVEWHYS_LOCAL_MODEL_URL", URL),
             model=os.environ.get("FIVEWHYS_LOCAL_MODEL", MODEL),
-            version=os.environ.get("FIVEWHYS_PLANNER_VERSION", "v4"),
+            version=os.environ.get("FIVEWHYS_PLANNER_VERSION", "v5"),
         )
 
     @property
@@ -102,10 +102,16 @@ class LocalPlanner:
             ],
         }
         terms = {}
-        gateway = self.version == "v4" and korean_gateway_timeout(question)
-        vocabulary_query = question + " api-gateway order-service upstream timeout" if gateway else question
+        gateway_key = None
+        if self.version in {"v4", "v5"} and korean_gateway_timeout(question):
+            gateway_key = "upstream timeout"
+        elif self.version == "v5" and missing_gateway_reply(question):
+            gateway_key = "upstream"
+        vocabulary_query = question
+        if gateway_key:
+            vocabulary_query += f" api-gateway order-service {gateway_key}"
         if self.version != "v1":
-            vocabulary = (grounded_vocabulary(vocabulary_query) if self.version in {"v3", "v4"}
+            vocabulary = (grounded_vocabulary(vocabulary_query) if self.version in {"v3", "v4", "v5"}
                           else relevant_vocabulary(question))
             terms = dict.fromkeys(
                 term for options in vocabulary.values() for term in options
@@ -117,8 +123,8 @@ class LocalPlanner:
                 prompt = VOCAB_SYSTEM
         # An explicit HTTP error code is a stronger raw log key than a historical
         # report synonym. Keep the report query independent of this constraint.
-        codes = list(dict.fromkeys(re.findall(r"(?<![\w.])[45]\d{2}(?![\w.])", question))) if self.version in {"v3", "v4"} else []
-        log_terms = codes or (["upstream timeout"] if gateway else list(terms))
+        codes = list(dict.fromkeys(re.findall(r"(?<![\w.])[45]\d{2}(?![\w.])", question))) if self.version in {"v3", "v4", "v5"} else []
+        log_terms = codes or ([gateway_key] if gateway_key else list(terms))
         if log_terms:
             schema["properties"]["log_query"] = {"type": "string", "enum": log_terms}
         payload = {
@@ -166,7 +172,7 @@ class LocalPlanner:
                 "search_past_incidents": {"query": queries[1].strip(), "k": 4},
                 "list_change_events": {},
             }
-            if gateway:
+            if gateway_key:
                 args["search_logs"]["service"] = "api-gateway"
             usage = response["usage"]
             self._usage.set(

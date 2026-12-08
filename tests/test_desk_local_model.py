@@ -105,3 +105,14 @@ def test_http_code_scopes_only_log_search(monkeypatch):
     monkeypatch.setattr(planner, "_post", reply)
     calls = asyncio.run(planner("Why did order-service return 504?", SPECS))
     assert calls[0]["input"]["query"] == "504"
+
+
+def test_missing_reply_is_a_component_search_not_a_presumed_error_code():
+    from fivewhys.desk.evidence import current_log_query, missing_gateway_reply
+
+    assert current_log_query("주문 중계기가 회신을 못 받았어요") == {
+        "query": "upstream", "service": "api-gateway", "limit": 5
+    }
+    for question in ("주문 프록시가 회신을 받았습니다", "메일 회신을 못 받아 주문을 취소했어요",
+                     "배송 프록시가 응답을 받지 못했습니다"):
+        assert not missing_gateway_reply(question)

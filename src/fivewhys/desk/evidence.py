@@ -69,10 +69,24 @@ def korean_gateway_timeout(question: str) -> bool:
     return bool(order_gateway_source(question) and _EXPIRED_WAIT.search(question))
 
 
+# Resolve the two parties when an intermediary reports a missing reply. The
+# upstream role is a search key. The record must establish the cause.
+_MISSING_REPLY = re.compile(
+    r"(?:응답|회신|답)(?:을|를|이|가|은|는|도)?\s*"
+    r"(?:못\s*받|받지\s*못|(?:돌아)?오지\s*않|안\s*(?:돌아)?(?:오|왔))"
+)
+
+
+def missing_gateway_reply(question: str) -> bool:
+    return bool(order_gateway_source(question) and _MISSING_REPLY.search(question))
+
+
 def current_log_query(question):
     lower = question.lower()
     log_args = {"query": "HikariPool Connection is not available timed out", "service": "order-service"}
-    if "504" in lower or "게이트웨이" in lower or "gateway" in lower or korean_gateway_timeout(question):
+    if missing_gateway_reply(question) and "504" not in lower and not korean_gateway_timeout(question):
+        log_args = {"query": "upstream", "service": "api-gateway"}
+    elif "504" in lower or "게이트웨이" in lower or "gateway" in lower or korean_gateway_timeout(question):
         log_args = {"query": "Upstream timeout responding 504", "service": "api-gateway"}
     elif "customer_ref" in lower or "슬로우" in lower or "slow query" in lower:
         log_args = {"query": "slow query customer_ref", "service": "mysql"}

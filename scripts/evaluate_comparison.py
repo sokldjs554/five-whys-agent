@@ -207,7 +207,7 @@ async def run_mode(args):
         subsets[status] = {"pass":sum(r["score"]["pass"] for r in group),"runs":len(group)}
     summary = {"started_utc":start,"environment":{"python":platform.python_version(),"platform":platform.platform(),
         "dependencies":{p:metadata.version(p) for p in ["mcp","langgraph","pydantic","numpy"]},
-        "planner_version":os.environ.get("FIVEWHYS_PLANNER_VERSION","v4") if planner else None,
+        "planner_version":os.environ.get("FIVEWHYS_PLANNER_VERSION","v5") if planner else None,
         "implementation_sha256":engine_hashes,"cases_sha256":digest(DATA/"cases.json")},
         "repetitions":args.repeats,"cases":len(cases),"passed":passing,"total":len(records),
         "distinct_model_response_ids":len(model_ids),"prompt_tokens":sum(u.get("prompt_tokens",0) for u in usages),
