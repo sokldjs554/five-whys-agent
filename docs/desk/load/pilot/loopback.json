@@ -1,0 +1,35 @@
+{
+  "traffic": "synthetic_loopback",
+  "workers": 1,
+  "engine": "rules",
+  "design": "48 concurrent submissions; alternate investigation and out-of-scope questions",
+  "client_observed_http": {
+    "202": 32,
+    "429": 16
+  },
+  "client_observed_job_states": {
+    "completed": 16,
+    "withheld": 16
+  },
+  "server": {
+    "start_unix": 1796710223.615758,
+    "end_unix": 1796710239.240176,
+    "seconds": 15.624,
+    "submitted_http": 48,
+    "http_status_counts": {
+      "202": 32,
+      "429": 16
+    },
+    "accepted_fraction": 0.6666666666666666,
+    "http_429_fraction": 0.3333333333333333,
+    "job_status_counts": {
+      "completed": 16,
+      "withheld": 16
+    },
+    "result_jobs_per_second": 2.0481,
+    "queue_wait_ms_p95": 13795.67,
+    "started_jobs": 32,
+    "completion_ms_p95": 14513.36,
+    "result_jobs": 32
+  }
+}
