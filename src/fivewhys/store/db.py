@@ -256,6 +256,25 @@ class LogStore:
         )
         return [dict(r) for r in rows]
 
+    def scoped_chunk_ids(self, doc: str | None, section: str | None) -> set[int]:
+        rows = self._conn.execute(
+            "SELECT id FROM chunks WHERE (? IS NULL OR doc = ?) AND (? IS NULL OR section = ?)",
+            (doc, doc, section, section),
+        )
+        return {row[0] for row in rows}
+
+    def chunks_by_id(self, ids: list[int]) -> dict[int, dict]:
+        chunks = {}
+        # Keep even large caller-supplied limits within SQLite's parameter budget.
+        for start in range(0, len(ids), 900):
+            batch = ids[start:start + 900]
+            params = ",".join("?" for _ in batch)
+            rows = self._conn.execute(
+                f"SELECT id, doc, section, text FROM chunks WHERE id IN ({params})", batch
+            )
+            chunks.update((row["id"], dict(row)) for row in rows)
+        return chunks
+
     def all_chunks(self, *, doc: str | None = None, section: str | None = None) -> list[dict]:
         rows = self._conn.execute(
             "SELECT id, doc, section, text FROM chunks WHERE (? IS NULL OR doc = ?)"

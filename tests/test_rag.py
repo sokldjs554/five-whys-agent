@@ -69,3 +69,24 @@ def test_hybrid_retriever_end_to_end():
     assert results
     assert results[0].doc == "pool-doc"
     store.close()
+
+
+def test_scoped_retrieval_reads_fused_rows_only(monkeypatch):
+    store = LogStore()
+    retriever = HybridRetriever(store, HashingEmbedder(dim=32), VectorStore(dim=32))
+    retriever.index_chunk("other", "요약", "gateway timeout")
+    for section in ("요약", "근본 원인"):
+        retriever.index_chunk("selected", section, "gateway timeout")
+    requests = []
+    original = store.chunks_by_id
+
+    def fetch(ids):
+        requests.append(ids)
+        return original(ids)
+
+    monkeypatch.setattr(store, "chunks_by_id", fetch)
+    result = retriever.search("timeout", k=1, doc="selected", section="근본 원인")
+    assert [(r.doc, r.section) for r in result] == [("selected", "근본 원인")]
+    assert requests == [[result[0].chunk_id]]
+    assert retriever.search("timeout", doc="missing") == []
+    store.close()

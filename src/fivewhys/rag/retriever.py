@@ -63,8 +63,7 @@ class HybridRetriever:
 
     def search(self, query: str, k: int = 5, candidates: int = 20, *,
                doc: str | None = None, section: str | None = None) -> list[RetrievedChunk]:
-        chunk_by_id = {c["id"]: c for c in self._store.all_chunks(doc=doc, section=section)}
-        allowed_ids = set(chunk_by_id) if doc is not None or section is not None else None
+        allowed_ids = self._store.scoped_chunk_ids(doc, section) if doc is not None or section is not None else None
         bm25_ranking = [
             r["id"] for r in self._store.search_chunks(query, limit=candidates, doc=doc, section=section)
         ]
@@ -74,6 +73,7 @@ class HybridRetriever:
         ]
         fused = rrf_fuse([bm25_ranking, vec_ranking], top_k=k)
 
+        chunk_by_id = self._store.chunks_by_id([cid for cid, _ in fused])
         results: list[RetrievedChunk] = []
         for chunk_id, score in fused:
             c = chunk_by_id.get(chunk_id)
