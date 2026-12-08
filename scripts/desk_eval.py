@@ -303,7 +303,7 @@ def export_replays(results_dir):
 if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--mode",choices=["offline","local"],default="offline")
-    p.add_argument("--split",choices=["development","heldout","challenge","search-transfer","ko-gateway","ko-gateway-probe"],default="development")
+    p.add_argument("--split",choices=["development","heldout","challenge","search-transfer","ko-gateway","ko-gateway-probe","ko-missing-reply"],default="development")
     p.add_argument("--repeats",type=int,default=3)
     p.add_argument("--timeout",type=float,default=45.0)
     p.add_argument("--results-dir", type=Path, default=DATA)

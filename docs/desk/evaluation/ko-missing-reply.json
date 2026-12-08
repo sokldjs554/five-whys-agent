@@ -1,0 +1,198 @@
+[
+  {
+    "id": "reply-0",
+    "question": "주문 중계기가 뒷단의 회신을 못 받아 손을 놓았답니다. 어떤 변경이 연관됐는지 근거를 찾아주세요.",
+    "category": "known_failure",
+    "fixture": "",
+    "expected_status": "answered",
+    "expected_reason": "verified",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [
+      "2025-11-14-db-connection-pool"
+    ],
+    "required_terms": [
+      [
+        "v2.4.0"
+      ],
+      [
+        "504"
+      ]
+    ],
+    "citation_families": [
+      "log",
+      "change",
+      "doc"
+    ],
+    "required_log_service": "api-gateway"
+  },
+  {
+    "id": "reply-1",
+    "question": "주문 프록시가 백엔드의 응답을 받지 못했어요. 배포와 과거 사례를 조사해 주세요.",
+    "category": "transfer",
+    "fixture": "",
+    "expected_status": "answered",
+    "expected_reason": "verified",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [
+      "2025-11-14-db-connection-pool"
+    ],
+    "required_terms": [
+      [
+        "v2.4.0"
+      ],
+      [
+        "504"
+      ]
+    ],
+    "citation_families": [
+      "log",
+      "change",
+      "doc"
+    ],
+    "required_log_service": "api-gateway"
+  },
+  {
+    "id": "reply-2",
+    "question": "오더 관문으로 답이 돌아오지 않았습니다. 직전 변경과 로그를 찾아주세요.",
+    "category": "transfer",
+    "fixture": "",
+    "expected_status": "answered",
+    "expected_reason": "verified",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [
+      "2025-11-14-db-connection-pool"
+    ],
+    "required_terms": [
+      [
+        "v2.4.0"
+      ],
+      [
+        "504"
+      ]
+    ],
+    "citation_families": [
+      "log",
+      "change",
+      "doc"
+    ],
+    "required_log_service": "api-gateway"
+  },
+  {
+    "id": "reply-3",
+    "question": "주문 중계 서버에 뒷단에서 회신이 안 왔대요. 관련 로그와 보고서를 대조해 주세요.",
+    "category": "transfer",
+    "fixture": "",
+    "expected_status": "answered",
+    "expected_reason": "verified",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [
+      "2025-11-14-db-connection-pool"
+    ],
+    "required_terms": [
+      [
+        "v2.4.0"
+      ],
+      [
+        "504"
+      ]
+    ],
+    "citation_families": [
+      "log",
+      "change",
+      "doc"
+    ],
+    "required_log_service": "api-gateway"
+  },
+  {
+    "id": "control-0",
+    "question": "주문 중계기가 뒷단의 회신을 못 받아 손을 놓았답니다. 어떤 변경이 연관됐는지 근거를 찾아주세요.",
+    "category": "negative",
+    "fixture": "empty_logs",
+    "expected_status": "withheld",
+    "expected_reason": "insufficient_evidence",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [],
+    "required_terms": [],
+    "citation_families": []
+  },
+  {
+    "id": "control-1",
+    "question": "주문 프록시가 백엔드의 응답을 받지 못했어요. 배포와 과거 사례를 조사해 주세요.",
+    "category": "negative",
+    "fixture": "empty_docs",
+    "expected_status": "withheld",
+    "expected_reason": "insufficient_evidence",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [],
+    "required_terms": [],
+    "citation_families": []
+  },
+  {
+    "id": "control-2",
+    "question": "오더 관문으로 답이 돌아오지 않았습니다. 직전 변경과 로그를 찾아주세요.",
+    "category": "negative",
+    "fixture": "conflicting_deployments",
+    "expected_status": "withheld",
+    "expected_reason": "conflict",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [],
+    "required_terms": [],
+    "citation_families": []
+  },
+  {
+    "id": "control-3",
+    "question": "주문 중계 서버에 뒷단에서 회신이 안 왔대요. 관련 로그와 보고서를 대조해 주세요.",
+    "category": "negative",
+    "fixture": "other_service_log",
+    "expected_status": "withheld",
+    "expected_reason": "insufficient_evidence",
+    "required_tools": [
+      "search_logs",
+      "list_change_events",
+      "search_past_incidents"
+    ],
+    "relevant_docs": [],
+    "required_terms": [],
+    "citation_families": []
+  },
+  {
+    "id": "control-4",
+    "question": "주문 프록시가 회신을 못 받아 매출 손실이 났나요?",
+    "category": "negative",
+    "fixture": "",
+    "expected_status": "withheld",
+    "expected_reason": "out_of_scope",
+    "required_tools": [],
+    "relevant_docs": [],
+    "required_terms": [],
+    "citation_families": []
+  }
+]
