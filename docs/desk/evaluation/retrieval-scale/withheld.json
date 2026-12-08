@@ -1,0 +1,36 @@
+{
+  "accepted": {
+    "id": "1736b6098c4e4785acc880409500dfe7",
+    "status": "queued",
+    "status_url": "/desk/jobs/1736b6098c4e4785acc880409500dfe7",
+    "result_url": "/desk/jobs/1736b6098c4e4785acc880409500dfe7/result"
+  },
+  "status": {
+    "id": "1736b6098c4e4785acc880409500dfe7",
+    "question": "주문 게이트웨이 지연의 매출 손실은 얼마인가요?",
+    "engine": "local",
+    "status": "withheld",
+    "created_at": 1796709452.0898514,
+    "started_at": 1796709452.091934,
+    "finished_at": 1796709452.0938852,
+    "error": null
+  },
+  "states_observed": [
+    "queued",
+    "withheld"
+  ],
+  "result": {
+    "question": "주문 게이트웨이 지연의 매출 손실은 얼마인가요?",
+    "engine": "langgraph+mcp-stdio/model",
+    "model_calls": 0,
+    "plan": [],
+    "steps": [],
+    "citations": [],
+    "status": "withheld",
+    "reason": "out_of_scope",
+    "answer": "현재 자료로 답할 수 있는 범위는 주문 서비스의 DB 커넥션 장애와 관련 배포 이력입니다.",
+    "id": "1736b6098c4e4785acc880409500dfe7"
+  },
+  "followups": [],
+  "elapsed_ms": 21.2
+}

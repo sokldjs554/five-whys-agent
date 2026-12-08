@@ -2,6 +2,10 @@
 
 [최종 회귀 수정·평가·공개 파일 대조](audit.md)
 
+## 2026-12-08 공개본 대조
+
+공개 서버의 index.html·style.css·app.js·runs.json이 소스의 정적 파일과 바이트 단위로 일치했다. Pages에는 기록 17건이 있으며 한국어 게이트웨이 조사와 다른 서비스 로그만 남았을 때의 보류를 볼 수 있다. 검색 최적화 이후의 라이브 REST 검증은 별도 실행 기록으로 제공한다. [Pages 버전](https://github.com/sokldjs554/five-whys-agent/tree/822dcee/desk) · [공개 재생](https://sokldjs554.github.io/five-whys-agent/desk/?run=qwen-after-ko-gw-00) · [최적화 버전](https://github.com/sokldjs554/five-whys-agent/commit/d5afda1) · [현재 REST 검증](evaluation/retrieval-scale/)
+
 ## 두 보고서 비교 배포
 
 근본 원인 구절 두 개를 독립적으로 검색·검증하는 버전은 [`3b2f3ee`](https://github.com/sokldjs554/five-whys-agent/tree/3b2f3eeffe19454a11e6fd393b57fbd4eab0470c)이다. Redis를 포함한 CI에서 테스트 131개가 통과했다. 공개 재생본은 [`b4a6df1`](https://github.com/sokldjs554/five-whys-agent/tree/b4a6df16480be6491372812a7c8b6fd5c5ece516/desk)이며 첫 버전의 보류 기록과 개선 뒤의 성공 기록을 모두 포함한다. [회귀 테스트](https://github.com/sokldjs554/five-whys-agent/actions/runs/45957281724) · [비교 화면](https://sokldjs554.github.io/five-whys-agent/desk/?run=claude-hold-03) · [실행 기록과 비교 평가](evaluation/comparison/) · [PC 화면](captures/comparison-1440.png) · [모바일 화면](captures/comparison-390.png)

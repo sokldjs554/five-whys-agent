@@ -1,5 +1,7 @@
 # GenOS 지원 프로젝트 최종 점검
 
+2026-12-08 재점검에서 공식 공고 17개 항목을 다시 대조하고, 검색 최적화 전후의 결과 일치와 실제 Qwen REST 조사·보류를 확인했다. 아래 본문은 앞선 배포 시점의 평가다. [최신 공고 대조표](requirements.md) · [검색 측정과 실행 원본](evaluation/retrieval-scale/) · [한국어 게이트웨이 평가](evaluation/ko-gateway-results/) · [추론 슬롯 실험](load/qwen-slots/)
+
 주문 서비스 장애를 신고받은 운영자가 배포·로그·과거 보고서를 대조하고, 원인 후보를 인용 원문까지 확인하는 업무를 점검했다. 비교할 보고서 두 건을 지정한 질문과 최근 배포를 과거 보고서 한 건과 대조하는 질문은 서로 다른 조사 계획이 필요하다. 처음에는 후자를 보류하는 회귀가 있었다. 질문의 ‘최근 배포’ 표현을 현재 사건으로 인식하도록 고치고 두 경로를 함께 재검증했다. [수정 및 회귀 테스트](https://github.com/sokldjs554/five-whys-agent/commit/d7675e138fd7d222f186da1034aa071d568c246a) · [수정 전 실행](evaluation/reaudit/before/)
 
 후속 Qwen v3에서 아래 두 검색 실패를 개선했다. 아래 표는 개선 전 시점의 기록이다. [같은 입력 재측정·새 문항 평가](evaluation/query-quality/)
