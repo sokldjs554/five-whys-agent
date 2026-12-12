@@ -1,0 +1,54 @@
+{
+  "as_of": "2026-12-12T15:24:00.058602+00:00",
+  "cohorts": {
+    "external_account": {
+      "requests": 0,
+      "distinct_github_accounts": 0,
+      "author_acknowledged": 0,
+      "without_receipt": 0,
+      "outcomes": {},
+      "backend_submit_http": {},
+      "issue_to_public_result_p95_s": null,
+      "issue_to_worker_prepare_p95_s": null,
+      "backend_queue_p95_s": null,
+      "backend_result_p95_s": null,
+      "issue_numbers": []
+    },
+    "operator": {
+      "requests": 4,
+      "distinct_github_accounts": 1,
+      "author_acknowledged": 1,
+      "without_receipt": 0,
+      "outcomes": {
+        "answered": 3,
+        "withheld": 1
+      },
+      "backend_submit_http": {
+        "202": 4
+      },
+      "issue_to_public_result_p95_s": 51.0,
+      "issue_to_worker_prepare_p95_s": 10.601,
+      "backend_queue_p95_s": 0.032,
+      "backend_result_p95_s": 9.276,
+      "issue_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "automation": {
+      "requests": 0,
+      "distinct_github_accounts": 0,
+      "author_acknowledged": 0,
+      "without_receipt": 0,
+      "outcomes": {},
+      "backend_submit_http": {},
+      "issue_to_public_result_p95_s": null,
+      "issue_to_worker_prepare_p95_s": null,
+      "backend_queue_p95_s": null,
+      "backend_result_p95_s": null,
+      "issue_numbers": []
+    }
+  }
+}

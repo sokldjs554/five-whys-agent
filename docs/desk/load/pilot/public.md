@@ -23,4 +23,4 @@
 
 ## 개통 점검
 
-Codex가 저장소 운영자 계정으로 질문 두 건을 제출해 정상 답변과 범위 밖 보류를 검증했다. 1번은 Qwen을 한 번 호출해 게이트웨이 504 로그·배포·보고서를 인용했고, 2번은 매출을 계산할 근거가 없어 모델 호출 전에 보류했다. 두 건 모두 내부 HTTP 202를 받았다. 외부 참여 실적은 이후 참여자가 직접 제출해야 기록된다. [운영자 답변 원본](https://github.com/sokldjs554/five-whys-agent/issues/1#issuecomment-7654124403) · [운영자 보류 원본](https://github.com/sokldjs554/five-whys-agent/issues/2#issuecomment-7654122104)
+Codex가 저장소 운영자 계정으로 질문 네 건을 제출해 정상 답변, 범위 밖 보류, 작성자 확인과 도구 원문 공개를 검증했다. 1번은 Qwen을 한 번 호출해 게이트웨이 504 로그·배포·보고서를 인용했고, 2번은 매출을 계산할 근거가 없어 모델 호출 전에 보류했다. 3번은 두 보고서 비교 결과에 운영자가 👀 반응을 남겼고, 같은 실행을 재시도했을 때 댓글과 조사가 중복되지 않았다. 4번은 공개 댓글의 상세 기록에서 세 도구의 실제 입력·반환값과 모델을 다시 읽어 검증했다. 네 건 모두 내부 HTTP 202를 받았다. 외부 참여 실적은 이후 참여자가 직접 제출해야 기록된다. [시점별 계정·요청·지연 스냅샷](opening-snapshot.json) · [작성자 확인과 비교 결과](https://github.com/sokldjs554/five-whys-agent/issues/3) · [공개 도구 추적](https://github.com/sokldjs554/five-whys-agent/issues/4) · [운영자 답변 원본](https://github.com/sokldjs554/five-whys-agent/issues/1#issuecomment-7654124403) · [운영자 보류 원본](https://github.com/sokldjs554/five-whys-agent/issues/2#issuecomment-7654122104)
