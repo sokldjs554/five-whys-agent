@@ -51,6 +51,13 @@ jobs:
           done
           tail -30 "$RUNNER_TEMP/model.log" "$RUNNER_TEMP/api.log"
           exit 1
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.intake.outputs.eligible == 'true'
+        with:
+          name: public-investigation-trace
+          path: ${{ runner.temp }}/result.json
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Return result to the opting-in issue
         if: always() && steps.intake.outputs.eligible == 'true'
         run: python3 scripts/pilot/public_pilot.py publish --capture "$RUNNER_TEMP/result.json"

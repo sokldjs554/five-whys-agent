@@ -46,3 +46,12 @@ def test_receipt_requires_actions_bot_and_same_issue(monkeypatch):
     monkeypatch.setattr(pilot, "gh", lambda *args, **kwargs: comments)
     assert pilot.receipt_from(1) == ({"issue": 1, "run_id": "observed"}, "T")
     assert pilot.receipt_from(3) is None
+
+
+def test_receipt_acknowledgement_requires_submitter_reaction(monkeypatch):
+    comment = {"user":{"id":41898282}, "id":99, "body":pilot.MARKER+'{"issue": 1} -->',
+               "created_at":"T", "reactions":{"eyes":1}}
+    reactions = [{"user":{"id":9}, "content":"eyes"}, {"user":{"id":8}, "content":"+1"}]
+    monkeypatch.setattr(pilot, "gh", lambda path, **_: reactions if "/reactions?" in path else [comment])
+    assert pilot.receipt_from(1, 9)[0]["author_acknowledged"]
+    assert not pilot.receipt_from(1, 8)[0]["author_acknowledged"]

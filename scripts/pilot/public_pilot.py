@@ -54,12 +54,19 @@ def gh(path, payload=None, pages=False):
     return [json.loads(line) for line in raw.splitlines()] if pages else json.loads(raw)
 
 
-def receipt_from(issue_number):
+def receipt_from(issue_number, author_id=None):
     for comment in gh(f"issues/{issue_number}/comments?per_page=100", pages=True):
         body = comment["body"]
         if comment["user"]["id"] == 41898282 and body.startswith(MARKER):
             data = json.loads(body.splitlines()[0][len(MARKER):-4])
             if data["issue"] == issue_number:
+                if author_id is not None:
+                    data["author_acknowledged"] = False
+                    if comment.get("reactions", {}).get("eyes", 0):
+                        reactions = gh(f"issues/comments/{comment['id']}/reactions?per_page=100", pages=True)
+                        data["author_acknowledged"] = any(
+                            r["content"] == "eyes" and r["user"]["id"] == author_id for r in reactions
+                        )
                 return data, comment["created_at"]
     return None
 
@@ -155,6 +162,7 @@ def publish(out):
     if steps:
         body.append("실행한 도구 · " + " → ".join(steps))
     body.append(f"[실행 기록과 코드 버전](https://github.com/{REPO}/actions/runs/{record['run_id']})")
+    body.append("질문 작성자가 이 댓글에 👀 반응을 남기면 집계에 ‘결과 확인’으로 기록됩니다.")
     gh(f"issues/{issue['number']}/comments", {"body": "\n\n".join(body)})
     if outcome == "failed":
         raise SystemExit("Failed pilot execution recorded")
@@ -173,6 +181,7 @@ def summarize(rows):
         resolved = [(r,t) for r,t in complete if r["outcome"] in {"answered","withheld"}]
         by_cohort[group] = {
             "requests": len(items), "distinct_github_accounts": len({i["user"]["id"] for i,_ in items}),
+            "author_acknowledged": sum(bool(r.get("author_acknowledged")) for r,_ in complete),
             "without_receipt": len(items)-len(complete), "outcomes": dict(outcomes),
             "backend_submit_http": dict(Counter(str(r["submit_http"]) for r,_ in complete if r["submit_http"])),
             "issue_to_public_result_p95_s": p95([seconds(r["opened"],t) for r,t in resolved]),
@@ -189,7 +198,7 @@ def report():
     for issue in gh(f"issues?state=all&labels={LABEL}&per_page=100", pages=True):
         if "pull_request" in issue:
             continue
-        receipt = receipt_from(issue["number"])
+        receipt = receipt_from(issue["number"], issue["user"]["id"])
         if receipt or question_from(normalize(issue)):
             rows.append((issue, receipt))
     print(json.dumps(summarize(rows), indent=2))

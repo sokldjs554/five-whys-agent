@@ -1,5 +1,9 @@
 # Five Whys Agent
 
+### 공개 조사 파일럿
+
+[GitHub에서 실제 조사 요청](https://github.com/sokldjs554/five-whys-agent/issues/new?template=desk-pilot.yml) · [참여 방법과 결과 확인 및 운영 집계](docs/desk/load/pilot/public.md)
+
 **GenOS 지원 프로젝트 · 주문 서비스 장애 조사 데스크**　[키 없이 공개 데모 열기](https://sokldjs554.github.io/five-whys-agent/desk/) · [구조·실행·검증 자료](docs/desk/README.md) · [공고 대조표](docs/desk/requirements.md)
 
 두 장애 보고서의 원인이 어떻게 다른지, 어느 쪽이 현재 주문 장애의 로그·배포와 일치하는지 조사합니다. 공개 화면에는 Claude·Qwen·규칙 계획기로 만든 기록 17건이 있습니다. 결론 옆 인용을 누르면 원문이 열리고, 호출 기록에서는 모델이 제안한 계획과 실제 도구 입력·결과를 대조할 수 있습니다. 새 질문은 로컬 API에서 실행합니다. [한국어 게이트웨이 조사](docs/desk/evaluation/ko-gateway-results/) · [Qwen 검색어 개선과 평가](docs/desk/evaluation/query-quality/) · [Claude 비교 사례](https://sokldjs554.github.io/five-whys-agent/desk/?run=claude-hold-03) · [보류 사례](https://sokldjs554.github.io/five-whys-agent/desk/?run=hold-05) · [최종 점검과 남은 한계](docs/desk/audit.md)
