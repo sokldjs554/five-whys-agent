@@ -1,0 +1,31 @@
+name: Public pilot operating report
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Public incident pilot]
+    types: [completed]
+permissions:
+  contents: read
+  issues: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Summarize public issue receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/pilot/public_pilot.py report > pilot-report.json
+          echo '## 파일럿 운영 집계' >> "$GITHUB_STEP_SUMMARY"
+          echo 'external_account는 외부 GitHub 계정, operator는 운영자, automation은 봇 계정입니다. 시간 단위는 초입니다.' >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+          cat pilot-report.json >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-pilot-report
+          path: pilot-report.json

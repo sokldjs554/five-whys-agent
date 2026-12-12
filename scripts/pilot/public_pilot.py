@@ -47,11 +47,11 @@ def cohort(issue):
 def gh(path, payload=None, pages=False):
     cmd = ["gh", "api", f"repos/{REPO}/{path}"]
     if pages:
-        cmd += ["--paginate", "--slurp"]
+        cmd += ["--paginate", "--jq", ".[] | @json"]
     if payload is not None:
         cmd += ["--method", "POST", "--input", "-"]
-    value = json.loads(subprocess.check_output(cmd, input=json.dumps(payload).encode() if payload else None))
-    return [entry for page in value for entry in page] if pages else value
+    raw = subprocess.check_output(cmd, input=json.dumps(payload).encode() if payload else None)
+    return [json.loads(line) for line in raw.splitlines()] if pages else json.loads(raw)
 
 
 def receipt_from(issue_number):

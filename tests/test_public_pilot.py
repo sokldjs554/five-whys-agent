@@ -33,3 +33,16 @@ def test_public_pilot_counts_receipt_once_and_keeps_external_operator_and_bot_se
     assert groups["automation"]["requests"] == 1
     assert groups["operator"]["issue_to_public_result_p95_s"] == 60
     assert groups["operator"]["backend_result_p95_s"] == 3.5
+
+
+def test_receipt_requires_actions_bot_and_same_issue(monkeypatch):
+    import json
+
+    def comment(actor, issue_number):
+        data = json.dumps({"issue": issue_number, "run_id": "observed"})
+        return {"user": {"id": actor}, "body": pilot.MARKER + data + " -->\nresult", "created_at": "T"}
+
+    comments = [comment(12, 1), comment(41898282, 2), comment(41898282, 1)]
+    monkeypatch.setattr(pilot, "gh", lambda *args, **kwargs: comments)
+    assert pilot.receipt_from(1) == ({"issue": 1, "run_id": "observed"}, "T")
+    assert pilot.receipt_from(3) is None
