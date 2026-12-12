@@ -161,6 +161,14 @@ def publish(out):
     steps = [step['tool'] for step in result.get("steps", [])]
     if steps:
         body.append("실행한 도구 · " + " → ".join(steps))
+    if result:
+        trace = {key: result[key] for key in ("plan", "steps", "model_usage", "reason") if key in result}
+        detail = escape(json.dumps(trace, indent=2, ensure_ascii=False))
+        if len(detail) + sum(map(len, body)) < 60000:
+            body.append("<details><summary>실제 도구 입력·반환값과 모델 기록</summary>\n\n<pre>"
+                        + detail + "</pre>\n\n</details>")
+        else:
+            body.append("전체 실행 기록은 아래 실행의 public-investigation-trace 아티팩트에 있습니다.")
     body.append(f"[실행 기록과 코드 버전](https://github.com/{REPO}/actions/runs/{record['run_id']})")
     body.append("질문 작성자가 이 댓글에 👀 반응을 남기면 집계에 ‘결과 확인’으로 기록됩니다.")
     gh(f"issues/{issue['number']}/comments", {"body": "\n\n".join(body)})
