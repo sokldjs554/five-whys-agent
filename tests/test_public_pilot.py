@@ -1,0 +1,35 @@
+import importlib.util
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location(
+    "public_pilot", Path(__file__).resolve().parents[1] / "scripts/pilot/public_pilot.py"
+)
+pilot = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pilot)
+
+
+def issue(number=1, association="NONE", kind="User"):
+    return dict(number=number, user={"login":"test", "id":number, "type":kind},
+                author_association=association,
+                body=f"### 조사 질문\r\n\r\n중계기 로그 조사\r\n\r\n### 공개 실행 동의\r\n\r\n- [x] {pilot.CONSENT}")
+
+
+def test_pilot_requires_explicit_consent_and_bounded_question():
+    data = pilot.normalize(issue())
+    assert pilot.question_from(data) == "중계기 로그 조사"
+    for body in [data["body"].replace("[x]", "[ ]"), data["body"]+" 다른 내용",
+                 data["body"].replace("중계기 로그 조사","x"*701), "### 기타"]:
+        assert pilot.question_from(dict(data,body=body)) is None
+
+
+def test_public_pilot_counts_receipt_once_and_keeps_external_operator_and_bot_separate():
+    stamp = "2026-12-12T01:00:00Z"
+    record = dict(outcome="answered",cohort="operator",submit_http=202,opened=stamp,prepared=stamp,
+                  queue_s=1.25, job_s=3.50)
+    groups = pilot.summarize([(issue(1,"OWNER"),(record,"2026-12-12T01:01:00Z")),
+                              (issue(2),None), (issue(3,"NONE","Bot"),None)])["cohorts"]
+    assert groups["external_account"]["without_receipt"] == 1
+    assert groups["external_account"]["issue_to_public_result_p95_s"] is None
+    assert groups["automation"]["requests"] == 1
+    assert groups["operator"]["issue_to_public_result_p95_s"] == 60
+    assert groups["operator"]["backend_result_p95_s"] == 3.5
