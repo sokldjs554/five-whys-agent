@@ -6,7 +6,7 @@ sha=77d2a25c4d12b8cb2cd997f44533663b84a5e38a
 git cat-file -e "$sha^{tree}"
 target="$root/base/runner/vendor/fivewhys-agent"
 mkdir -p "$target"
-git archive "$sha" -- pyproject.toml README.md src desk-demo/runs.json | tar xf - -C "$target"
+git -C "$(git rev-parse --show-toplevel)" archive "$sha" -- pyproject.toml README.md src desk-demo/runs.json | tar xf - -C "$target"
 echo "$sha" >"$target/REVISION"
 python3.12 -m venv tools
 tools/bin/python -m pip install -r lab/locust.lock

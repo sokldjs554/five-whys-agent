@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 466" role="img" aria-label="대기열을 늘렸을 때의 처리량과 지연" font-family="Pretendard, Noto Sans KR, Malgun Gothic, sans-serif"><title>대기열을 늘렸을 때의 처리량과 지연</title>
+<rect x="0" y="0" width="1120" height="466" rx="20" fill="#fafbff"/>
+<rect x="40" y="32" width="40" height="5" rx="2" fill="#2553dd"/>
+<text x="40" y="77" fill="#12204b" font-size="30" font-weight="700" text-anchor="start">대기열을 늘렸을 때의 처리량과 지연</text>
+<text x="40" y="112" fill="#526283" font-size="18" font-weight="400" text-anchor="start">C 구성   ·   동시 20건씩 3회   ·   왼쪽은 제출 60건의 결과, 오른쪽은 완료된 요청의 p95</text>
+<text x="42" y="170" fill="#526283" font-size="17" font-weight="600" text-anchor="start">상한</text>
+<text x="199" y="170" fill="#2553dd" font-size="17" font-weight="700" text-anchor="start">완료</text>
+<text x="268" y="170" fill="#7545d8" font-size="17" font-weight="700" text-anchor="start">HTTP 429</text>
+<text x="645" y="170" fill="#526283" font-size="17" font-weight="600" text-anchor="start">완료 시간 p95</text>
+<text x="44" y="218" fill="#12204b" font-size="21" font-weight="600" text-anchor="start">6 건</text>
+<rect x="162" y="193" width="108" height="34" rx="0" fill="#2553dd"/>
+<rect x="270" y="193" width="252" height="34" rx="0" fill="#7545d8"/>
+<text x="216.0" y="218" fill="white" font-size="19" font-weight="700" text-anchor="middle">18</text>
+<text x="396.0" y="218" fill="white" font-size="19" font-weight="700" text-anchor="middle">42</text>
+<rect x="645" y="201" width="82.5903" height="16" rx="6" fill="#2553dd"/>
+<text x="738.5903" y="218" fill="#12204b" font-size="18" font-weight="600" text-anchor="start">3.18 초</text>
+<text x="44" y="281" fill="#12204b" font-size="21" font-weight="600" text-anchor="start">12 건</text>
+<rect x="162" y="256" width="216" height="34" rx="0" fill="#2553dd"/>
+<rect x="378" y="256" width="144" height="34" rx="0" fill="#7545d8"/>
+<text x="270.0" y="281" fill="white" font-size="19" font-weight="700" text-anchor="middle">36</text>
+<text x="450.0" y="281" fill="white" font-size="19" font-weight="700" text-anchor="middle">24</text>
+<rect x="645" y="264" width="178.69462" height="16" rx="6" fill="#2553dd"/>
+<text x="834.69462" y="281" fill="#12204b" font-size="18" font-weight="600" text-anchor="start">6.87 초</text>
+<text x="44" y="344" fill="#12204b" font-size="21" font-weight="600" text-anchor="start">20 건</text>
+<rect x="162" y="319" width="360" height="34" rx="0" fill="#2553dd"/>
+<rect x="522" y="319" width="0" height="34" rx="0" fill="#7545d8"/>
+<text x="342.0" y="344" fill="white" font-size="19" font-weight="700" text-anchor="middle">60</text>
+<rect x="645" y="327" width="300.55037999999996" height="16" rx="6" fill="#2553dd"/>
+<text x="956.5503799999999" y="344" fill="#12204b" font-size="18" font-weight="600" text-anchor="start">11.56 초</text>
+<text x="40" y="408" fill="#526283" font-size="17" font-weight="400" text-anchor="start">추가 실험에서 동시 100건을 모두 받도록 두 제한을 함께 완화했다. 300건 중 300건을 완료했다.</text>
+<text x="40" y="435" fill="#526283" font-size="17" font-weight="400" text-anchor="start">이때 평균 큐 대기는 26.45초, 완료 시간 p95는 52.80초였다.</text>
+</svg>
