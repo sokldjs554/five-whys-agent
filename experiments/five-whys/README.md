@@ -1,5 +1,9 @@
 # Five Whys AI · V16 성능 실험과 V17 익명 재평가
 
+**[후속 검증](validation/) · [실제 재평가 집계](validation/PAIRED.md) · [검색 비교](validation/SEARCH.md) · [9개 부하 구성](validation/LOAD.md)**
+
+아래는 최초 검증 시점의 안내다. 후속 검증에는 익명화한 분석과 합성 시험 원본을 추가했다.
+
 **[실험 결과와 그래프](results/REPORT.md) · [실행 원본 ZIP](results/raw/) · [전체 실행별 CSV](results/all-cases.csv)**
 
 V16의 응답 흐름을 고정하고, V17 웹 화면과 별도 실험용 큐를 분리했다. 이 폴더에는 참여자 질문, 평가, 비공개 키, 운영 DB와 호스팅 매니페스트가 없다.

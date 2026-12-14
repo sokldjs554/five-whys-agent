@@ -1,0 +1,77 @@
+{
+  "invites": 10,
+  "matched": 10,
+  "submitted": 10,
+  "missing": 0,
+  "revisions": 0,
+  "duplicates": 0,
+  "states": {
+    "held": 9,
+    "partial": 1
+  },
+  "up": 5,
+  "equal": 5,
+  "down": 0,
+  "scores": {
+    "initial": {
+      "mean": 3.1,
+      "counts1to5": [
+        2,
+        0,
+        3,
+        5,
+        0
+      ]
+    },
+    "overall": {
+      "mean": 4.3,
+      "counts1to5": [
+        0,
+        0,
+        0,
+        7,
+        3
+      ]
+    },
+    "accuracy": {
+      "mean": 5,
+      "counts1to5": [
+        0,
+        0,
+        0,
+        0,
+        10
+      ]
+    },
+    "relevance": {
+      "mean": 4.1,
+      "counts1to5": [
+        0,
+        0,
+        0,
+        9,
+        1
+      ]
+    },
+    "clarity": {
+      "mean": 4.5,
+      "counts1to5": [
+        0,
+        0,
+        0,
+        5,
+        5
+      ]
+    },
+    "nextSteps": {
+      "mean": 4.7,
+      "counts1to5": [
+        0,
+        0,
+        0,
+        3,
+        7
+      ]
+    }
+  }
+}
