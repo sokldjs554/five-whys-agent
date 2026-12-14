@@ -1,5 +1,17 @@
 # Five Whys Agent
 
+## Five Whys AI · 공개 서비스와 검증 결과
+
+[공개 서비스 열기](https://five-whys-ai.ykh13571.chatgpt.site/) · [아키텍처와 버전 대조](https://github.com/sokldjs554/five-whys-agent/blob/0b7e62726e750f0c51eb55d0c1956ead5fb3aaf7/experiments/five-whys/validation/README.md) · [실행 및 재현](https://github.com/sokldjs554/five-whys-agent/blob/0b7e62726e750f0c51eb55d0c1956ead5fb3aaf7/experiments/five-whys/validation/REPRODUCE.md) · [제논 공고 대조와 수행 주체](https://github.com/sokldjs554/five-whys-agent/blob/0b7e62726e750f0c51eb55d0c1956ead5fb3aaf7/experiments/five-whys/validation/ROLE.md)
+
+| 검증 범위 | 결과 | 해석 시 주의점 |
+|---|---|---|
+| [실제 운영 평가 10쌍](https://github.com/sokldjs554/five-whys-agent/blob/0b7e62726e750f0c51eb55d0c1956ead5fb3aaf7/experiments/five-whys/validation/PAIRED.md) | 전체 만족도 3.1 → 4.3점, 5건 상승 · 5건 유지 | 재평가는 9건 보류와 1건 부분 답변이다. |
+| [격리 검색 평가 900회](https://github.com/sokldjs554/five-whys-agent/blob/0b7e62726e750f0c51eb55d0c1956ead5fb3aaf7/experiments/five-whys/validation/SEARCH.md) | 필수 근거 전부 회수@3 19.4% → 96.8%, 별도 검증 20% → 90% | 평균 지연 321 → 737ms. 개선 후보를 공개 서비스에 배포하지 않았다. |
+| [합성 부하 실험 9개 구성](https://github.com/sokldjs554/five-whys-agent/blob/0b7e62726e750f0c51eb55d0c1956ead5fb3aaf7/experiments/five-whys/validation/LOAD.md) | 16,038건 중 완료 7,020건, HTTP 429 거절 9,018건 | 기본 제한에서 동시 추론 요청 100건 중 12건만 접수했다. |
+
+공개 서비스는 V17 화면과 V16 답변 로직을 사용한다. 검증 코드를 실행할 때는 [실험 커밋](https://github.com/sokldjs554/five-whys-agent/commit/0b7e62726e750f0c51eb55d0c1956ead5fb3aaf7)을 체크아웃한다. 아래는 이전 GitHub 파일럿과 별도 데모의 개발 기록이다.
+
 ## 공개 조사 파일럿
 
 [GitHub에서 실제 조사 요청](https://github.com/sokldjs554/five-whys-agent/issues/new?template=desk-pilot.yml) · [참여 방법과 결과 확인 및 운영 집계](docs/desk/load/pilot/public.md)
