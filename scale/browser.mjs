@@ -1,0 +1,64 @@
+import {createRequire} from 'node:module'
+const {chromium}=createRequire(import.meta.url)('playwright')
+const browser=await chromium.launch()
+try{
+ for(const width of [390,1440]){
+  const context=await browser.newContext({viewport:{width,height:width===390?844:1024},serviceWorkers:'block',locale:'ko-KR'})
+  const page=await context.newPage()
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message.slice(0,180)))
+  let cookie=''
+  await page.route('**/*',async route=>{
+    const req=route.request()
+    const url=new URL(req.url())
+    if(url.origin!=='https://lab.invalid')return route.abort()
+    const headers={'content-type':'application/json',cookie}
+    if(url.pathname.startsWith('/api/admin/')||url.pathname==='/api/metrics'){
+      headers['oai-authenticated-user-email']=env.OWNER_EMAIL
+      headers['oai-authenticated-user-id']='synthetic'
+    }
+    const res=await worker.fetch(new Request(url,{headers,method:req.method(),body:req.postData()||undefined}),env,{waitUntil(){}})
+    if(res.headers.has('set-cookie'))cookie=res.headers.get('set-cookie').split(';')[0]
+    const responseHeaders=Object.fromEntries(res.headers)
+    delete responseHeaders['set-cookie']
+    await route.fulfill({status:res.status,headers:responseHeaders,body:Buffer.from(await res.arrayBuffer())})
+  })
+  page.setDefaultTimeout(15000)
+  const noScroll=async()=>assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth+1))
+  try{
+    await page.goto('https://lab.invalid/participate')
+    await page.locator('.studygo').waitFor()
+    await page.evaluate(()=>document.fonts.ready)
+    await noScroll()
+    assert.equal(await page.locator('.studygo').isDisabled(),true)
+    await page.screenshot({path:process.env.SHOTS+'/invite-'+width+'.png',fullPage:true})
+    await page.locator('input[type=checkbox]').check()
+    await page.locator('.studygo').click()
+    await page.locator('.pass').waitFor()
+    await page.reload()
+    await page.locator('.pass').waitFor()
+    await page.locator('.studygo').click()
+    await page.locator('.enrolled').waitFor()
+    await page.locator('textarea').first().fill('추천 모델 지연 원인은?')
+    await page.locator('textarea').first().press('Enter')
+    await page.waitForURL('**/#run/*')
+    await page.goto('https://lab.invalid/?admin=1')
+    await page.locator('.field .fscores').waitFor()
+    await page.evaluate(()=>document.fonts.ready)
+    await noScroll()
+    assert.ok((await page.locator('.field .fscores').innerText()).includes('접수한 질문'))
+    await page.locator('.field').evaluate(el=>{const b=document.createElement('p');b.innerText='격리 화면 검사 · 합성 데이터 · SQLite';b.style='color:#a4baff;margin:0 0 15px';el.prepend(b)})
+    await page.locator('.field').screenshot({path:process.env.SHOTS+'/panel-'+width+'.png'})
+    await page.getByLabel('관측 출처').selectOption('concurrent')
+    await page.locator('.fieldzero').waitFor()
+    await page.goto('https://lab.invalid/participate')
+    await page.locator('button.endstudy').click()
+    await page.getByRole('status').waitFor()
+    await page.goto('https://lab.invalid/participate?group=1')
+    await page.getByText(/동시 접속 실험/).first().waitFor()
+    assert.deepEqual(errors,[])
+    console.log('Verified participation through dashboard',width)
+  }catch(e){console.error('Stage',page.url().split('#')[0],errors);throw e}
+  finally{await context.close()}
+ }
+}finally{await browser.close()}
