@@ -1,6 +1,12 @@
 # Five Whys Agent
 
-## Five Whys AI V18 · 2026-12-15 UTC
+## Five Whys AI V19 · 2026-12-15 UTC
+
+[공개 조사](https://five-whys-ai.ykh13571.chatgpt.site/) · [핵심 수치와 원자료](scale/) · [Kind 워커 복구와 HPA](scale/KIND.md) · [공개 모니터링과 참여](scale/FIELD.md) · [재현 가이드](scale/REPRODUCE.md) · [제논 항목 대조](scale/ROLE.md)
+
+무료 공개 서비스에는 참여 동의와 그룹별 관측을 추가했다. 별도의 GitHub Actions Kind에서 실제 Qwen, MCP, Redis 작업 분배, 워커·모델 장애, 롤링 업데이트와 HPA를 확인했다. 아래 V18 자료는 해당 시점의 기록이며 K3s 제약 이후 Kind 실행에 성공했다.
+
+## 이전 Five Whys AI V18 · 2026-12-15 UTC
 
 [실제 공개 조사](https://five-whys-ai.ykh13571.chatgpt.site/) · [최종 기술 검증과 버전](experiments/five-whys/submission/) · [3분 시연](experiments/five-whys/submission/DEMO.md) · [직접 재현](experiments/five-whys/submission/PRACTICE.md) · [제논 공고 대조](experiments/five-whys/submission/ROLE.md)
 
