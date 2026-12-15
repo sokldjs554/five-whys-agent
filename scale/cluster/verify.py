@@ -28,7 +28,7 @@ def pod(name='worker'):
 def state():
     rows=[]
     for p in read('pods')['items']:
-        c=p['status']['containerStatuses'][0]
+        c=(p['status'].get('containerStatuses') or [dict(ready=False,restartCount=0)])[0]
         rows.append(dict(name=p['metadata']['name'],phase=p['status']['phase'],ready=c['ready'],
                          started=c.get('started'),restarts=c['restartCount'],resources=p['spec']['containers'][0]['resources']))
     note('pods',rows=rows)
@@ -53,7 +53,7 @@ def result(x,stage,issued):
     refs=y.get('refs') or []
     text=' '.join(p['text'] for p in y.get('points',[]))
     quality=(('504' in text and 'change:2' in refs and any(k.startswith('log:') for k in refs)) if not x['q']
-             else ('공통점' in text and '차이점' in text and len(refs)==2 and len(set(k.split(':')[1] for k in refs))==2))
+             else ('공통점' in text and '차이점' in text and len(refs)==2 and {k.split(':')[1] for k in refs}=={'2025-11-14-db-connection-pool','2025-01-17-cache-stampede'}))
     note('request',stage=stage,id=x['id'],q=x['q'],wall=round(time.monotonic()-issued,3),valid=quality,
          **{a:b for a,b in y.items() if a!='points'})
     assert y.get('status')=='answered' and y['calls']==1 and y['tokens']>0 and y['commits']==1 and quality,y
@@ -91,6 +91,22 @@ for name in ('api','broker','worker','model'):
     cmd='cat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max'
     note('cgroup',service=name,limits=k('exec','deploy/'+name,'--','sh','-c',cmd).splitlines())
 workload(2,'warm',1)
+t=time.monotonic()
+first=submit()
+assert call('submit',first)['duplicate']
+try:call('submit',dict(first,q=1));raise AssertionError('conflict accepted')
+except HTTPError as e:assert e.code==409
+prior=result(first,'cache-seed',t)
+assert call('submit',first)['duplicate']
+hit=dict(first,id=uuid.uuid4().hex,type='cache')
+assert call('submit',hit)['cached']==1
+a=call('result',dict(id=hit['id']))
+assert a['cache'] and not a['calls'] and a['points']==prior['points'] and a['refs']==prior['refs']
+miss=dict(hit,id=uuid.uuid4().hex,client=uuid.uuid4().hex)
+t=time.monotonic()
+assert call('submit',miss)['cached']==0
+result(miss,'other-client',t)
+note('cache-scope',callsOnHit=a['calls'],crossClient=False,duplicateBefore=True,duplicateAfter=True,conflict=409)
 for count in [1,2,4]:
     scale(count)
     workload(4*count,'preload'+str(count),count)
@@ -169,7 +185,7 @@ assert 'REVISION_PROBE' not in [v['name'] for v in pod()[0]['spec']['containers'
 req(1,'rollback')
 note('rollback',success=True)
 k('apply','-f','cluster/hpa.yaml')
-until(lambda:read('hpa','worker').get('status',{}).get('currentMetrics',[{}])[0].get('resource',{}).get('current',{}).get('averageValue'),120,5)
+until(lambda:(read('hpa','worker').get('status',{}).get('currentMetrics') or [{}])[0].get('resource',{}).get('current',{}).get('averageValue'),120,5)
 initial=hpa()
 maximum=initial
 t=time.monotonic()

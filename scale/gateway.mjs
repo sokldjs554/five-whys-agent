@@ -82,7 +82,7 @@ createServer(async(req,res)=>{
    if(!Number.isInteger(b.q)||!plans[b.q]||!/^\w{1,60}$/.test(b.client)||!['model','cache','hold','infra','poison'].includes(b.type))return reply(400,{})
    let plan=plans[b.q], infra=b.type==='infra'
    let [code,n,cached]=await evaluate(admit,b.id,b.client+':'+b.q+':'+(infra?'i':'m'),b.client,b.type,Date.now(),
-    infra?256:env.CAP||24,env.RATE||(infra?3000:120),plan.hold?JSON.stringify(plan.hold):'',+!!(b.type==='cache'),plan.query||questions[b.q])
+    env.CAP||(infra?256:24),env.RATE||(infra?3000:120),plan.hold?JSON.stringify(plan.hold):'',+!!(b.type==='cache'),plan.query||questions[b.q])
    if(!code){res.setHeader('Retry-After',n);return reply(429,{cause:n===60?'rate':'queue'})}
    return reply(code<0?409:code===2?200:202,{depth:n,cached,duplicate:code===2})
   }
