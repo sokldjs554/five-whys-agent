@@ -68,7 +68,7 @@ def workload(n,tag,concurrency=8):
     note('batch',stage=tag,n=n,elapsed=round(elapsed,3),tps=round(n/elapsed,3),workers=dict(Counter(r['worker'] for r in rows)),
          avgMs=round(statistics.mean(r['ms'] for r in rows)),p95Ms=sorted(r['ms'] for r in rows)[int(.95*n-.00001)])
     assert not call('stats')['active']
-def control(*cmd):return k('exec','deploy/worker','--',*cmd)
+def control(name,*cmd):return k('exec',name,'--',*cmd)
 def rollout():
     k('rollout','status','deploy/worker','--timeout=140s')
     until(lambda:ready(1))
@@ -112,20 +112,23 @@ for count in [1,2,4]:
     workload(4*count,'preload'+str(count),count)
     for r in range(3):workload(12,f'scale{count}-{r}')
 scale(1)
+# Avoid targeting a terminating Pod left over from scale-down.
+until(lambda:len(read('pods','-l','app=worker')['items'])==1 and ready(1) and endpoints()==1)
 p=pod()[0]['metadata']['name']
-control('touch','/tmp/fail-ready')
-until(lambda:endpoints()==0,40)
+priorRestarts=pod()[0]['status']['containerStatuses'][0]['restartCount']
+control(p,'touch','/tmp/fail-ready')
+until(lambda:endpoints()==0 and not ready(1),40)
 note('removed-from-service',pod=p)
-control('rm','/tmp/fail-ready')
-until(lambda:endpoints()==1,45)
+control(p,'rm','/tmp/fail-ready')
+until(lambda:endpoints()==1 and ready(1),45)
 note('rejoined-service',pod=p)
-control('touch','/tmp/fail-live')
+control(p,'touch','/tmp/fail-live')
 t=time.monotonic()
-until(lambda:pod()[0]['status']['containerStatuses'][0]['restartCount']>0,100)
+until(lambda:pod()[0]['status']['containerStatuses'][0]['restartCount']>priorRestarts,100)
 until(lambda:ready(1))
 note('liveness-restart',elapsed=round(time.monotonic()-t,3))
 req(0,'pre-kill')
-control('touch','/tmp/hold-claim')
+control(p,'touch','/tmp/hold-claim')
 issued=time.monotonic()
 x=submit()
 assert call('submit',x)['duplicate']
@@ -159,7 +162,7 @@ note('model-recovered',elapsed=round(time.monotonic()-issued,3),attempts=y['atte
 scale(4)
 k('scale','deploy/model','--replicas=2')
 k('rollout','status','deploy/model','--timeout=120s')
-assert sum(len(s.get('addresses',[])) for s in read('endpoints','model')['subsets'])==2
+until(lambda:sum(len(s.get('addresses',[])) for s in read('endpoints','model').get('subsets',[]))==2)
 workload(8,'replica-preload')
 for i in range(3):workload(12,'two-models-'+str(i))
 for server in pod('model'):
