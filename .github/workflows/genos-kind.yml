@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 28
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -32,3 +32,31 @@ jobs:
           kubectl get nodes -o wide
           kubectl wait -n kube-system --for=condition=Ready pod -l k8s-app=kube-dns --timeout=90s
           kubectl get pods -A
+      - name: Build real API, agent and model
+        working-directory: scale
+        run: |
+          mkdir -p proof
+          bash cluster/build.sh | tee proof/build.txt
+      - name: Probe, scale, recover, roll forward and undo
+        working-directory: scale
+        run: bash cluster/run.sh
+      - name: Collect ephemeral evidence
+        if: always()
+        run: |
+          mkdir -p scale/proof
+          cd scale/proof
+          kubectl get nodes > nodes.txt
+          kubectl -n fw-proof get pod,deploy,svc,hpa -o wide > final.txt || true
+          kubectl -n fw-proof get events --sort-by=.lastTimestamp > events.txt || true
+          for app in worker broker model api; do
+            kubectl -n fw-proof logs -l app=$app --prefix --tail=300 > "$app.log" || true
+          done
+          kubectl -n kube-system logs deploy/metrics-server --tail=15 || true
+          tail -30 events.txt || true
+          cat final.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kind-evidence
+          path: scale/proof
+          retention-days: 14
