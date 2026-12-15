@@ -16,7 +16,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-          ref: 0ffa8d9c167a04fd6a7bb39aff02672586ff7bce
+          ref: 88e876d3ab8bd78f3dff394c73b0f29be7cbaac6
       - name: Check isolated runner
         run: |
           docker info --format '{{.ServerVersion}} {{.CgroupDriver}} {{.CgroupVersion}}'
