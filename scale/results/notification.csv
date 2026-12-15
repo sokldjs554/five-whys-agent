@@ -1,0 +1,5 @@
+path,experiment,n,observedNotifications,notificationToClaimMs,notificationToClaimP95,acceptMs,queue,inference,total,p95
+polling,pulse,36,0,,,23.74,2325.83,949.26,3331.96,6615.85
+polling,comparison,36,0,,,6.11,18.14,358.11,415.46,637.31
+redis,pulse,36,36,6.24,32.497,46.89,3162.78,1272.4,4504.07,10344.22
+redis,comparison,36,36,4.97,18.473,13.31,41.03,531.21,626.43,1503.11
