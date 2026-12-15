@@ -124,6 +124,38 @@ y=result(x,'reclaimed',issued)
 assert y['attempts']==2
 note('job-recovery',elapsed=round(time.monotonic()-t,3),attempts=y['attempts'],commits=y['commits'])
 workload(4,'post-kill')
+# Drain the only endpoint, submit a real question while absent, then restore it.
+k('scale','deploy/model','--replicas=0')
+until(lambda:not read('endpoints','model').get('subsets') and not pod('model'))
+issued=time.monotonic()
+x=submit(0)
+until(lambda:call('result',dict(id=x['id'])).get('attempts')==1,10,.15)
+time.sleep(1)
+assert 'status' not in call('result',dict(id=x['id']))
+t=time.monotonic()
+k('scale','deploy/model','--replicas=1')
+k('rollout','status','deploy/model','--timeout=120s')
+note('model-ready',elapsed=round(time.monotonic()-t,3))
+y=result(x,'model-retry',issued)
+assert y['attempts']==2
+note('model-recovered',elapsed=round(time.monotonic()-issued,3),attempts=y['attempts'],writes=y['commits'])
+# Two replicas behind one service. New connections are balanced by kube-proxy.
+scale(4)
+k('scale','deploy/model','--replicas=2')
+k('rollout','status','deploy/model','--timeout=120s')
+assert sum(len(s.get('addresses',[])) for s in read('endpoints','model')['subsets'])==2
+workload(8,'replica-preload')
+for i in range(3):workload(12,'two-models-'+str(i))
+for server in pod('model'):
+    name=server['metadata']['name']
+    lines=k('logs',name).splitlines()
+    requests=sum('POST /v1/chat/completions' in line and '200' in line for line in lines)
+    note('model-request-count',name=name,n=requests)
+    assert requests>0
+k('scale','deploy/model','--replicas=1')
+k('rollout','status','deploy/model','--timeout=100s')
+scale(1)
+req(0,'pre-update')
 old=pod()[0]['metadata']['name']
 k('set','env','deploy/worker','REVISION_PROBE=2')
 rollout()
@@ -137,7 +169,7 @@ assert 'REVISION_PROBE' not in [v['name'] for v in pod()[0]['spec']['containers'
 req(1,'rollback')
 note('rollback',success=True)
 k('apply','-f','cluster/hpa.yaml')
-until(lambda:read('hpa','worker')['status'].get('currentMetrics',[{}])[0].get('resource',{}).get('current',{}).get('averageValue'),120,5)
+until(lambda:read('hpa','worker').get('status',{}).get('currentMetrics',[{}])[0].get('resource',{}).get('current',{}).get('averageValue'),120,5)
 initial=hpa()
 maximum=initial
 t=time.monotonic()
@@ -158,4 +190,12 @@ note('downscale',elapsed=round(time.monotonic()-t,3))
 req(0,'post-hpa')
 assert call('stats')==dict(active=0,dead=0)
 state()
-note('passed',queue=call('stats'))
+note('clean-drain',queue=call('stats'))
+# Poison message has no model cost and is not included in quality statistics.
+x=dict(id=uuid.uuid4().hex,client=uuid.uuid4().hex,type='poison',q=0)
+call('submit',x)
+assert call('submit',x)['duplicate']
+y=call('result',dict(id=x['id'],wait=55000))
+assert y['status']=='failed' and y['attempts']==2 and y['commits']==1 and y['calls']==0
+assert call('stats')==dict(active=0,dead=1)
+note('passed',queue=call('stats'),poisonAttempts=y['attempts'],poisonCommits=y['commits'])
