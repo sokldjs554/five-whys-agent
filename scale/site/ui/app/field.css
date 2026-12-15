@@ -10,7 +10,7 @@
   margin: auto;
 }
 .study a,
-.field a {
+.fieldPanel a {
   color: var(--blue);
   text-decoration: none;
 }
@@ -155,12 +155,12 @@
 .dash .audience > div {
   flex-wrap: wrap;
 }
-.field {
+.fieldPanel {
   margin-top: 22px;
   min-width: 0;
   font-variant-numeric: tabular-nums;
 }
-.field .fhead,
+.fieldPanel .fhead,
 .fieldLinks,
 .fieldLinks > div,
 .fmetric,
@@ -171,18 +171,18 @@
   gap: 10px;
   flex-wrap: wrap;
 }
-.field .fhead > div,
+.fieldPanel .fhead > div,
 .fieldLinks a,
-.field details summary,
-.field h2 {
+.fieldPanel details summary,
+.fieldPanel h2 {
   display: flex;
   align-items: center;
   gap: 7px;
 }
-.field .fhead > div {
+.fieldPanel .fhead > div {
   flex-wrap: wrap;
 }
-.field select {
+.fieldPanel select {
   appearance: auto;
   padding: 8px;
   background: var(--selected);
@@ -205,14 +205,14 @@
   font-size: 13px;
   color: var(--body);
 }
-.field .fscores,
-.field .fgrid {
+.fieldPanel .fscores,
+.fieldPanel .fgrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin: 20px 0;
 }
-.field .fscores > div {
+.fieldPanel .fscores > div {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -223,33 +223,33 @@
   color: var(--body);
   font-size: 14px;
 }
-.field .fscores strong {
+.fieldPanel .fscores strong {
   font-size: 25px;
   color: var(--ink);
   letter-spacing: -0.7px;
 }
-.field .fgrid {
+.fieldPanel .fgrid {
   grid-template-columns: 1fr 1fr;
   gap: 32px;
   align-items: center;
 }
-.field .fgrid > div {
+.fieldPanel .fgrid > div {
   min-width: 0;
 }
-.field h3 {
+.fieldPanel h3 {
   display: flex;
   justify-content: space-between;
   font-size: 15px;
   margin: 0;
 }
-.field small,
-.field .fnotes,
-.field p {
+.fieldPanel small,
+.fieldPanel .fnotes,
+.fieldPanel p {
   font-size: 13px;
   color: var(--muted);
   line-height: 1.65;
 }
-.field .fnotes {
+.fieldPanel .fnotes {
   margin-top: 14px;
 }
 .fmetric {
@@ -278,35 +278,35 @@
   background: linear-gradient(#9c86ff, #326eff);
   border-radius: 4px 4px 0 0;
 }
-.field details {
+.fieldPanel details {
   border-top: 1px solid var(--stroke);
   padding: 14px 0;
 }
-.field details summary {
+.fieldPanel details summary {
   cursor: pointer;
   font-size: 15px;
   font-weight: 650;
 }
-.field details summary:after {
+.fieldPanel details summary:after {
   content: "+";
   margin-left: auto;
   color: var(--blue);
 }
-.field details[open] summary:after {
+.fieldPanel details[open] summary:after {
   content: "−";
 }
-.field .fscroll {
+.fieldPanel .fscroll {
   overflow: auto;
 }
-.field .fieldzero {
+.fieldPanel .fieldzero {
   border-left: 3px solid var(--violet);
   padding-left: 12px;
 }
 @media (max-width: 840px) {
-  .field .fscores {
+  .fieldPanel .fscores {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .field .fgrid {
+  .fieldPanel .fgrid {
     grid-template-columns: 1fr;
     gap: 16px;
   }
@@ -325,29 +325,29 @@
   .study .pass {
     padding: 14px;
   }
-  .field .fscores {
+  .fieldPanel .fscores {
     gap: 8px;
   }
-  .field .fscores > div {
+  .fieldPanel .fscores > div {
     padding: 12px 9px;
     font-size: 13px;
   }
-  .field small {
+  .fieldPanel small {
     font-size: 12px;
   }
-  .field .fscores strong {
+  .fieldPanel .fscores strong {
     font-size: 21px;
   }
-  .dash .field {
+  .dash .fieldPanel {
     padding: 16px;
   }
-  .field select {
+  .fieldPanel select {
     max-width: 155px;
   }
-  .field .fhead {
+  .fieldPanel .fhead {
     align-items: flex-start;
   }
-  .field .fhead > div {
+  .fieldPanel .fhead > div {
     width: 100%;
     justify-content: space-between;
   }

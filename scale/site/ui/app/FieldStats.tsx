@@ -122,7 +122,7 @@ export default function FieldStats({ refresh }: { refresh: number }) {
     }
   }
   return (
-    <section className="panel field">
+    <section className="panel fieldPanel">
       <div className="fhead">
         <h2>
           <ChartNoAxesCombined /> 외부 트래픽 관측
