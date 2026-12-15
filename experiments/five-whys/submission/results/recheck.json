@@ -1,0 +1,1 @@
+{"suite":"isolated recheck with real model","status":"answered","model":"qwen2.5-0.5b-instruct","calls":1,"citations":["change:2","log:1913","doc:2025-11-14-db-connection-pool:6fc2881d21"],"starts":2,"jobs":1,"submits":2,"revisions":1,"originalUnchanged":true}

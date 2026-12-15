@@ -1,5 +1,17 @@
 # Five Whys Agent
 
+## Five Whys AI V18 · 2026-12-15 UTC
+
+[실제 공개 조사](https://five-whys-ai.ykh13571.chatgpt.site/) · [최종 기술 검증과 버전](experiments/five-whys/submission/) · [3분 시연](experiments/five-whys/submission/DEMO.md) · [직접 재현](experiments/five-whys/submission/PRACTICE.md) · [제논 공고 대조](experiments/five-whys/submission/ROLE.md)
+
+웹 V18은 주문 장애 질문의 표현과 범위를 확인하고 대기열 포화 시 제한적으로 재시도한다. Python 서버와 Qwen은 유지했다. [검색 비교](experiments/five-whys/submission/SEARCH.md), [합성 부하](experiments/five-whys/submission/LOAD.md), [K3s 실행 한계](experiments/five-whys/submission/kube/)를 구분해 기록했다. 실제 만족도 3.1 → 4.3은 V10과 V16의 평가 10쌍이다.
+
+---
+
+## 과거 자료 · V17 당시 검증과 이전 GitHub Pages 데모
+
+아래의 서비스 주소는 현재 V18로 연결된다. 아래 버전별 수치와 미배포 표시는 해당 실험 당시의 기록이다.
+
 ## Five Whys AI · 공개 서비스와 검증 결과
 
 [공개 서비스 열기](https://five-whys-ai.ykh13571.chatgpt.site/) · [아키텍처와 버전 대조](experiments/five-whys/validation/) · [실행 및 재현](experiments/five-whys/validation/REPRODUCE.md) · [제논 공고 대조와 수행 주체](experiments/five-whys/validation/ROLE.md)
