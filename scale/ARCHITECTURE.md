@@ -54,7 +54,7 @@ Streams 실험에서는 브로커가 직접 작업을 분배한다. 재전달과
 | 방법 | 확인한 범위와 결정 |
 |---|---|
 | 기존 K3s | [노드 등록 후 sandbox 실패](../experiments/five-whys/submission/kube/README.md). cgroup 쓰기 권한이 원인이었다. |
-| 현재 컨테이너의 Docker, Minikube, k3d, Kind | 로컬 Docker 데몬 소켓과 KVM 장치를 사용할 수 없었다. Docker 드라이버 방식은 같은 전제 조건이 필요하다. Minikube의 호스트 직접 설치나 권한 변경은 선택하지 않았다. |
+| 현재 컨테이너의 Docker, Minikube, k3d, Kind | 로컬 Docker 29.9.2 데몬 조회는 성공했다. cgroup v2 드라이버는 none이고 현재 컨테이너의 cgroup 마운트는 읽기 전용이며 /dev/kvm은 없다. 중첩 클러스터의 리소스 격리를 보장하기 어려워 Docker 드라이버 방식은 호스팅 러너에서 실행했다. Minikube의 호스트 직접 설치나 권한 변경은 선택하지 않았다. |
 | GitHub 호스팅 Ubuntu + Kind | [준비 실행](https://github.com/sokldjs554/five-whys-agent/actions/runs/49459692766)에서 런타임을 확인했다. 실제 워크로드를 여러 번 실행하고 메트릭·복구·롤백을 검증했다. |
 | GitHub에서 k3d·K3s, 별도 무료 클러스터 | 같은 Linux 러너에서 배포할 수 있는 대안이다. Kind가 목표를 충족해 별도 제공자의 가입, 카드 등록, 호스트 서비스 변경이나 동일한 시험의 다른 배포판 반복을 진행하지 않았다. 실제 실행 근거는 Kind에만 있다. |
 
