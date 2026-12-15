@@ -24,7 +24,7 @@ try{
     await route.fulfill({status:res.status,headers:responseHeaders,body:Buffer.from(await res.arrayBuffer())})
   })
   page.setDefaultTimeout(15000)
-  const noScroll=async()=>assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth+1))
+  const noScroll=async()=>{const spill=await page.evaluate(()=>[document.body.scrollWidth,innerWidth,...Array.from(document.querySelectorAll("*")).filter(el=>el.getBoundingClientRect().right>innerWidth+1&&el.clientWidth).slice(0,10).map(el=>[el.tagName,el.className,el.parentElement.className,el.getBoundingClientRect().right])]);console.log("layout",JSON.stringify(spill));assert.ok(spill[0]<=spill[1]+1)}
   try{
     await page.goto('https://lab.invalid/participate')
     await page.locator('.studygo').waitFor()
