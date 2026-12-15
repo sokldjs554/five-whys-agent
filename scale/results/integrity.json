@@ -1,0 +1,28 @@
+{
+  "issuedOnce": {
+    "queued": 1,
+    "replays": 19
+  },
+  "transferredLease": [
+    409,
+    1,
+    0,
+    1
+  ],
+  "user": [
+    429,
+    "rate",
+    "60"
+  ],
+  "queue": [
+    429,
+    "queue",
+    "2"
+  ],
+  "global": [
+    429,
+    "rate",
+    "60"
+  ],
+  "uniqueCommits": 25
+}

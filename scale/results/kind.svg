@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kubernetes    /    worker and model scaling" viewBox="0 0 1000 410" font-family="system-ui, sans-serif"><title>Kubernetes    /    worker and model scaling</title>
+<rect x="0" y="0" width="1000" height="410" rx="18" fill="#f5f8ff"/>
+<text x="32" y="42" font-size="24" font-weight="700" fill="#101d39" text-anchor="start">Kubernetes    /    worker and model scaling</text>
+<text x="32" y="72" font-size="15" font-weight="400" fill="#4b607b" text-anchor="start">Kind on separate hosted runners. Each bar covers 36 Qwen requests per run, pooled by wall time.</text>
+<text x="32" y="125" font-size="17" font-weight="600" fill="#101d39" text-anchor="start">1 worker</text>
+<text x="32" y="146" font-size="14" font-weight="400" fill="#4b607b" text-anchor="start">1 model pod(s), 2 slots</text>
+<rect x="245" y="108" width="570" height="40" rx="4" fill="#e4ebfa"/>
+<rect x="245" y="108" width="138.97380691646697" height="40" rx="4" fill="#194ee4"/>
+<text x="834" y="134" font-size="19" font-weight="700" fill="#101d39" text-anchor="start">2.19 TPS</text>
+<text x="965" y="134" font-size="14" font-weight="500" fill="#4b607b" text-anchor="end">×3</text>
+<text x="32" y="190" font-size="17" font-weight="600" fill="#101d39" text-anchor="start">2 workers</text>
+<text x="32" y="211" font-size="14" font-weight="400" fill="#4b607b" text-anchor="start">1 model pod(s), 2 slots</text>
+<rect x="245" y="173" width="570" height="40" rx="4" fill="#e4ebfa"/>
+<rect x="245" y="173" width="269.12214877536206" height="40" rx="4" fill="#194ee4"/>
+<text x="834" y="199" font-size="19" font-weight="700" fill="#101d39" text-anchor="start">4.25 TPS</text>
+<text x="965" y="199" font-size="14" font-weight="500" fill="#4b607b" text-anchor="end">×3</text>
+<text x="32" y="255" font-size="17" font-weight="600" fill="#101d39" text-anchor="start">4 workers</text>
+<text x="32" y="276" font-size="14" font-weight="400" fill="#4b607b" text-anchor="start">1 model pod(s), 2 slots</text>
+<rect x="245" y="238" width="570" height="40" rx="4" fill="#e4ebfa"/>
+<rect x="245" y="238" width="200.8749365499819" height="40" rx="4" fill="#194ee4"/>
+<text x="834" y="264" font-size="19" font-weight="700" fill="#101d39" text-anchor="start">3.17 TPS</text>
+<text x="965" y="264" font-size="14" font-weight="500" fill="#4b607b" text-anchor="end">×3</text>
+<text x="32" y="320" font-size="17" font-weight="600" fill="#101d39" text-anchor="start">4 workers</text>
+<text x="32" y="341" font-size="14" font-weight="400" fill="#4b607b" text-anchor="start">2 model pod(s), 4 slots</text>
+<rect x="245" y="303" width="570" height="40" rx="4" fill="#e4ebfa"/>
+<rect x="245" y="303" width="305.91640982043106" height="40" rx="4" fill="#7742cb"/>
+<text x="834" y="329" font-size="19" font-weight="700" fill="#101d39" text-anchor="start">4.83 TPS</text>
+<text x="965" y="329" font-size="14" font-weight="500" fill="#4b607b" text-anchor="end">×2</text>
+<text x="32" y="393" font-size="14" font-weight="400" fill="#4b607b" text-anchor="start">0–9 TPS scale. Doubling the model pods also doubles total slots. CPU performance varied across runners.</text>
+</svg>

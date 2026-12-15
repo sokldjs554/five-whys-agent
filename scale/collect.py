@@ -26,8 +26,17 @@ for src in sys.argv[2:]:
    k=r['run'],r['worker']
    r['worker']=workers.setdefault(k,len(workers)+1)
   requests.append(r)
- for x in read(d,'samples'):samples.append(dict(suite=d.name,**x))
+ paced=iter(c for c in cases if c['run'] in ids and c['rate'])
+ current=None
+ for x in read(d,'samples'):
+  if 'sampleError' not in x:
+   if not current or (x['tag'],x['rep'])!=(current['tag'],current['rep']):
+    current=next(paced)
+    assert (current['tag'],current['rep'])==(x['tag'],x['rep'])
+   x['run']=current['run']
+  samples.append(dict(suite=d.name,**x))
+ assert next(paced,None)==None
 save('cases',cases,'run suite path workers slots models batch tag rep n kind rate elapsed admitted done valid tps p50 p95 p99 queue active peak cpu miss dup limit errors timeouts calls cached')
 save('requests',requests,'run i t q at code admit depth queue model calls cache tokens status worker attempts server ok valid ms error')
-save('samples',samples,'suite tag rep t active rss sampleError')
+save('samples',samples,'suite run tag rep t active rss sampleError')
 print(len(cases),len(requests),len(samples))
