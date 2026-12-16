@@ -13,4 +13,4 @@ kubectl apply -f /tmp/metrics.yaml
 kubectl -n kube-system patch deployment metrics-server --type=json -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
 for d in sts/broker sts/sentinel deploy/api deploy/model deploy/worker;do kubectl -n fw-proof rollout status $d --timeout=200s;done
 kubectl -n fw-proof get endpoints,pods,sts,deployments,pvc,pdb -o wide | tee proof/before.txt
-python3 -u ha/test.py
+if test "${SCALE_TEST:-0}" = 1;then python3 -u ha/scaling.py;else python3 -u ha/test.py;fi
