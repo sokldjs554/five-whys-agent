@@ -55,7 +55,7 @@ def spare():
  return wait(lambda:healthy() and full('worker',2) and full('api',2) and full('model',2),210)
 def result(x):
  assert request(0,'reclaim','probe',x,True)
- y=call('result',dict(id=x['id']))[1]
+ y=wait(lambda:call('result',dict(id=x['id']))[1],45)
  assert y['commits']==1 and y['attempts']>=2,y.get('attempts')
 def crashWorker():
  x,p=claim()
@@ -98,7 +98,7 @@ def nodeCrash():
  event('node-stop',node=n,job=x['id'])
  t=clock()
  try:
-  sp.check_call(['docker','stop','--time','1',n],timeout=35)
+  sp.check_call(['docker','stop','--timeout','1',n],timeout=35)
   result(x)
   event('node-job',node=n,elapsed=seconds(t))
   wait(lambda:not nodeUp(n),90,3)

@@ -13,6 +13,8 @@ for x in docs:
   if name=='broker':
    x['spec'].update(clusterIP='None',publishNotReadyAddresses=True)
    extra.append(doc('Service','sentinel',dict(clusterIP='None',publishNotReadyAddresses=True,selector=dict(app='sentinel'),ports=[dict(port=26379,targetPort=26379)])))
+  if name in ['api','model']:
+   z=deepcopy(x);z['metadata']['name']=name+'-peers';z['spec']['clusterIP']='None';extra.append(z)
   if name=='api':x['spec'].update(type='NodePort',ports=[dict(port=9090,targetPort=9090,nodePort=30090)])
  if x['kind']=='Deployment' and name=='broker':
   clone=deepcopy(x);clone['metadata']['name']='sentinel';extra.append(clone)

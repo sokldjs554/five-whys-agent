@@ -10,7 +10,7 @@ import Redis from 'ioredis'
 const cluster=env.REDIS_SENTINELS
 const redis=new Redis({
  ...(cluster?{sentinels:cluster.split(',').map(a=>({host:a.split(':')[0],port:Number(a.split(':')[1]||26379)})),name:'fw',sentinelPassword:secret,role:'master',sentinelRetryStrategy:()=>300}:{host:env.REDIS_HOST||'127.0.0.1',port:+env.REDIS_PORT||6379}),
- password:secret,lazyConnect:true,maxRetriesPerRequest:1,connectTimeout:1200,commandTimeout:3500,
+ password:secret,lazyConnect:true,maxRetriesPerRequest:1,connectTimeout:1200,commandTimeout:3500,socketTimeout:5000,
  reconnectOnError:e=>e.message.includes('READONLY'),retryStrategy:()=>200})
 redis.on('error',e=>console.error('broker',e.code||'reconnect'))
 await redis.connect()
