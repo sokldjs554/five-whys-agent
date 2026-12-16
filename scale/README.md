@@ -1,3 +1,5 @@
+> [V20 공개 서비스와 다중 노드 검증 결과](ha/README.md) · 아래는 이전 V19 실험 기록입니다.
+
 # Five Whys AI V19 · 서비스와 확장 실험
 
 [공개 데모](https://five-whys-ai.ykh13571.chatgpt.site/) · [3분 시연과 재현](REPRODUCE.md) · [제논 공고 대조](ROLE.md) · [구조도](ARCHITECTURE.md) · [Kind 실행](KIND.md) · [운영 관측](FIELD.md)

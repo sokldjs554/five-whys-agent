@@ -57,7 +57,7 @@ flowchart TB
 
 Kind 컨트롤 플레인 1개와 워커 노드 3개는 **단일 Ubuntu 호스트**의 컨테이너다. 비교용 V19도 동일한 다중 노드 토폴로지에서 실행한다. 공개 서비스에는 이 부하나 장애를 보내지 않는다.
 
-- [생성기](generate.py)와 [실행 매니페스트](lab.yaml)는 노드 호스트명을 사용한다. Redis와 Sentinel은 각각 required anti-affinity와 개별 PVC를 쓰는 StatefulSet이다. API·워커·모델은 preferred anti-affinity와 spread를 쓴다. 비교 실험의 분산 조건은 양쪽 모두 DoNotSchedule로 통일했다. PDB는 각 상태 저장 역할 2개, 그 외 1개 이상 가용 조건이다. 강제 종료나 물리 장애를 PDB가 막아 주지는 않는다.
+- [생성기](generate.py)와 [실행 매니페스트](lab.yaml)는 노드 호스트명을 사용한다. Redis와 Sentinel은 각각 required anti-affinity와 개별 PVC를 쓰는 StatefulSet이다. Redis와 Sentinel은 인스턴스별로 별도의 ClusterIP Service를 사용해 노드 복귀 후에도 같은 주소로 발견된다. API·워커·모델은 preferred anti-affinity와 spread를 쓴다. 비교 실험의 분산 조건은 양쪽 모두 DoNotSchedule로 통일했다. PDB는 각 상태 저장 역할 2개, 그 외 1개 이상 가용 조건이다. 강제 종료나 물리 장애를 PDB가 막아 주지는 않는다.
 - 비밀값은 러너에서 생성한 일회용 Secret으로 주입한다. 실험용 HTTP·Redis는 사설 클러스터에서만 구동하며 운영용 TLS·노드 독립성·다중 리전 백업을 검증하지 않았다. Metrics Server의 kubelet 인증서 검사 예외도 이 실험 한정이다.
 - [API](gateway.mjs)는 유효성 검사, 전역·클라이언트별 60초 제한과 큐 상한, Retry-After, 요청 키로 재접수를 제어한다. [워커](consumer.py)가 XREADGROUP을 사용하고 임대 후 XAUTOCLAIM으로 PEL 소유권을 회수한다. Lua에서 현재 소비자, 메시지와 작업 ID, 결과 유무를 확인한 뒤 결과와 XACK·XDEL을 함께 처리한다. 실패 두 번 후 DLQ로 이동한다. 모의 중단 작업은 첫 획득 후 23초 정지하도록 별도 표시했다.
 - [연결 전환](connect.py)은 워커가 API와 모델의 headless DNS 응답을 사용한다. TCP 연결 실패 시에만 다른 IP를 시도한다. 이미 본문을 보낸 뒤 실패하면 메시지 재획득이 필요하다. 재추론 가능성이 있으며 저장된 결과 1개가 추론을 꼭 한 번만 했다는 뜻은 아니다.

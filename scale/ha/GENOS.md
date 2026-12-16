@@ -17,7 +17,7 @@
 | 우대 | MCP 서버 개발과 운영 | [stdio 구현](../../src/fivewhys/mcp_server/server.py), [세션 수명과 읽기 전용 인덱스](adapter/backend/phase.py) | 공개 서버는 프로세스 내부 전송이다. 독립된 상용 MCP 서비스 운영은 검증하지 않았다. |
 | 우대 | Redis·Kubernetes | [실제 배치](results/drain/before.txt), [PVC 및 재배치](results/drain/events.jsonl), [복제 손실 재현](results/durability.jsonl) | 단일 물리 호스트의 일회용 다중 노드 Kind다. 운영 DB는 Redis가 아니다. |
 | 우대 | 벡터 검색과 RAG 구축 | [BM25·벡터·재정렬](../../experiments/five-whys/submission/search/), [비교표](../../experiments/five-whys/submission/SEARCH.md) | 소규모 합성 문서 기반이다. |
-| 우대 | LLM·임베딩 서빙, 대규모 처리·최적화 | [Qwen 서버](Dockerfile), [부하 원자료](results/paired/), [이전 임베딩 실험](../../experiments/five-whys/submission/search/) | CPU 추론과 격리 ONNX 실험이다. 1,000건은 HTTP 시도 수이고 수천 명의 실제 사용자, GPU 서빙이나 대용량 데이터 운영을 증명하지 않는다. |
+| 우대 | LLM·임베딩 서빙, 대규모 처리·최적화 | [Qwen 서버](Dockerfile), [부하 원자료](results/stable/), [이전 임베딩 실험](../../experiments/five-whys/submission/search/) | CPU 추론과 격리 ONNX 실험이다. 1,000건은 HTTP 시도 수이고 수천 명의 실제 사용자, GPU 서빙이나 대용량 데이터 운영을 증명하지 않는다. |
 | 우대 | AI·에이전트 기술 직접 실험 | [실험 코드와 근거 자료](README.md), [재현 절차](REPRODUCE.md) | 프로젝트 기여와 지원자의 직접 재현을 구분해야 한다. |
 
 ## 수행 주체

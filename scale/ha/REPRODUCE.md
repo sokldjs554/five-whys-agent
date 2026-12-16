@@ -16,6 +16,7 @@ bash ha/check-worker.sh
 python3 report.py ha/results/local
 python3 ha/verify.py
 python3 ha/figures.py
+(cd ha/results && sha256sum --check SHA256SUMS)
 git diff --exit-code -- ha/results
 ```
 
@@ -78,7 +79,7 @@ python3 collect.py "$RUNS/output" "$RUNS"/{single,ha}-{model,infra,constant}
 python3 report.py "$RUNS/output"
 ```
 
-당시 로컬은 Xeon Platinum 8573C, cgroup CPU 4코어 한도, RAM 16GiB, Python 3.12.14, Node 24.22.3, Redis 6.2.14였다. Kind는 Redis 7.4-alpine이다. Qwen2.5-0.5B-Instruct Q4_0과 llama.cpp b7757 체크섬은 [빌드 기록](results/paired/build.txt)에 있다. 독립 프로세스 실험은 디스크·호스트 페이지 캐시를 비우지 않는다. 0.1 CPU 제한은 기동 비용을 분리하기 위한 실험 조건이며 실제 무료 서버의 CPU 보장을 추정한 수치가 아니다.
+당시 로컬은 Xeon Platinum 8573C, cgroup CPU 4코어 한도, RAM 16GiB, Python 3.12.14, Node 24.22.3, Redis 6.2.14였다. Kind는 Redis 7.4-alpine이다. Qwen2.5-0.5B-Instruct Q4_0과 llama.cpp b7757 체크섬은 [빌드 기록](results/stable/build.txt)에 있다. 독립 프로세스 실험은 디스크·호스트 페이지 캐시를 비우지 않는다. 0.1 CPU 제한은 기동 비용을 분리하기 위한 실험 조건이며 실제 무료 서버의 CPU 보장을 추정한 수치가 아니다.
 
 ## 디버깅 실습
 

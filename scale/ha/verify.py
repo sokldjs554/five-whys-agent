@@ -214,3 +214,27 @@ def invariants():
    non200Stats=sum(r['code']!=200 for r in read(base/folder/'availability.jsonl'))))
  save('integrity',runs)
 invariants()
+def impact():
+ p=base/'hour'
+ if not p.exists():return
+ probes=read(p/'availability.jsonl')
+ out=[]
+ with (base/'windows.csv').open() as f:
+  rows=[x for x in csv.DictReader(f) if x['run']=='hour']
+ for name,tests in grouped(rows,lambda x:x['event']).items():
+  rec=[float(x['recovery']) for x in tests]
+  longest=0
+  for r in tests:
+   a=float(r['t']);b=a+float(r['recovery'])
+   valid=[s['t'] for s in probes if s['code']==200]
+   longest=max([longest]+[y-x for x,y in zip(valid,valid[1:]) if y>=a and x<=b])
+  val=dict(test=name,reps=len(rec),avg=avg(rec),min=min(rec),max=max(rec),longestGoodProbeGap=round(longest,3),
+    failedProbes=sum(int(r['bad']) for r in tests),probes=sum(int(r['checks']) for r in tests))
+  for tag in ['before','during','after']:
+   v=rec if tag=='during' else [15 for r in tests]
+   val[tag+'Tps']=div(sum(round(float(r[tag+'TPS'])*t) for t,r in zip(v,tests)),sum(v))
+   val[tag+'N']=sum(int(r[tag+'N']) for r in tests)
+   val[tag+'Pass']=sum(int(r[tag+'Pass']) for r in tests)
+  out.append(val)
+ save('impact',out)
+impact()

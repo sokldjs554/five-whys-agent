@@ -1,0 +1,255 @@
+LAST SEEN   TYPE      REASON                 OBJECT                           MESSAGE
+60m         Normal    SuccessfulCreate       replicaset/worker-57c66b8fbf     Created pod: worker-57c66b8fbf-h69qn
+60m         Normal    Scheduled              pod/worker-57c66b8fbf-h69qn      Successfully assigned fw-proof/worker-57c66b8fbf-h69qn to proof-worker3
+60m         Normal    Killing                pod/worker-57c66b8fbf-dpnfn      Stopping container worker
+60m         Normal    Created                pod/worker-57c66b8fbf-h69qn      Container created
+60m         Normal    Pulled                 pod/worker-57c66b8fbf-h69qn      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+60m         Normal    Started                pod/worker-57c66b8fbf-h69qn      Container started
+58m         Normal    Created                pod/model-c7f8fc5c7-kp8lq        Container created
+58m         Normal    Killing                pod/model-c7f8fc5c7-fw64w        Stopping container model
+58m         Normal    SuccessfulCreate       replicaset/model-c7f8fc5c7       Created pod: model-c7f8fc5c7-kp8lq
+58m         Normal    Scheduled              pod/model-c7f8fc5c7-kp8lq        Successfully assigned fw-proof/model-c7f8fc5c7-kp8lq to proof-worker2
+58m         Normal    Pulled                 pod/model-c7f8fc5c7-kp8lq        Container image "fw-model:proof" already present on machine and can be accessed by the pod
+58m         Normal    Started                pod/model-c7f8fc5c7-kp8lq        Container started
+56m         Warning   NodeNotReady           pod/sentinel-2                   Node is not ready
+56m         Warning   NodeNotReady           pod/model-c7f8fc5c7-kp8lq        Node is not ready
+56m         Warning   NodeNotReady           pod/worker-57c66b8fbf-rfq6b      Node is not ready
+56m         Warning   NodeNotReady           pod/broker-1                     Node is not ready
+56m         Normal    Created                pod/model-c7f8fc5c7-kp8lq        Container created
+56m         Normal    Pulled                 pod/worker-57c66b8fbf-rfq6b      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+56m         Normal    SandboxChanged         pod/worker-57c66b8fbf-rfq6b      Pod sandbox changed, it will be killed and re-created.
+56m         Normal    Created                pod/worker-57c66b8fbf-rfq6b      Container created
+56m         Normal    TaintManagerEviction   pod/broker-1                     Cancelling deletion of Pod fw-proof/broker-1
+56m         Normal    TaintManagerEviction   pod/model-c7f8fc5c7-kp8lq        Cancelling deletion of Pod fw-proof/model-c7f8fc5c7-kp8lq
+56m         Normal    TaintManagerEviction   pod/worker-57c66b8fbf-rfq6b      Cancelling deletion of Pod fw-proof/worker-57c66b8fbf-rfq6b
+56m         Normal    SandboxChanged         pod/model-c7f8fc5c7-kp8lq        Pod sandbox changed, it will be killed and re-created.
+56m         Normal    Pulled                 pod/model-c7f8fc5c7-kp8lq        Container image "fw-model:proof" already present on machine and can be accessed by the pod
+56m         Normal    TaintManagerEviction   pod/sentinel-2                   Cancelling deletion of Pod fw-proof/sentinel-2
+56m         Normal    SandboxChanged         pod/sentinel-2                   Pod sandbox changed, it will be killed and re-created.
+56m         Normal    SandboxChanged         pod/broker-1                     Pod sandbox changed, it will be killed and re-created.
+56m         Normal    Pulled                 pod/sentinel-2                   Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+56m         Normal    Started                pod/model-c7f8fc5c7-kp8lq        Container started
+56m         Normal    Created                pod/sentinel-2                   Container created
+56m         Normal    Started                pod/worker-57c66b8fbf-rfq6b      Container started
+56m         Normal    Created                pod/broker-1                     Container created
+56m         Normal    Pulled                 pod/broker-1                     Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+56m         Normal    Started                pod/sentinel-2                   Container started
+56m         Normal    Started                pod/broker-1                     Container started
+56m         Warning   Unhealthy              pod/worker-57c66b8fbf-rfq6b      Startup probe failed: Get "http://10.244.2.2:9092/live": dial tcp 10.244.2.2:9092: connect: connection refused
+56m         Warning   Unhealthy              pod/worker-57c66b8fbf-rfq6b      Readiness probe failed: HTTP probe failed with statuscode: 503
+56m         Warning   Unhealthy              pod/broker-1                     Startup probe failed: dial tcp 10.244.2.5:6379: connect: connection refused
+55m         Normal    Killing                pod/worker-57c66b8fbf-rfq6b      Stopping container worker
+55m         Normal    Scheduled              pod/worker-57c66b8fbf-5sxx2      Successfully assigned fw-proof/worker-57c66b8fbf-5sxx2 to proof-worker
+55m         Normal    Pulled                 pod/worker-57c66b8fbf-5sxx2      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+55m         Normal    Created                pod/worker-57c66b8fbf-5sxx2      Container created
+55m         Normal    SuccessfulCreate       replicaset/worker-57c66b8fbf     Created pod: worker-57c66b8fbf-5sxx2
+55m         Normal    Started                pod/worker-57c66b8fbf-5sxx2      Container started
+53m         Normal    SuccessfulCreate       replicaset/worker-f68fd75d       Created pod: worker-f68fd75d-d7xbc
+53m         Normal    Scheduled              pod/worker-f68fd75d-d7xbc        Successfully assigned fw-proof/worker-f68fd75d-d7xbc to proof-worker2
+53m         Normal    Started                pod/worker-f68fd75d-d7xbc        Container started
+53m         Normal    Created                pod/worker-f68fd75d-d7xbc        Container created
+53m         Normal    Pulled                 pod/worker-f68fd75d-d7xbc        Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+53m         Normal    Scheduled              pod/worker-f68fd75d-mtpf9        Successfully assigned fw-proof/worker-f68fd75d-mtpf9 to proof-worker
+53m         Normal    SuccessfulDelete       replicaset/worker-57c66b8fbf     Deleted pod: worker-57c66b8fbf-5sxx2
+53m         Normal    Pulled                 pod/worker-f68fd75d-mtpf9        Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+53m         Normal    Created                pod/worker-f68fd75d-mtpf9        Container created
+53m         Normal    Started                pod/worker-f68fd75d-mtpf9        Container started
+53m         Normal    SuccessfulCreate       replicaset/worker-f68fd75d       Created pod: worker-f68fd75d-mtpf9
+53m         Normal    Killing                pod/worker-57c66b8fbf-5sxx2      Stopping container worker
+53m         Normal    Scheduled              pod/worker-57c66b8fbf-62vgn      Successfully assigned fw-proof/worker-57c66b8fbf-62vgn to proof-worker3
+53m         Normal    Killing                pod/worker-57c66b8fbf-h69qn      Stopping container worker
+53m         Normal    SuccessfulDelete       replicaset/worker-57c66b8fbf     Deleted pod: worker-57c66b8fbf-h69qn
+53m         Normal    SuccessfulCreate       replicaset/worker-57c66b8fbf     Created pod: worker-57c66b8fbf-62vgn
+53m         Normal    Created                pod/worker-57c66b8fbf-62vgn      Container created
+53m         Normal    Pulled                 pod/worker-57c66b8fbf-62vgn      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+53m         Normal    Started                pod/worker-57c66b8fbf-62vgn      Container started
+53m         Normal    Killing                pod/worker-f68fd75d-mtpf9        Stopping container worker
+53m         Normal    SuccessfulDelete       replicaset/worker-f68fd75d       Deleted pod: worker-f68fd75d-mtpf9
+53m         Normal    Scheduled              pod/worker-57c66b8fbf-lnkwd      Successfully assigned fw-proof/worker-57c66b8fbf-lnkwd to proof-worker
+53m         Normal    Created                pod/worker-57c66b8fbf-lnkwd      Container created
+53m         Normal    SuccessfulCreate       replicaset/worker-57c66b8fbf     Created pod: worker-57c66b8fbf-lnkwd
+53m         Normal    Pulled                 pod/worker-57c66b8fbf-lnkwd      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+53m         Normal    Started                pod/worker-57c66b8fbf-lnkwd      Container started
+53m         Normal    Killing                pod/worker-f68fd75d-d7xbc        Stopping container worker
+53m         Normal    SuccessfulDelete       replicaset/worker-f68fd75d       Deleted pod: worker-f68fd75d-d7xbc
+44m         Normal    Started                pod/broker-2                     Container started
+44m         Normal    Created                pod/broker-2                     Container created
+44m         Normal    Pulled                 pod/broker-2                     Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+44m         Warning   Unhealthy              pod/api-55fdc68db6-zd2hv         Readiness probe failed: HTTP probe failed with statuscode: 503
+44m         Warning   Unhealthy              pod/broker-2                     Startup probe failed: dial tcp 10.244.3.8:6379: connect: connection refused
+42m         Normal    SuccessfulCreate       replicaset/worker-57c66b8fbf     Created pod: worker-57c66b8fbf-qgrl2
+42m         Normal    Pulled                 pod/worker-57c66b8fbf-qgrl2      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+42m         Normal    Created                pod/worker-57c66b8fbf-qgrl2      Container created
+42m         Normal    Started                pod/worker-57c66b8fbf-qgrl2      Container started
+42m         Normal    Killing                pod/worker-57c66b8fbf-62vgn      Stopping container worker
+42m         Normal    Scheduled              pod/worker-57c66b8fbf-qgrl2      Successfully assigned fw-proof/worker-57c66b8fbf-qgrl2 to proof-worker3
+40m         Normal    SuccessfulCreate       replicaset/model-c7f8fc5c7       Created pod: model-c7f8fc5c7-8zbv4
+40m         Normal    Killing                pod/model-c7f8fc5c7-kp8lq        Stopping container model
+40m         Normal    Scheduled              pod/model-c7f8fc5c7-8zbv4        Successfully assigned fw-proof/model-c7f8fc5c7-8zbv4 to proof-worker2
+40m         Normal    Pulled                 pod/model-c7f8fc5c7-8zbv4        Container image "fw-model:proof" already present on machine and can be accessed by the pod
+40m         Normal    Created                pod/model-c7f8fc5c7-8zbv4        Container created
+40m         Normal    Started                pod/model-c7f8fc5c7-8zbv4        Container started
+38m         Warning   NodeNotReady           pod/worker-57c66b8fbf-qgrl2      Node is not ready
+38m         Normal    SandboxChanged         pod/api-55fdc68db6-zd2hv         Pod sandbox changed, it will be killed and re-created.
+38m         Normal    TaintManagerEviction   pod/worker-57c66b8fbf-qgrl2      Cancelling deletion of Pod fw-proof/worker-57c66b8fbf-qgrl2
+38m         Normal    SandboxChanged         pod/worker-57c66b8fbf-qgrl2      Pod sandbox changed, it will be killed and re-created.
+38m         Normal    Started                pod/broker-2                     Container started
+38m         Normal    Pulled                 pod/worker-57c66b8fbf-qgrl2      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+38m         Normal    Created                pod/sentinel-0                   Container created
+38m         Normal    Pulled                 pod/api-55fdc68db6-zd2hv         Container image "fw-api:proof" already present on machine and can be accessed by the pod
+38m         Normal    Created                pod/api-55fdc68db6-zd2hv         Container created
+38m         Normal    Started                pod/api-55fdc68db6-zd2hv         Container started
+38m         Normal    Pulled                 pod/broker-2                     Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+38m         Normal    Pulled                 pod/sentinel-0                   Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+38m         Normal    SandboxChanged         pod/sentinel-0                   Pod sandbox changed, it will be killed and re-created.
+38m         Normal    Started                pod/worker-57c66b8fbf-qgrl2      Container started
+38m         Normal    Created                pod/worker-57c66b8fbf-qgrl2      Container created
+38m         Normal    SandboxChanged         pod/broker-2                     Pod sandbox changed, it will be killed and re-created.
+38m         Normal    Created                pod/broker-2                     Container created
+38m         Normal    Started                pod/sentinel-0                   Container started
+37m         Warning   Unhealthy              pod/worker-57c66b8fbf-qgrl2      Readiness probe failed: HTTP probe failed with statuscode: 503
+37m         Warning   Unhealthy              pod/broker-2                     Startup probe failed: dial tcp 10.244.3.5:6379: connect: connection refused
+37m         Warning   Unhealthy              pod/api-55fdc68db6-zd2hv         Startup probe failed: Get "http://10.244.3.2:9090/live": dial tcp 10.244.3.2:9090: connect: connection refused
+37m         Normal    Created                pod/worker-57c66b8fbf-d42vp      Container created
+37m         Normal    Started                pod/worker-57c66b8fbf-d42vp      Container started
+37m         Normal    Scheduled              pod/worker-57c66b8fbf-d42vp      Successfully assigned fw-proof/worker-57c66b8fbf-d42vp to proof-worker2
+37m         Normal    Pulled                 pod/worker-57c66b8fbf-d42vp      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+37m         Normal    SuccessfulCreate       replicaset/worker-57c66b8fbf     Created pod: worker-57c66b8fbf-d42vp
+37m         Normal    Killing                pod/worker-57c66b8fbf-qgrl2      Stopping container worker
+35m         Normal    Started                pod/worker-f68fd75d-jx957        Container started
+35m         Normal    Created                pod/worker-f68fd75d-jx957        Container created
+35m         Normal    Pulled                 pod/worker-f68fd75d-jx957        Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+35m         Normal    Scheduled              pod/worker-f68fd75d-jx957        Successfully assigned fw-proof/worker-f68fd75d-jx957 to proof-worker3
+35m         Normal    SuccessfulCreate       replicaset/worker-f68fd75d       Created pod: worker-f68fd75d-jx957
+35m         Normal    Started                pod/worker-f68fd75d-8cf4q        Container started
+35m         Normal    Killing                pod/worker-57c66b8fbf-d42vp      Stopping container worker
+35m         Normal    SuccessfulDelete       replicaset/worker-57c66b8fbf     Deleted pod: worker-57c66b8fbf-d42vp
+35m         Normal    Scheduled              pod/worker-f68fd75d-8cf4q        Successfully assigned fw-proof/worker-f68fd75d-8cf4q to proof-worker2
+35m         Normal    Pulled                 pod/worker-f68fd75d-8cf4q        Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+35m         Normal    Created                pod/worker-f68fd75d-8cf4q        Container created
+35m         Normal    SuccessfulCreate       replicaset/worker-f68fd75d       Created pod: worker-f68fd75d-8cf4q
+35m         Normal    Killing                pod/worker-57c66b8fbf-lnkwd      Stopping container worker
+35m         Normal    SuccessfulDelete       replicaset/worker-57c66b8fbf     Deleted pod: worker-57c66b8fbf-lnkwd
+35m         Normal    Pulled                 pod/worker-57c66b8fbf-2hz6n      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+35m         Normal    SuccessfulCreate       replicaset/worker-57c66b8fbf     Created pod: worker-57c66b8fbf-2hz6n
+35m         Normal    Started                pod/worker-57c66b8fbf-2hz6n      Container started
+35m         Normal    Created                pod/worker-57c66b8fbf-2hz6n      Container created
+35m         Normal    Scheduled              pod/worker-57c66b8fbf-2hz6n      Successfully assigned fw-proof/worker-57c66b8fbf-2hz6n to proof-worker
+35m         Normal    Started                pod/worker-57c66b8fbf-xgzcc      Container started
+35m         Normal    Killing                pod/worker-f68fd75d-jx957        Stopping container worker
+35m         Normal    Pulled                 pod/worker-57c66b8fbf-xgzcc      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+35m         Normal    SuccessfulCreate       replicaset/worker-57c66b8fbf     Created pod: worker-57c66b8fbf-xgzcc
+35m         Normal    Scheduled              pod/worker-57c66b8fbf-xgzcc      Successfully assigned fw-proof/worker-57c66b8fbf-xgzcc to proof-worker3
+35m         Normal    Created                pod/worker-57c66b8fbf-xgzcc      Container created
+35m         Normal    SuccessfulDelete       replicaset/worker-f68fd75d       Deleted pod: worker-f68fd75d-jx957
+35m         Normal    SuccessfulDelete       replicaset/worker-f68fd75d       Deleted pod: worker-f68fd75d-8cf4q
+35m         Normal    Killing                pod/worker-f68fd75d-8cf4q        Stopping container worker
+35m         Warning   Unhealthy              pod/worker-f68fd75d-8cf4q        Readiness probe failed: Get "http://10.244.2.9:9092/ready": dial tcp 10.244.2.9:9092: connect: connection refused
+26m         Normal    Created                pod/broker-0                     Container created
+26m         Normal    Started                pod/broker-0                     Container started
+26m         Normal    Pulled                 pod/broker-0                     Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+26m         Warning   Unhealthy              pod/api-55fdc68db6-zd2hv         Readiness probe failed: HTTP probe failed with statuscode: 503
+26m         Warning   Unhealthy              pod/broker-0                     Startup probe failed: dial tcp 10.244.1.5:6379: connect: connection refused
+24m         Normal    Scheduled              pod/worker-57c66b8fbf-nscsd      Successfully assigned fw-proof/worker-57c66b8fbf-nscsd to proof-worker2
+24m         Normal    Created                pod/worker-57c66b8fbf-nscsd      Container created
+24m         Normal    SuccessfulCreate       replicaset/worker-57c66b8fbf     Created pod: worker-57c66b8fbf-nscsd
+24m         Normal    Pulled                 pod/worker-57c66b8fbf-nscsd      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+24m         Normal    Killing                pod/worker-57c66b8fbf-2hz6n      Stopping container worker
+24m         Normal    Started                pod/worker-57c66b8fbf-nscsd      Container started
+22m         Normal    Scheduled              pod/model-c7f8fc5c7-msmkm        Successfully assigned fw-proof/model-c7f8fc5c7-msmkm to proof-worker2
+22m         Normal    SuccessfulCreate       replicaset/model-c7f8fc5c7       Created pod: model-c7f8fc5c7-msmkm
+22m         Normal    Pulled                 pod/model-c7f8fc5c7-msmkm        Container image "fw-model:proof" already present on machine and can be accessed by the pod
+22m         Normal    Created                pod/model-c7f8fc5c7-msmkm        Container created
+22m         Normal    Killing                pod/model-c7f8fc5c7-8zbv4        Stopping container model
+22m         Normal    Started                pod/model-c7f8fc5c7-msmkm        Container started
+20m         Warning   Unhealthy              pod/api-55fdc68db6-8sfzz         Readiness probe failed: HTTP probe failed with statuscode: 503
+20m         Warning   NodeNotReady           pod/api-55fdc68db6-zd2hv         Node is not ready
+20m         Warning   NodeNotReady           pod/sentinel-0                   Node is not ready
+20m         Warning   NodeNotReady           pod/worker-57c66b8fbf-xgzcc      Node is not ready
+20m         Warning   NodeNotReady           pod/broker-2                     Node is not ready
+20m         Normal    TaintManagerEviction   pod/api-55fdc68db6-zd2hv         Cancelling deletion of Pod fw-proof/api-55fdc68db6-zd2hv
+20m         Normal    TaintManagerEviction   pod/broker-2                     Cancelling deletion of Pod fw-proof/broker-2
+20m         Normal    TaintManagerEviction   pod/worker-57c66b8fbf-xgzcc      Cancelling deletion of Pod fw-proof/worker-57c66b8fbf-xgzcc
+20m         Normal    TaintManagerEviction   pod/sentinel-0                   Cancelling deletion of Pod fw-proof/sentinel-0
+20m         Normal    Created                pod/worker-57c66b8fbf-xgzcc      Container created
+20m         Normal    Started                pod/api-55fdc68db6-zd2hv         Container started
+20m         Normal    Pulled                 pod/worker-57c66b8fbf-xgzcc      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+20m         Normal    SandboxChanged         pod/api-55fdc68db6-zd2hv         Pod sandbox changed, it will be killed and re-created.
+20m         Normal    SandboxChanged         pod/worker-57c66b8fbf-xgzcc      Pod sandbox changed, it will be killed and re-created.
+20m         Normal    Pulled                 pod/api-55fdc68db6-zd2hv         Container image "fw-api:proof" already present on machine and can be accessed by the pod
+20m         Normal    SandboxChanged         pod/broker-2                     Pod sandbox changed, it will be killed and re-created.
+20m         Normal    Created                pod/api-55fdc68db6-zd2hv         Container created
+20m         Normal    SandboxChanged         pod/sentinel-0                   Pod sandbox changed, it will be killed and re-created.
+20m         Normal    Started                pod/sentinel-0                   Container started
+20m         Normal    Started                pod/broker-2                     Container started
+20m         Normal    Created                pod/sentinel-0                   Container created
+20m         Normal    Started                pod/worker-57c66b8fbf-xgzcc      Container started
+20m         Normal    Pulled                 pod/sentinel-0                   Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+20m         Normal    Pulled                 pod/broker-2                     Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+20m         Normal    Created                pod/broker-2                     Container created
+20m         Warning   Unhealthy              pod/api-55fdc68db6-zd2hv         Startup probe failed: Get "http://10.244.3.2:9090/live": dial tcp 10.244.3.2:9090: connect: connection refused
+20m         Warning   Unhealthy              pod/worker-57c66b8fbf-xgzcc      Readiness probe failed: HTTP probe failed with statuscode: 503
+19m         Warning   Unhealthy              pod/broker-2                     Startup probe failed: dial tcp 10.244.3.6:6379: connect: connection refused
+19m         Normal    SuccessfulCreate       replicaset/worker-57c66b8fbf     Created pod: worker-57c66b8fbf-gm6lf
+19m         Normal    Started                pod/worker-57c66b8fbf-gm6lf      Container started
+19m         Normal    Scheduled              pod/worker-57c66b8fbf-gm6lf      Successfully assigned fw-proof/worker-57c66b8fbf-gm6lf to proof-worker
+19m         Normal    Killing                pod/worker-57c66b8fbf-nscsd      Stopping container worker
+19m         Normal    Pulled                 pod/worker-57c66b8fbf-gm6lf      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+19m         Normal    Created                pod/worker-57c66b8fbf-gm6lf      Container created
+17m         Normal    Scheduled              pod/worker-f68fd75d-zg8wc        Successfully assigned fw-proof/worker-f68fd75d-zg8wc to proof-worker2
+17m         Normal    Started                pod/worker-f68fd75d-zg8wc        Container started
+17m         Normal    Created                pod/worker-f68fd75d-zg8wc        Container created
+17m         Normal    ScalingReplicaSet      deployment/worker                Scaled up replica set worker-f68fd75d from 0 to 1
+17m         Normal    SuccessfulCreate       replicaset/worker-f68fd75d       Created pod: worker-f68fd75d-zg8wc
+17m         Normal    Pulled                 pod/worker-f68fd75d-zg8wc        Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+17m         Normal    Created                pod/worker-f68fd75d-6xznq        Container created
+17m         Normal    Scheduled              pod/worker-f68fd75d-6xznq        Successfully assigned fw-proof/worker-f68fd75d-6xznq to proof-worker
+17m         Normal    SuccessfulCreate       replicaset/worker-f68fd75d       Created pod: worker-f68fd75d-6xznq
+17m         Normal    Pulled                 pod/worker-f68fd75d-6xznq        Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+17m         Normal    ScalingReplicaSet      deployment/worker                Scaled down replica set worker-57c66b8fbf from 2 to 1
+17m         Normal    Started                pod/worker-f68fd75d-6xznq        Container started
+17m         Normal    Killing                pod/worker-57c66b8fbf-gm6lf      Stopping container worker
+17m         Normal    ScalingReplicaSet      deployment/worker                Scaled up replica set worker-f68fd75d from 1 to 2
+17m         Normal    SuccessfulDelete       replicaset/worker-57c66b8fbf     Deleted pod: worker-57c66b8fbf-gm6lf
+17m         Normal    SuccessfulCreate       replicaset/worker-57c66b8fbf     Created pod: worker-57c66b8fbf-wgwjg
+17m         Normal    Scheduled              pod/worker-57c66b8fbf-wgwjg      Successfully assigned fw-proof/worker-57c66b8fbf-wgwjg to proof-worker3
+17m         Normal    SuccessfulDelete       replicaset/worker-57c66b8fbf     Deleted pod: worker-57c66b8fbf-xgzcc
+17m         Normal    ScalingReplicaSet      deployment/worker                Scaled down replica set worker-57c66b8fbf from 1 to 0
+17m         Normal    ScalingReplicaSet      deployment/worker                Scaled up replica set worker-57c66b8fbf from 0 to 1
+17m         Normal    Killing                pod/worker-57c66b8fbf-xgzcc      Stopping container worker
+17m         Normal    Created                pod/worker-57c66b8fbf-wgwjg      Container created
+17m         Normal    Pulled                 pod/worker-57c66b8fbf-wgwjg      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+17m         Normal    Started                pod/worker-57c66b8fbf-wgwjg      Container started
+17m         Normal    Pulled                 pod/worker-57c66b8fbf-bffpx      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+17m         Normal    ScalingReplicaSet      deployment/worker                Scaled down replica set worker-f68fd75d from 2 to 1
+17m         Normal    SuccessfulCreate       replicaset/worker-57c66b8fbf     Created pod: worker-57c66b8fbf-bffpx
+17m         Normal    Killing                pod/worker-f68fd75d-6xznq        Stopping container worker
+17m         Normal    Scheduled              pod/worker-57c66b8fbf-bffpx      Successfully assigned fw-proof/worker-57c66b8fbf-bffpx to proof-worker
+17m         Normal    ScalingReplicaSet      deployment/worker                Scaled up replica set worker-57c66b8fbf from 1 to 2
+17m         Normal    Created                pod/worker-57c66b8fbf-bffpx      Container created
+17m         Normal    SuccessfulDelete       replicaset/worker-f68fd75d       Deleted pod: worker-f68fd75d-6xznq
+17m         Normal    Started                pod/worker-57c66b8fbf-bffpx      Container started
+17m         Normal    SuccessfulDelete       replicaset/worker-f68fd75d       Deleted pod: worker-f68fd75d-zg8wc
+17m         Normal    ScalingReplicaSet      deployment/worker                Scaled down replica set worker-f68fd75d from 1 to 0
+17m         Normal    Killing                pod/worker-f68fd75d-zg8wc        Stopping container worker
+17m         Warning   Unhealthy              pod/worker-f68fd75d-zg8wc        Readiness probe failed: Get "http://10.244.2.12:9092/ready": dial tcp 10.244.2.12:9092: connect: connection refused
+118s        Normal    Created                pod/worker-57c66b8fbf-jlljb      Container created
+118s        Normal    Pulled                 pod/worker-57c66b8fbf-phxdk      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+118s        Normal    Started                pod/worker-57c66b8fbf-jlljb      Container started
+118s        Normal    ScalingReplicaSet      deployment/worker                Scaled up replica set worker-57c66b8fbf from 2 to 4
+118s        Normal    Scheduled              pod/worker-57c66b8fbf-jlljb      Successfully assigned fw-proof/worker-57c66b8fbf-jlljb to proof-worker3
+118s        Normal    SuccessfulCreate       replicaset/worker-57c66b8fbf     Created pod: worker-57c66b8fbf-phxdk
+118s        Normal    SuccessfulRescale      horizontalpodautoscaler/worker   New size: 4; reason: cpu resource utilization (percentage of request) above target
+118s        Normal    Started                pod/worker-57c66b8fbf-phxdk      Container started
+118s        Normal    Created                pod/worker-57c66b8fbf-phxdk      Container created
+118s        Normal    Pulled                 pod/worker-57c66b8fbf-jlljb      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+118s        Normal    Scheduled              pod/worker-57c66b8fbf-phxdk      Successfully assigned fw-proof/worker-57c66b8fbf-phxdk to proof-worker2
+118s        Normal    SuccessfulCreate       replicaset/worker-57c66b8fbf     Created pod: worker-57c66b8fbf-jlljb
+43s         Normal    SuccessfulDelete       replicaset/worker-57c66b8fbf     Deleted pod: worker-57c66b8fbf-jlljb
+43s         Normal    Killing                pod/worker-57c66b8fbf-jlljb      Stopping container worker
+43s         Normal    SuccessfulRescale      horizontalpodautoscaler/worker   New size: 3; reason: All metrics below target
+43s         Normal    ScalingReplicaSet      deployment/worker                Scaled down replica set worker-57c66b8fbf from 4 to 3
+28s         Normal    SuccessfulDelete       replicaset/worker-57c66b8fbf     Deleted pod: worker-57c66b8fbf-phxdk
+28s         Normal    Killing                pod/worker-57c66b8fbf-phxdk      Stopping container worker
+28s         Normal    SuccessfulRescale      horizontalpodautoscaler/worker   New size: 2; reason: All metrics below target
+28s         Normal    ScalingReplicaSet      deployment/worker                Scaled down replica set worker-57c66b8fbf from 3 to 2
