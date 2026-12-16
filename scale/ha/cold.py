@@ -4,6 +4,9 @@ from pathlib import Path
 here=Path(__file__).resolve().parent
 base=Path(os.environ['BASE']).resolve()/'runner'
 questions=['주문 연동부가 상류 서버의 응답을 기다리다 끊긴 건 어느 배포와 관련 있어? (개발자 테스트)','주문 연동부가 상류 서버의 응답을 기다리다 끊긴 건 어느 배포와 관련 있어? (개발자 테스트)','커넥션 풀 고갈과 캐시 스탬피드 차이?','주문 504 원인?','주문 서비스 장애의 매출 손실이 얼마야?']
+if os.getenv('REWRITTEN')=='1':
+ # Output from decide(assess, question, null, true). Never sent to a hosted worker.
+ questions[:2]=['주문 서비스 게이트웨이 장애 원인 조사 · 주문 연동부가 게이트웨이 연동 대상의 응답을 기다리다 끊긴 건 어느 배포와 관련 있어? (개발자 테스트) 게이트웨이 장애 원인 조사']*2
 if len(sys.argv) in (1,3):
  for i in (range(3) if len(sys.argv)==1 else [int(sys.argv[2])]):
   for version in ([sys.argv[1]] if len(sys.argv)==3 else ['v19','v20'] if i%2==0 else ['v20','v19']):
@@ -14,6 +17,12 @@ if len(sys.argv) in (1,3):
     if version=='copy-weights':
      f=d/'backend/hosted.py'
      f.write_text(f.read_text().replace('"--mmap"','"--no-mmap"'))
+    if version in {'serial-wide','wide','serial-no-poll'}:
+     f=d/'backend/hosted.py'
+     src=f.read_text().replace('"--no-warmup",','"--no-warmup", "--poll", "0", "-tb", "1",')
+     if version.endswith('wide'):
+      src=src.replace('"64",','"128",').replace('"32",','"128",')
+     f.write_text(src)
     (d/'vendor').symlink_to(base/'vendor',target_is_directory=True)
     env=dict(os.environ,OPENBLAS_NUM_THREADS='1',QWEN_SIZE='0.5',INFERENCE_SLOTS='2',LOCAL_QWEN_PORT='21722',PYTHONDONTWRITEBYTECODE='1',NO_PROXY='*',FIVEWHYS_LOCAL_ENABLED='1')
     env.pop('FIVEWHYS_WORKER_KEY',None);env.pop('DESK_EMBEDDING_URL',None)
@@ -27,7 +36,7 @@ else:
  h.BASE='http://127.0.0.1:1/'
  if version=='no-prefix':h.valid_prefix=lambda:False
  h.queue=lambda *args:None
- if version!='v19':threading.Thread(target=h.prepare_engine,daemon=True).start()
+ if version not in ('v19','serial-wide','serial-no-poll'):threading.Thread(target=h.prepare_engine,daemon=True).start()
  for i,q in enumerate(questions):
   t=time.perf_counter()
   timings={}

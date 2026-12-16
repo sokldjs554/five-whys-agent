@@ -17,12 +17,16 @@ failed=0
 for rep in 0 1 2;do
   versions='v19 v20 no-prefix copy-weights full-cpu'
   if test "$rep" = 1;then versions='full-cpu copy-weights no-prefix v20 v19';fi
+  if test "${WIDE:-0}" = 1;then
+    versions='v19 v20 serial-no-poll serial-wide wide'
+    if test "$rep" = 1;then versions='wide serial-wide serial-no-poll v20 v19';fi
+  fi
   for v in $versions;do
     cpu=0.10
     if test "$v" = full-cpu; then cpu=1.0; fi
     name=boot-$v-$rep
     code=0
-    timeout 180 docker run --name "$name" --network none --cpus "$cpu" --memory 512m --memory-swap 512m --pids-limit 96 fw-cold:proof python -u cold.py "$v" "$rep" >>proof/cold-limit.jsonl || code=$?
+    timeout 180 docker run -e REWRITTEN="${WIDE:-0}" --name "$name" --network none --cpus "$cpu" --memory 512m --memory-swap 512m --pids-limit 96 fw-cold:proof python -u cold.py "$v" "$rep" >>proof/cold-limit.jsonl || code=$?
     docker inspect -f '{{.Name}} {{.State.ExitCode}} {{.State.OOMKilled}} {{.HostConfig.NanoCpus}} {{.HostConfig.Memory}}' "$name" | tee -a proof/limits.txt
     docker rm -f "$name" >/dev/null
     if test "$code" != 0;then failed=$((failed+1));fi

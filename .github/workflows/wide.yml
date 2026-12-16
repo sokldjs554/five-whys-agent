@@ -1,0 +1,29 @@
+name: Qwen batch size and prompt evaluation
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/genos-v20]
+    paths: [scale/ha/WIDE]
+permissions:
+  contents: read
+concurrency:
+  group: genos-wide
+  cancel-in-progress: false
+jobs:
+  lab:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - working-directory: scale
+        run: WIDE=1 bash ha/limited.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cpu-evidence
+          path: scale/proof
+          retention-days: 14
