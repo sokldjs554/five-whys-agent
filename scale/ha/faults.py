@@ -52,16 +52,20 @@ def claim():
  event('pending',job=x['id'],owner=p)
  return x,p
 def topology():
- p=wait(healthy)
+ wait(replication_ready,60,.5)
+def replication_ready():
+ p=healthy()
+ if not p:return False
  addr=read('pod',p)['status']['podIP']
  rows=[]
  for a in pods('broker'):
   x=podname(a)
   info=dict(line.split(':',1) for line in cli(x,'info','replication').splitlines() if ':' in line)
   rows.append(dict(name=x,role=info['role'],upstream=info.get('master_host'),status=info.get('master_link_status'),direct=int(info['connected_slaves'])))
- event('replication',master=p,address=addr,brokers=rows)
- assert len(rows)==3 and all((r['role']=='master' and r['direct']==2) if r['name']==p else
+ ok=len(rows)==3 and all((r['role']=='master' and r['direct']==2) if r['name']==p else
        (r['role']=='slave' and r['status']=='up' and r['upstream']==addr and r['direct']==0) for r in rows)
+ event('replication' if ok else 'replication-syncing',master=p,address=addr,brokers=rows)
+ return ok
 def spare():
  return wait(lambda:healthy() and full('worker',2) and full('api',2) and full('model',2),210)
 def result(x):

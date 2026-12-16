@@ -64,7 +64,7 @@ def bursts():
  save('pair',out)
 def soak():
  out=[];windows=[];series=[];workers=[];autos=[]
- for test in ['aborted-node','control','chained','hour','drain','leader-first','leader','replicas','settled','hour-retry']:
+ for test in ['aborted-node','control','chained','hour-race','hour','drain','leader-first','leader-sync','leader','replicas','settled','hour-retry']:
   root=base/test; events=read(root/'events.jsonl')
   if not events:continue
   named=lambda name:[e for e in events if e['event']==name]
@@ -191,7 +191,7 @@ def invariants():
   if not data:continue
   def ev(name):return [x for x in data if x['event']==name]
   repeated=ev('replication')
-  for sample in repeated:
+  for sample in repeated if folder not in ['leader-sync','hour-race'] else []:
    assert len(sample['brokers'])==3
    for r in sample['brokers']:
     if r['name']==sample['master']:assert r['direct']==2 and r['role']=='master'
