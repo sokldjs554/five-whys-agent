@@ -67,16 +67,22 @@ spec:
         - sh
         - -ec
         - "set -eu\nexport REDISCLI_AUTH=\"$LAB_KEY\"\nwhile test -e /data/suspended;do\
-          \ sleep 1;done\nmaster=\"\"\nfor host in sentinel-0.sentinel sentinel-1.sentinel\
-          \ sentinel-2.sentinel;do\n  master=$(timeout 2 redis-cli --raw -h \"$host\"\
-          \ -p 26379 sentinel get-master-addr-by-name fw 2>/dev/null|head -1)\n  case\
-          \ \"$master\" in [0-9]*.*) break;; *) master=\"\";; esac\ndone\nargs=\"\"\
-          \nif test -n \"$master\";then\n if test \"$master\" != \"$(hostname -i |\
-          \ awk '{print $1}')\"; then args=\"--replicaof $master 6379\";fi\nelif test\
-          \ \"$HOSTNAME\" != broker-0;then args=\"--replicaof broker-0.broker 6379\"\
-          ;fi\nexec redis-server --dir /data --appendonly yes --appendfsync everysec\
-          \ --save \"\" --requirepass \"$LAB_KEY\" --masterauth \"$LAB_KEY\" --maxmemory\
-          \ 144mb --maxmemory-policy noeviction --repl-diskless-sync-delay 1 $args\n"
+          \ sleep 1;done\n# Only a virgin broker-0 may bootstrap. A restart after\
+          \ node loss can have\n# working storage before DNS, and the previous ordinal\
+          \ may now be a follower.\nif test \"$HOSTNAME\" != broker-0 || test -d /data/appendonlydir;\
+          \ then\n  self=$(hostname -i | awk '{print $1}')\n  while :; do\n    votes=$(\n\
+          \      for h in sentinel-0.sentinel sentinel-1.sentinel sentinel-2.sentinel;do\n\
+          \        timeout 2 redis-cli --raw -h \"$h\" -p 26379 sentinel get-master-addr-by-name\
+          \ fw 2>/dev/null | head -1\n      done\n    )\n    master=$(printf '%s\\\
+          n' \"$votes\" | awk '/^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$/ {if(++count[$1]==2)\
+          \ print $1}')\n    if test -n \"$master\" && test \"$master\" != \"$self\"\
+          \ &&\n        timeout 2 redis-cli --raw -h \"$master\" info replication\
+          \ 2>/dev/null | grep -q '^role:master'; then\n      echo \"quorum-confirmed\
+          \ replica upstream $master\"\n      set -- --replicaof \"$master\" 6379\n\
+          \      break\n    fi\n    sleep 1\n  done\nelse\n  set --\nfi\nexec redis-server\
+          \ --dir /data --appendonly yes --appendfsync everysec --save \"\" --requirepass\
+          \ \"$LAB_KEY\" --masterauth \"$LAB_KEY\" --maxmemory 144mb --maxmemory-policy\
+          \ noeviction --repl-diskless-sync-delay 1 \"$@\"\n"
         startupProbe:
           tcpSocket:
             port: 6379
