@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: genos-v20-synchronized
+  group: genos-v20-stable-endpoints
   cancel-in-progress: false
 jobs:
   kind:
