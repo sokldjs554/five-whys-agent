@@ -47,6 +47,7 @@ gh run download "$RUN_ID" --repo "$repo" -D "/tmp/whys-$RUN_ID"
 | [pacing](../../.github/workflows/pacing.yml) | 100건 동시 제출과 Retry-After 재시도, 도착률 분리 |
 | [replicas](../../.github/workflows/replicas.yml) | 준비·생존 탐침 실패, 워커 1·2·4개, HPA 부하와 해소 |
 | [maintenance](../../.github/workflows/maintenance.yml) | Primary가 없는 노드에서 앱 5종 drain 후 기존 PVC 확인 |
+| [leader](../../.github/workflows/leader.yml) | 실제 Primary를 호스팅한 노드 전체를 3회 중단 |
 | [cold](../../.github/workflows/cold.yml) 및 [wide](../../.github/workflows/wide.yml) | CPU와 메모리 제한, 정적 KV와 배치 옵션 비교 |
 | [v20-web](../../.github/workflows/v20-web.yml) | SQLite·격리 브라우저 회귀, 운영 접근 없음 |
 | [pages-check](../../.github/workflows/pages-check.yml) | 공개 읽기 전용 페이지 캡처, 조사 전송 없음 |
@@ -69,6 +70,7 @@ npm ci
 npm ci --prefix ha
 export RUNS="$(mktemp -d)"
 "$PY" ha/durability.py > "$RUNS/redis.jsonl"
+"$PY" ha/retention.py > "$RUNS/retention.jsonl"
 taskset -c 3,4 "$PY" ha/cold.py > "$RUNS/cold.jsonl"
 export RUNS="$RUNS/isolated"
 CORES=0-2 bash ha/run-local.sh

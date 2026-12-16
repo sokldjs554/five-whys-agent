@@ -64,7 +64,7 @@ def bursts():
  save('pair',out)
 def soak():
  out=[];windows=[];series=[];workers=[];autos=[]
- for test in ['aborted-node','control','hour','drain','replicas','settled','hour-retry']:
+ for test in ['aborted-node','control','chained','hour','drain','leader','replicas','settled','hour-retry']:
   root=base/test; events=read(root/'events.jsonl')
   if not events:continue
   named=lambda name:[e for e in events if e['event']==name]
@@ -92,7 +92,7 @@ def soak():
     accepted=sum(r['admitted'] for r in bg),single=sum(r.get('commits')==1 for r in bg),
     valid=len(valid),tps=div(len(valid),seconds),**stats([1000*r['wall'] for r in valid]),
     wait95=pct(r['queue'] for r in valid),modelMs=avg(r['model'] for r in valid),
-    tokPerSec=div(sum(r['tokens'] for r in valid),seconds),changedOwner=sum(r.get('attempts',0)>1 for r in bg),
+    tokPerSec=div(sum(r['tokens'] for r in valid),seconds),reacquired=sum(r.get('attempts',0)>1 for r in bg),
     pending=sum(r['admitted'] and not r.get('commits') for r in bg),duplicate=sum(r.get('commits',0)>1 for r in bg),
     http429=codes[429],http5xx=sum(v for k,v in codes.items() if k>=500),transport=codes[0],
     reqWith5xx=sum(any(c>=500 for c in r['codes']) for r in bg),probes=len(probes),badProbes=sum(x['code']!=200 for x in probes),
@@ -183,3 +183,31 @@ def scaling():
     maxQueue=max(r['queue'] for r in rr),**stats([1000*r['wall'] for r in rr])))
  save('scale',rows)
 scaling()
+# Separate response success from the cluster ever returning to the intended topology.
+def invariants():
+ runs=[]
+ for folder in ['aborted-node','chained','control','hour','leader','replicas','settled','drain']:
+  data=read(base/folder/'events.jsonl')
+  if not data:continue
+  def ev(name):return [x for x in data if x['event']==name]
+  repeated=ev('replication')
+  for sample in repeated:
+   assert len(sample['brokers'])==3
+   for r in sample['brokers']:
+    if r['name']==sample['master']:assert r['direct']==2 and r['role']=='master'
+    else:assert r['role']=='slave' and r['status']=='up' and r['upstream']==sample['address'] and not r['direct']
+  req=ev('request')
+  finished=ev('recovered')
+  if folder=='hour' and ev('done') and not ev('fault-error'):
+   assert {x['test'] for x in finished}=={'crashWorker','crashModel','crashRedis','nodeCrash','drain','roll'}
+   assert len(finished)==18 and all(list(sorted(e['rep'] for e in all_events))==[0,1,2] for all_events in grouped(finished,lambda e:e['test']).values())
+   assert len(repeated)==7 and len(ev('promoted'))==3 and len(ev('rejoined'))==3
+   assert all(e['present']=='1' for e in ev('promoted'))
+   assert ev('dlq')[0]['commits']==1 and ev('dlq')[0]['attempts']==2
+   assert len(ev('scaled'))==1 and ev('scaled')[0]['peak']>2 and all(r['ok'] for r in req)
+  runs.append(dict(run=folder,fullHour=len(ev('sustained')),injected=len(ev('inject')),recovered=len(finished),
+   faultErrors=len(ev('fault-error')),checkedDirect=len(repeated),closed=len(ev('done')),hpaCycles=len(ev('scaled')),
+   allLoggedJobs=len(req),validated=sum(r['ok'] for r in req),claimsOverOne=sum(r.get('attempts',0)>1 for r in req),
+   non200Stats=sum(r['code']!=200 for r in read(base/folder/'availability.jsonl'))))
+ save('integrity',runs)
+invariants()
