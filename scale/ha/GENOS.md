@@ -13,7 +13,7 @@
 | 필수 | AI 생성 코드 검토 및 검증 | [재시도·통계 테스트](site/scripts/field-test.mjs), [모바일 회귀](browser.mjs), [분위수 재계산](verify.py) | 지원자가 직접 검토·재현한 범위는 별도 기록이 필요하다. |
 | 필수 | Tool Calling·MCP | [인자 제약](../../src/fivewhys/desk/mcp_tools.py), [사용량·도구 기록](adapter/backend/phase.py) | 허용한 도구와 합성 자료로 제한한다. |
 | 필수 | HTTP·REST API | [소유권·요청 ID·상태](site/worker/main.js), [격리 API](gateway.mjs) | 조사 실행·완료 등 일부 경로는 RPC 형태다. |
-| 우대 | 컨텍스트·가드레일·검증 및 평가 | [재평가 10쌍](../../experiments/five-whys/validation/PAIRED.md), [일치성 판정](test.py), [실제 기기 폭별 시험](https://github.com/sokldjs554/five-whys-agent/actions/runs/49762450161) | 브라우저 뷰포트 시험이며 실기기나 새로운 외부 참여자 평가는 아니다. |
+| 우대 | 컨텍스트·가드레일·검증 및 평가 | [재평가 10쌍](../../experiments/five-whys/validation/PAIRED.md), [일치성 판정](test.py), [화면 폭별 시험](https://github.com/sokldjs554/five-whys-agent/actions/runs/49762450161) | 브라우저 뷰포트 시험이며 실기기나 새로운 외부 참여자 평가는 아니다. |
 | 우대 | MCP 서버 개발과 운영 | [stdio 구현](../../src/fivewhys/mcp_server/server.py), [세션 수명과 읽기 전용 인덱스](adapter/backend/phase.py) | 공개 서버는 프로세스 내부 전송이다. 독립된 상용 MCP 서비스 운영은 검증하지 않았다. |
 | 우대 | Redis·Kubernetes | [실제 배치](results/drain/before.txt), [PVC 및 재배치](results/drain/events.jsonl), [복제 손실 재현](results/durability.jsonl) | 단일 물리 호스트의 일회용 다중 노드 Kind다. 운영 DB는 Redis가 아니다. |
 | 우대 | 벡터 검색과 RAG 구축 | [BM25·벡터·재정렬](../../experiments/five-whys/submission/search/), [비교표](../../experiments/five-whys/submission/SEARCH.md) | 소규모 합성 문서 기반이다. |

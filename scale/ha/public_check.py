@@ -7,8 +7,9 @@ release=get('session')['release']
 assert release==sys.argv[1]
 pre=get("availability")
 if pre['workerRecent'] and '--ready' not in sys.argv:sys.exit("already active")
-for i in range(2):
+for i in ([2] if '--different' in sys.argv else range(2)):
  q="주문 연동부가 상류 서버의 응답을 기다리다 끊긴 건 어느 배포와 관련 있어? (개발자 테스트)"
+ if i==2:q='주문 504 원인? (개발자 테스트)'
  t=time.monotonic()
  d=dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),release=release,index=i,recent=get('availability')['workerRecent'],steps=[])
  r=s.post('/api/investigate',json=dict(question=q,engine='local',service='주문 서비스',period='전체 기간',refresh=True,requestId=str(uuid.uuid4())))

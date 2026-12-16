@@ -124,6 +124,12 @@ def cold():
   assert len({r['digest'] for r in rows})==1 and len(rows)==6
   assert all(r['calls']==(q!=4) for r in rows)
  d=read(base/'public.jsonl')
+ if d:
+  assert len(d)==10
+  for r in d:
+   assert (r['timings']['trigger']=='startup')==(r['index']==0)
+   assert r['recent']==(r['index']>0)
+   assert sorted(r['refs'])==sorted(d[0]['refs'])
  for r in d:
   assert r['modelCalls']==1 and r['status']=='answered' and 'change:2' in r['refs']
  out=[]
