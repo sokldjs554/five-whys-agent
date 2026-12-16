@@ -52,3 +52,24 @@ Primary가 없는 워커 노드를 골라 API·에이전트·모델·Redis·Sent
 - Redis 6.2.14에서 빈 읽기만으로 최근 소비자가 생긴다고 가정한 [첫 검증](results/retention-incomplete.jsonl)은 중도 실패했다. 최근 소비자를 XGROUP CREATECONSUMER로 명시해 조건을 고정했다.
 - 3회 모두 idle 10초 이상·pending 0인 1,000개만 배치당 최대 100개씩 정리했다. 최근 소비자와 PEL 보유 소비자는 남았고, 미완료 한 건을 XAUTOCLAIM 후 ACK했다. Redis 사용 메모리는 작업 만료 후 약 1.10MB에서 정리 후 약 0.95MB가 됐다. RSS는 즉시 감소하지 않았다.
 - 이 보조 도구는 클러스터·공개 서비스에서 자동 실행하지 않는다. XINFO CONSUMERS는 그룹 전체를 열거하므로 대규모 그룹에서는 Lua의 블로킹 비용을 먼저 평가해야 한다. 전체 애플리케이션의 누수 부재나 실제 운영 TTL 2시간 뒤 정상화를 증명하지 않는다.
+
+## Primary가 있던 노드 전체 중단
+
+전체 워커 노드 중단은 Redis 프로세스 하나를 끄는 실험보다 영향이 크다. 그 노드의 Sentinel, 모델, 에이전트, API도 배치에 따라 함께 내려간다. 다음은 별도의 표적 장애 재현 순서다.
+
+1. [첫 실행](https://github.com/sokldjs554/five-whys-agent/actions/runs/49774039998)에서 노드를 잃어도 다른 노드의 소유 워커가 살아 있으면 1회 처리할 수 있었다. [두 번째 표식 작업](results/leader-first/events.jsonl)은 결과가 저장됐으나 재획득 단언은 실패했다. 이후에는 담당 워커가 다른 노드라면 추가로 강제 종료했으며 extra-owner-loss로 기록했다.
+2. [재시험](https://github.com/sokldjs554/five-whys-agent/actions/runs/49775839030)에서는 Primary가 복제본 2개를 인식했지만 [한 링크는 down](results/leader-sync/events.jsonl)이었다. [동기화 로그](results/leader-sync/links.log)로 확인하고 최대 60초간 복제본 자신의 역할·상류·링크까지 기다리도록 수정했다.
+3. [연속 교체 실패](https://github.com/sokldjs554/five-whys-agent/actions/runs/49777666147)에서는 재배치로 변경된 IP와 기존 Sentinel 주소 정보가 충돌했다. [Duplicate hostname and port와 복제 실패](results/leader-timeout/links.log), [API 연결 실패와 시간 초과](results/leader-timeout/events.jsonl)를 관측했다. 장애 중 배경 요청 60건 중 42건만 검사 통과했다. 나머지 18건은 접수 확인을 받지 못했고 별도 표식 작업 하나는 접수됐지만 100초 내 결과를 확인하지 못했다. 응답이 없다는 이유로 DB에서 유실됐다고 단정하지 않는다.
+4. [최종 수정](https://github.com/sokldjs554/five-whys-agent/commit/e8cb473)은 각 Redis와 Sentinel의 StatefulSet 이름마다 전용 ClusterIP Service를 만들고 해당 주소를 announce한다. 클러스터가 Pod IP를 다시 배정해도 서비스가 유지되는 동안 주소가 유지된다. API는 최초 Redis 연결 중단 시 즉시 종료하지 않고 최대 80초 동안 연결 준비를 기다린다. 이 변경은 일회용 랩에만 적용했다.
+
+[수정 후 실행](https://github.com/sokldjs554/five-whys-agent/actions/runs/49779837351) · [원본](results/leader/events.jsonl) · [서비스 상태 시계열](results/leader/availability.jsonl) · [노드별 배치와 전용 주소](results/leader/before.txt)
+
+| 회차 | 추가 소유 워커 종료 | Primary 승격 관측 | 재획득 결과 확인 | 노드와 복제 정상화 |
+|---|---|---:|---:|---:|
+| 1 | 없음 | 4.236초 | 33.773초 | 73.463초 |
+| 2 | 다른 노드의 워커 1개 | 4.125초 | 18.929초 | 72.425초 |
+| 3 | 없음 | 4.867초 | 35.689초 | 69.235초 |
+
+세 회차 모두 새 Primary에서 표식 작업을 찾았고 2회 이상 획득 후 결과가 한 번만 저장됐다. 무작위 부하와 다르게 첫 획득을 지연시킨 표식 작업이다. 초기와 복구 때마다 직접 연결된 복제본 2개와 up을 확인했다. 배경 트래픽 129/129건이 내용·인용 기준을 통과했다. 완료 p95 25.069초, p99 32.070초였다. 통계 조회 131회 중 24회 실패했다. 요청 처리 중 HTTP 5xx가 2회, 통신 실패가 136회 있어 무중단을 의미하지 않는다.
+
+고정 주소 적용 후에도 [앱 전체 drain](https://github.com/sokldjs554/five-whys-agent/actions/runs/49779837412)을 세 번 반복했다. [동일 PVC·복제 재확인](results/drain-stable/events.jsonl)까지 12.322·14.369·13.576초였다. ClusterIP Service를 삭제했다가 다시 만들거나 여러 물리 호스트를 잃었을 때의 내구성은 별도 문제다.

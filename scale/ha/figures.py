@@ -16,7 +16,7 @@ def bar(x,y,w,h,fill,r=3):
 def save(name):
  (base/(name+'.svg')).write_text('\n'.join(svg+['</g></svg>'])+'\n')
 def pair():
- rows=src('pair')
+ rows=src('final-pair')
  for kind in ['model','infra']:
   title='실제 Qwen 조사' if kind=='model' else '모델을 제외한 인프라'
   begin(title+' · 동시 제출 실험','같은 Kind 러너, 단계별 3회 합산    /    첫째 줄 V19 단일 Redis    ·    둘째 줄 V20 Sentinel',580)

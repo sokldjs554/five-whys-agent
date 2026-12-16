@@ -37,9 +37,9 @@ def answer(r):
  ids=r.get('refs') or []
  if r['q']==0:return 'change:2' in ids and any(i.startswith('log:') for i in ids)
  return {i.split(':')[1] for i in ids}=={'2025-11-14-db-connection-pool','2025-01-17-cache-stampede'}
-def bursts():
+def bursts(folder='paired'):
  out=[]
- for file in sorted((base/'paired').glob('v??.jsonl')):
+ for file in sorted((base/folder).glob('v??.jsonl')):
   for (kind,n,rate),g in grouped(read(file),lambda r:(r['kind'],r['n'],r['rate'])).items():
    if n==6: continue
    assert len(g)==3 and {row['repeat'] for row in g}=={0,1,2}
@@ -61,10 +61,10 @@ def bursts():
     clientErrors=sum(bool(x.get('error')) for x in rows),timeouts=sum('Timeout' in str(x.get('error')) for x in rows),
     unconfirmed=len(accepted)-len(good),multi=sum((x.get('commits') or 0)>1 for x in rows),
     sampledCpuM=avg(c for c,m,b in usage),maxSampleMiB=max(m for c,m,b in usage),redisMiB=avg(b for c,m,b in usage)))
- save('pair',out)
+ save('pair' if folder=='paired' else 'final-pair',out)
 def soak():
  out=[];windows=[];series=[];workers=[];autos=[]
- for test in ['aborted-node','control','chained','hour-race','hour','drain','leader-first','leader-sync','leader-timeout','leader','replicas','settled','hour-retry']:
+ for test in ['aborted-node','control','chained','hour-race','hour-sync','hour','drain-stable','drain','leader-first','leader-sync','leader-timeout','leader','replicas','settled','hour-retry']:
   root=base/test; events=read(root/'events.jsonl')
   if not events:continue
   named=lambda name:[e for e in events if e['event']==name]
@@ -139,7 +139,7 @@ def cold():
    queueSec=avg(x['queueMs']/1000 for x in rows),workerSec=avg(x['timings']['workerMs']/1000 for x in rows),
    inferSec=avg(x['timings']['inferenceMs']/1000 for x in rows),clientSec=avg(x['wall'] for x in rows)))
  save('public',out)
-bursts();soak();cold()
+bursts();bursts('stable');soak();cold()
 def pacing():
  out=[]
  for f in sorted((base/'pacing').glob('v*-pacing.jsonl')):
@@ -186,16 +186,19 @@ scaling()
 # Separate response success from the cluster ever returning to the intended topology.
 def invariants():
  runs=[]
- for folder in ['aborted-node','chained','control','hour','leader','replicas','settled','drain']:
+ for folder in ['aborted-node','chained','control','hour-race','hour-sync','hour','leader-first','leader-sync','leader-timeout','leader','replicas','settled','drain','drain-stable']:
   data=read(base/folder/'events.jsonl')
   if not data:continue
   def ev(name):return [x for x in data if x['event']==name]
   repeated=ev('replication')
-  for sample in repeated if folder not in ['leader-sync','hour-race'] else []:
-   assert len(sample['brokers'])==3
-   for r in sample['brokers']:
-    if r['name']==sample['master']:assert r['direct']==2 and r['role']=='master'
-    else:assert r['role']=='slave' and r['status']=='up' and r['upstream']==sample['address'] and not r['direct']
+  def correct(sample):
+   return len(sample['brokers'])==3 and all(
+    (r['direct']==2 and r['role']=='master') if r['name']==sample['master'] else
+    (r['role']=='slave' and r['status']=='up' and r['upstream']==sample['address'] and not r['direct']) for r in sample['brokers'])
+  if folder in ['leader','hour'] and ev('done'):assert repeated and all(map(correct,repeated))
+  if folder=='leader':
+   assert len(ev('leader-new'))==3==len(ev('leader-reclaimed'))==len(ev('leader-recovered'))
+   assert all(x['present']=='1' for x in ev('leader-new'))
   req=ev('request')
   finished=ev('recovered')
   if folder=='hour' and ev('done') and not ev('fault-error'):
@@ -206,7 +209,7 @@ def invariants():
    assert ev('dlq')[0]['commits']==1 and ev('dlq')[0]['attempts']==2
    assert len(ev('scaled'))==1 and ev('scaled')[0]['peak']>2 and all(r['ok'] for r in req)
   runs.append(dict(run=folder,fullHour=len(ev('sustained')),injected=len(ev('inject')),recovered=len(finished),
-   faultErrors=len(ev('fault-error')),checkedDirect=len(repeated),closed=len(ev('done')),hpaCycles=len(ev('scaled')),
+   faultErrors=len(ev('fault-error')),checkedDirect=len(repeated),passedDirect=sum(map(correct,repeated)),observedSyncing=len(ev("replication-syncing")),closed=len(ev('done')),hpaCycles=len(ev('scaled')),
    allLoggedJobs=len(req),validated=sum(r['ok'] for r in req),claimsOverOne=sum(r.get('attempts',0)>1 for r in req),
    non200Stats=sum(r['code']!=200 for r in read(base/folder/'availability.jsonl'))))
  save('integrity',runs)
