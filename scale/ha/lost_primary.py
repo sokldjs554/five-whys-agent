@@ -22,10 +22,15 @@ try:
   # Ensure the old primary is holding at least one pending stream entry.
   x,p=claim()
   assert int(cli(old,'xpending','in','agents').splitlines()[0])>0
+  ownerNode=node(read('pod',p))
   t=clock()
   event('leader-node-stop',rep=rep,node=n,old=old,job=x['id'])
   try:
    sp.check_call(['docker','stop','--timeout','1',n],timeout=35)
+   # If the agent lives elsewhere, node loss alone does not guarantee a lost owner.
+   if ownerNode!=n:
+    event('extra-owner-loss',rep=rep,ownerNode=ownerNode,pod=p)
+    k('delete','pod',p,'--force','--grace-period=0','--wait=false')
    def promoted():
     for q in pods('broker'):
      candidate=podname(q)
@@ -34,7 +39,7 @@ try:
    new=wait(promoted,55,.6)
    event('leader-new',rep=rep,master=new,elapsed=seconds(t),present=cli(new,'exists','j:'+x['id']))
    result(x)
-   event('leader-reclaimed',rep=rep,elapsed=seconds(t))
+   event('leader-reclaimed',rep=rep,elapsed=seconds(t),ownerNode=ownerNode)
    wait(lambda:not nodeUp(n),85,2)
    state('unavailable')
   finally:sp.check_call(['docker','start',n],timeout=60)

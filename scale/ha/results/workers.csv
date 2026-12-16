@@ -80,6 +80,14 @@ drain,while-drained2,worker-57c66b8fbf-5gsqg-2d97e6cc,3,3,0.999,1772.0,2067.0,23
 drain,while-drained2,worker-57c66b8fbf-ld4j9-acf0e766,3,3,0.999,1772.667,2147.0,2476.0,2476.0
 drain,after-drain2,worker-57c66b8fbf-5gsqg-2d97e6cc,2,2,1.9565,635.0,330.0,940.0,940.0
 drain,after-drain2,worker-57c66b8fbf-ld4j9-acf0e766,2,2,1.9565,676.5,331.0,1022.0,1022.0
+leader-first,before,worker-57c66b8fbf-crh27-14b13068,2,2,0.419,3775.0,2821.0,4729.0,4729.0
+leader-first,before,worker-57c66b8fbf-zhqf6-edaee3f6,2,2,0.419,3837.5,2904.0,4771.0,4771.0
+leader-first,background,worker-57c66b8fbf-crh27-14b13068,31,31,,8922.032,6041.0,24566.0,31413.0
+leader-first,background,worker-57c66b8fbf-zhqf6-edaee3f6,30,30,,6698.933,1922.0,22484.0,29433.0
+leader-first,reclaim,worker-57c66b8fbf-zhqf6-edaee3f6,1,1,,14716.0,14716.0,14716.0,14716.0
+leader-first,restored0,worker-57c66b8fbf-crh27-14b13068,2,2,1.256,1404.5,1262.0,1547.0,1547.0
+leader-first,restored0,worker-57c66b8fbf-zhqf6-edaee3f6,2,2,1.256,1445.0,1299.0,1591.0,1591.0
+leader-first,reclaim,worker-57c66b8fbf-crh27-14b13068,1,1,,19140.0,19140.0,19140.0,19140.0
 replicas,cold-n1-0,worker-57c66b8fbf-lr44t-d08094ba,2,2,0.6055,2662.5,2357.0,2968.0,2968.0
 replicas,cold-n1-0,worker-57c66b8fbf-sj68d-9c387a92,2,2,0.6055,2909.5,2518.0,3301.0,3301.0
 replicas,scale-n1-0,worker-57c66b8fbf-lr44t-d08094ba,1,1,0.0927,252.0,252.0,252.0,252.0
