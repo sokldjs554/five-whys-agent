@@ -1,0 +1,3 @@
+run,seconds,fullHour,sent,accepted,single,valid,tps,avgMs,p50,p95,p99,wait95,modelMs,tokPerSec,changedOwner,pending,duplicate,http429,http5xx,transport,reqWith5xx,probes,badProbes,depth,cpuM,memMiB,first5m,last5m,maxMiB,redisMiB,redisFirst,redisLast
+aborted-node,402.111,False,190,190,190,188,0.4675,2638.176,327.0,25700.0,42448.0,25386,355.601,1.8701,6,0,0,0,6,1,2,379,3,12,245.32,1058.04,1088.105,1044.947,1140,30.12,29.579,31.526
+drain,42.329,False,15,15,15,15,0.3544,915.333,374.0,2713.0,2713.0,2359,385.553,1.4175,0,0,0,0,0,0,0,45,0,5,244,763,763,763,975,15.5,15.5,15.5
