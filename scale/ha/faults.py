@@ -56,7 +56,7 @@ def topology():
 def replication_ready():
  p=healthy()
  if not p:return False
- addr=read('pod',p)['status']['podIP']
+ addr=broker_address(p)
  rows=[]
  for a in pods('broker'):
   x=podname(a)

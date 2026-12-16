@@ -518,3 +518,9 @@ leader-sync,70.304,182,583,21
 leader-sync,85.309,386,1065,27
 leader-sync,132.854,292,609,17
 leader-sync,153.873,350,611,18
+leader-timeout,4.502,56,911,13
+leader-timeout,20.817,158,540,14
+leader-timeout,35.818,202,566,14
+leader-timeout,50.816,148,577,17
+leader-timeout,65.821,136,577,16
+leader-timeout,80.821,260,1033,22

@@ -64,7 +64,7 @@ def bursts():
  save('pair',out)
 def soak():
  out=[];windows=[];series=[];workers=[];autos=[]
- for test in ['aborted-node','control','chained','hour-race','hour','drain','leader-first','leader-sync','leader','replicas','settled','hour-retry']:
+ for test in ['aborted-node','control','chained','hour-race','hour','drain','leader-first','leader-sync','leader-timeout','leader','replicas','settled','hour-retry']:
   root=base/test; events=read(root/'events.jsonl')
   if not events:continue
   named=lambda name:[e for e in events if e['event']==name]

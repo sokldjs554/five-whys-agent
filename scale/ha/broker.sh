@@ -1,13 +1,18 @@
 set -eu
 export REDISCLI_AUTH="$LAB_KEY"
+case "$HOSTNAME" in
+ broker-0) self=$TARGET_0_SERVICE_HOST;;
+ broker-1) self=$TARGET_1_SERVICE_HOST;;
+ broker-2) self=$TARGET_2_SERVICE_HOST;;
+ *) exit 2;;
+esac
 while test -e /data/suspended;do sleep 1;done
 # Only a virgin broker-0 may bootstrap. A restart after node loss can have
 # working storage before DNS, and the previous ordinal may now be a follower.
 if test "$HOSTNAME" != broker-0 || test -d /data/appendonlydir; then
-  self=$(hostname -i | awk '{print $1}')
   while :; do
     votes=$(
-      for h in sentinel-0.sentinel sentinel-1.sentinel sentinel-2.sentinel;do
+      for h in $VOTE_0_SERVICE_HOST $VOTE_1_SERVICE_HOST $VOTE_2_SERVICE_HOST;do
         timeout 2 redis-cli --raw -h "$h" -p 26379 sentinel get-master-addr-by-name fw 2>/dev/null | head -1
       done
     )
@@ -23,4 +28,4 @@ if test "$HOSTNAME" != broker-0 || test -d /data/appendonlydir; then
 else
   set --
 fi
-exec redis-server --dir /data --appendonly yes --appendfsync everysec --save "" --requirepass "$LAB_KEY" --masterauth "$LAB_KEY" --maxmemory 144mb --maxmemory-policy noeviction --repl-diskless-sync-delay 1 "$@"
+exec redis-server --replica-announce-ip "$self" --dir /data --appendonly yes --appendfsync everysec --save "" --requirepass "$LAB_KEY" --masterauth "$LAB_KEY" --maxmemory 144mb --maxmemory-policy noeviction --repl-diskless-sync-delay 1 "$@"

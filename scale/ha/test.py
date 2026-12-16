@@ -26,9 +26,11 @@ def wait(f,secs=140,step=1):
  raise TimeoutError(f)
 def cli(name,*args):
  return k('exec',name,'--','sh','-c','export REDISCLI_AUTH="$LAB_KEY"; exec redis-cli --raw -p '+('26379' if name.startswith('sentinel') else '6379')+' "$@"','sh',*map(str,args),timeout=8)
+def broker_address(p):
+ return read('svc','target-'+p.split('-')[-1])['spec']['clusterIP']
 def primary():
  ip=cli('sentinel-0','sentinel','get-master-addr-by-name','fw').splitlines()[0]
- return next((p['metadata']['name'] for p in pods('broker') if p['status'].get('podIP')==ip),None)
+ return next((p['metadata']['name'] for p in pods('broker') if broker_address(p['metadata']['name'])==ip),None)
 def healthy():
  p=primary()
  return p if p and 'connected_slaves:2' in cli(p,'info','replication') else None

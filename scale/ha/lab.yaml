@@ -13,7 +13,79 @@ data:
   OPENBLAS_NUM_THREADS: '1'
   LEASE_MS: '10000'
   RATE: '120'
-  REDIS_SENTINELS: sentinel-0.sentinel,sentinel-1.sentinel,sentinel-2.sentinel
+  REDIS_SENTINELS: vote-0,vote-1,vote-2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: target-0
+  namespace: fw-proof
+spec:
+  selector:
+    statefulset.kubernetes.io/pod-name: broker-0
+  ports:
+  - port: 6379
+    targetPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: target-1
+  namespace: fw-proof
+spec:
+  selector:
+    statefulset.kubernetes.io/pod-name: broker-1
+  ports:
+  - port: 6379
+    targetPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: target-2
+  namespace: fw-proof
+spec:
+  selector:
+    statefulset.kubernetes.io/pod-name: broker-2
+  ports:
+  - port: 6379
+    targetPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote-0
+  namespace: fw-proof
+spec:
+  selector:
+    statefulset.kubernetes.io/pod-name: sentinel-0
+  ports:
+  - port: 26379
+    targetPort: 26379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote-1
+  namespace: fw-proof
+spec:
+  selector:
+    statefulset.kubernetes.io/pod-name: sentinel-1
+  ports:
+  - port: 26379
+    targetPort: 26379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote-2
+  namespace: fw-proof
+spec:
+  selector:
+    statefulset.kubernetes.io/pod-name: sentinel-2
+  ports:
+  - port: 26379
+    targetPort: 26379
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -66,12 +138,14 @@ spec:
         command:
         - sh
         - -ec
-        - "set -eu\nexport REDISCLI_AUTH=\"$LAB_KEY\"\nwhile test -e /data/suspended;do\
-          \ sleep 1;done\n# Only a virgin broker-0 may bootstrap. A restart after\
-          \ node loss can have\n# working storage before DNS, and the previous ordinal\
-          \ may now be a follower.\nif test \"$HOSTNAME\" != broker-0 || test -d /data/appendonlydir;\
-          \ then\n  self=$(hostname -i | awk '{print $1}')\n  while :; do\n    votes=$(\n\
-          \      for h in sentinel-0.sentinel sentinel-1.sentinel sentinel-2.sentinel;do\n\
+        - "set -eu\nexport REDISCLI_AUTH=\"$LAB_KEY\"\ncase \"$HOSTNAME\" in\n broker-0)\
+          \ self=$TARGET_0_SERVICE_HOST;;\n broker-1) self=$TARGET_1_SERVICE_HOST;;\n\
+          \ broker-2) self=$TARGET_2_SERVICE_HOST;;\n *) exit 2;;\nesac\nwhile test\
+          \ -e /data/suspended;do sleep 1;done\n# Only a virgin broker-0 may bootstrap.\
+          \ A restart after node loss can have\n# working storage before DNS, and\
+          \ the previous ordinal may now be a follower.\nif test \"$HOSTNAME\" !=\
+          \ broker-0 || test -d /data/appendonlydir; then\n  while :; do\n    votes=$(\n\
+          \      for h in $VOTE_0_SERVICE_HOST $VOTE_1_SERVICE_HOST $VOTE_2_SERVICE_HOST;do\n\
           \        timeout 2 redis-cli --raw -h \"$h\" -p 26379 sentinel get-master-addr-by-name\
           \ fw 2>/dev/null | head -1\n      done\n    )\n    master=$(printf '%s\\\
           n' \"$votes\" | awk '/^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$/ {if(++count[$1]==2)\
@@ -80,9 +154,10 @@ spec:
           \ 2>/dev/null | grep -q '^role:master'; then\n      echo \"quorum-confirmed\
           \ replica upstream $master\"\n      set -- --replicaof \"$master\" 6379\n\
           \      break\n    fi\n    sleep 1\n  done\nelse\n  set --\nfi\nexec redis-server\
-          \ --dir /data --appendonly yes --appendfsync everysec --save \"\" --requirepass\
-          \ \"$LAB_KEY\" --masterauth \"$LAB_KEY\" --maxmemory 144mb --maxmemory-policy\
-          \ noeviction --repl-diskless-sync-delay 1 \"$@\"\n"
+          \ --replica-announce-ip \"$self\" --dir /data --appendonly yes --appendfsync\
+          \ everysec --save \"\" --requirepass \"$LAB_KEY\" --masterauth \"$LAB_KEY\"\
+          \ --maxmemory 144mb --maxmemory-policy noeviction --repl-diskless-sync-delay\
+          \ 1 \"$@\"\n"
         startupProbe:
           tcpSocket:
             port: 6379
@@ -496,12 +571,14 @@ spec:
         command:
         - sh
         - -ec
-        - "set -eu\numask 077\nif ! test -s /data/sentinel.conf;then\n cat >/data/sentinel.conf\
+        - "set -eu\numask 077\ncase \"$HOSTNAME\" in\n sentinel-0) self=$VOTE_0_SERVICE_HOST;;\n\
+          \ sentinel-1) self=$VOTE_1_SERVICE_HOST;;\n sentinel-2) self=$VOTE_2_SERVICE_HOST;;\n\
+          \ *) exit 2;;\nesac\nif ! test -s /data/sentinel.conf;then\n cat >/data/sentinel.conf\
           \ <<CONF\nport 26379\ndir /data\nrequirepass $LAB_KEY\nsentinel resolve-hostnames\
-          \ yes\nsentinel monitor fw broker-0.broker 6379 2\nsentinel auth-pass fw\
-          \ $LAB_KEY\nsentinel down-after-milliseconds fw 3000\nsentinel failover-timeout\
-          \ fw 15000\nsentinel parallel-syncs fw 2\nCONF\nfi\nexec redis-sentinel\
-          \ /data/sentinel.conf\n"
+          \ yes\nsentinel announce-ip $self\nsentinel monitor fw $TARGET_0_SERVICE_HOST\
+          \ 6379 2\nsentinel auth-pass fw $LAB_KEY\nsentinel down-after-milliseconds\
+          \ fw 3000\nsentinel failover-timeout fw 15000\nsentinel parallel-syncs fw\
+          \ 2\nCONF\nfi\nexec redis-sentinel /data/sentinel.conf\n"
         startupProbe:
           tcpSocket:
             port: 26379

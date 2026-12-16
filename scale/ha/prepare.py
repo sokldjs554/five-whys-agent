@@ -7,7 +7,10 @@ const redis=new Redis({
  password:secret,lazyConnect:true,maxRetriesPerRequest:1,connectTimeout:1200,commandTimeout:3500,socketTimeout:5000,
  reconnectOnError:e=>e.message.includes('READONLY'),retryStrategy:()=>200})
 redis.on('error',e=>console.error('broker',e.code||'reconnect'))
-await redis.connect()
+// Sentinel election can outlast initial TCP connection. Keep readiness off until a master is available.
+await redis.connect().catch(()=>{})
+for(let i=0;redis.status!=='ready' && i<160;i++)await wait(500)
+if(redis.status!=='ready')throw Error('primary unavailable')
 const r={xGroupCreate:(key,group,id)=>redis.xgroup('CREATE',key,group,id,'MKSTREAM'),
  xLen:k=>redis.xlen(k),hGet:(k,f)=>redis.hget(k,f),hGetAll:k=>redis.hgetall(k),
  eval:(script,args)=>redis.eval(script,0,...args.arguments),get isReady(){return redis.status==='ready'}}

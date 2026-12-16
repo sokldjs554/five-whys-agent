@@ -98,6 +98,16 @@ leader-sync,restored0,worker-57c66b8fbf-q9rl4-e1054ad6,2,2,1.8905,632.0,409.0,85
 leader-sync,restored0,worker-57c66b8fbf-w6b8s-e7d5040f,2,2,1.8905,834.5,614.0,1055.0,1055.0
 leader-sync,reclaim,worker-57c66b8fbf-q9rl4-e1054ad6,1,1,,7360.0,7360.0,7360.0,7360.0
 leader-sync,background,worker-57c66b8fbf-7hj2k-87aa197d,12,12,,12163.083,7685.0,37439.0,37439.0
+leader-timeout,before,worker-57c66b8fbf-wmzp4-6393db23,2,2,0.5815,2556.0,2455.0,2657.0,2657.0
+leader-timeout,before,worker-57c66b8fbf-66t62-d6e21723,2,2,0.5815,2987.0,2538.0,3436.0,3436.0
+leader-timeout,background,worker-57c66b8fbf-wmzp4-6393db23,1,1,,250.0,250.0,250.0,250.0
+leader-timeout,background,worker-57c66b8fbf-66t62-d6e21723,35,35,,1132.0,249.0,13115.0,14060.0
+leader-timeout,reclaim,worker-57c66b8fbf-66t62-d6e21723,1,1,,5763.0,5763.0,5763.0,5763.0
+leader-timeout,background,worker-57c66b8fbf-wmzp4-abdbdd36,6,6,,382.667,206.0,777.0,777.0
+leader-timeout,restored0,worker-57c66b8fbf-wmzp4-abdbdd36,2,2,0.911,2013.0,1871.0,2155.0,2155.0
+leader-timeout,restored0,worker-57c66b8fbf-66t62-d6e21723,2,2,0.911,2033.0,1872.0,2194.0,2194.0
+leader-timeout,background,-,18,0,,103394.278,103117.0,107125.0,107125.0
+leader-timeout,reclaim,-,1,0,,104972.0,104972.0,104972.0,104972.0
 replicas,cold-n1-0,worker-57c66b8fbf-lr44t-d08094ba,2,2,0.6055,2662.5,2357.0,2968.0,2968.0
 replicas,cold-n1-0,worker-57c66b8fbf-sj68d-9c387a92,2,2,0.6055,2909.5,2518.0,3301.0,3301.0
 replicas,scale-n1-0,worker-57c66b8fbf-lr44t-d08094ba,1,1,0.0927,252.0,252.0,252.0,252.0

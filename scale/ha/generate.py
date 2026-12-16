@@ -5,7 +5,7 @@ from copy import deepcopy
 def doc(kind,name,spec,api='v1'):
  return dict(apiVersion=api,kind=kind,metadata=dict(name=name,namespace='fw-proof'),spec=spec)
 docs=list(yaml.safe_load_all(Path("cluster/lab.yaml").read_text()))
-docs[0]['data'].update(REDIS_SENTINELS=','.join(f'sentinel-{i}.sentinel' for i in range(3)),RATE='120',LEASE_MS='10000')
+docs[0]['data'].update(REDIS_SENTINELS=','.join(f'vote-{i}' for i in range(3)),RATE='120',LEASE_MS='10000')
 extra=[]
 for x in docs:
  name=x['metadata']['name']
@@ -18,6 +18,13 @@ for x in docs:
   if name=='api':x['spec'].update(type='NodePort',ports=[dict(port=9090,targetPort=9090,nodePort=30090)])
  if x['kind']=='Deployment' and name=='broker':
   clone=deepcopy(x);clone['metadata']['name']='sentinel';extra.append(clone)
+# Create ClusterIPs before StatefulSets. Service links supply IPs even when the ordinal is down.
+stable=[]
+for role,prefix,port in [('broker','target',6379),('sentinel','vote',26379)]:
+ for i in range(3):
+  selector={'statefulset.kubernetes.io/pod-name':f'{role}-{i}'}
+  stable.append(doc('Service',f'{prefix}-{i}',dict(selector=selector,ports=[dict(port=port,targetPort=port)])))
+docs[1:1]=stable
 docs.extend(extra)
 for x in list(docs):
  if x['kind']!='Deployment':continue
