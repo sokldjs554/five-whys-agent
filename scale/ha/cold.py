@@ -1,0 +1,34 @@
+"""Isolated process cold starts. No remote calls. Start one real Qwen instance per trial."""
+import os,sys,json,subprocess as sp,hashlib,time,tempfile,shutil,uuid,threading
+from pathlib import Path
+here=Path(__file__).resolve().parent
+base=Path(os.environ['BASE']).resolve()/'runner'
+questions=['주문 연동부가 상류 서버의 응답을 기다리다 끊긴 건 어느 배포와 관련 있어? (개발자 테스트)','주문 연동부가 상류 서버의 응답을 기다리다 끊긴 건 어느 배포와 관련 있어? (개발자 테스트)','커넥션 풀 고갈과 캐시 스탬피드 차이?','주문 504 원인?','주문 서비스 장애의 매출 손실이 얼마야?']
+if len(sys.argv)==1:
+ for i in range(3):
+  for version in (['v19','v20'] if i%2==0 else ['v20','v19']):
+   with tempfile.TemporaryDirectory() as folder:
+    d=Path(folder)
+    shutil.copytree(base/'backend',d/'backend',ignore=shutil.ignore_patterns('__pycache__'))
+    if version=='v20':shutil.copytree(here/'adapter/backend',d/'backend',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
+    (d/'vendor').symlink_to(base/'vendor',target_is_directory=True)
+    env=dict(os.environ,OPENBLAS_NUM_THREADS='1',QWEN_SIZE='0.5',INFERENCE_SLOTS='2',LOCAL_QWEN_PORT='21722',PYTHONDONTWRITEBYTECODE='1',NO_PROXY='*',FIVEWHYS_LOCAL_ENABLED='1')
+    env.pop('FIVEWHYS_WORKER_KEY',None);env.pop('DESK_EMBEDDING_URL',None)
+    sp.run([sys.executable,__file__,folder,version,str(i),str(time.perf_counter())],check=True,env=env,timeout=220)
+else:
+ d,version,rep,t0=sys.argv[1:];t0=float(t0)
+ sys.path[:0]=[d,str(base/'vendor/fivewhys-agent/src')]
+ t=time.perf_counter()
+ from backend import hosted as h
+ imports=h.ms(t)
+ h.BASE='http://127.0.0.1:1/'
+ h.queue=lambda *args:None
+ if version=='v20':threading.Thread(target=h.prepare_engine,daemon=True).start()
+ for i,q in enumerate(questions):
+  t=time.perf_counter()
+  timings={}
+  result=h.run(dict(question=q,service='주문 서비스',period='전체 기간'),lambda *_:None,timings)
+  wall=h.ms(t if i else t0)
+  output={k:result.get(k) for k in ['status','reason','modelCalls','summary','points','sources']}
+  print(json.dumps(dict(version=version,rep=int(rep),q=i,wall=wall,imports=imports,status=result['status'],calls=result.get('modelCalls'),timings=timings,digest=hashlib.sha256(json.dumps(output,sort_keys=True,ensure_ascii=False).encode()).hexdigest())),flush=True)
+ h.shutdown()
