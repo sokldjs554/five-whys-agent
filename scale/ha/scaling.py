@@ -25,6 +25,8 @@ for rep in range(3):
   k('scale','deploy/worker','--replicas='+str(n))
   k('rollout','status','deploy/worker','--timeout=120s',timeout=135)
   wait(lambda:len(pods('worker'))==n and full('worker',n))
+  # Deployment readiness excludes terminating pods. XREADGROUP does not.
+  wait(lambda:len(read("pods","-l","app=worker")["items"])==n and full('worker',n))
   state(f'n{n}-{rep}')
   cli(wait(healthy),'del','rate')
   batch(f'cold-n{n}-{rep}',4)
