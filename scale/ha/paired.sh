@@ -32,6 +32,6 @@ for v in ${VERSIONS:-v19 v20}; do
  kubectl -n fw-proof get pods,sts,pvc,services -o wide >proof/$v-state.txt
  sleep 22
  if test "${CONTROL:-0}" = 1;then python3 -u ha/control.py; exit;fi
- /tmp/clientenv/bin/python -u ha/spikes.py $v
+ /tmp/clientenv/bin/python -u ha/${CLIENT:-spikes}.py $v
  if test "$v" = v19;then kubectl delete namespace fw-proof --wait=true --timeout=150s;fi
 done
