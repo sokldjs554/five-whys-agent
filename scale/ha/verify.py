@@ -64,7 +64,7 @@ def bursts():
  save('pair',out)
 def soak():
  out=[];windows=[];series=[];workers=[];autos=[]
- for test in ['aborted-node','control','hour','drain','replicas','hour-retry']:
+ for test in ['aborted-node','control','hour','drain','replicas','settled','hour-retry']:
   root=base/test; events=read(root/'events.jsonl')
   if not events:continue
   named=lambda name:[e for e in events if e['event']==name]
@@ -149,8 +149,8 @@ def pacing():
     tps=div(len(ok),sum(r['duration'] for r in sets)),**stats([x['ms'] for x in ok]),http429=codes[429],http429Pct=div(100*codes[429],sum(codes.values())),
     retrySuccess=sum(len(r['codes'])>1 for r in ok),worstSlip=max(r['slip'] for r in rows)))
  save('pacing',out)
-def quota():
- rows=read(base/'cpu'/'cold-limit.jsonl')
+def quota(name='cpu'):
+ rows=read(base/name/'cold-limit.jsonl')
  if not rows:return
  out=[]
  for version,items in grouped(rows,lambda x:x['version']).items():
@@ -159,7 +159,21 @@ def quota():
   out.append(dict(version=version,n=len(items),firstMs=avg(x['wall'] for x in first),warmMs=avg(x['wall'] for x in follow),
    initMs=avg(x['timings']['modelInitMs'] for x in first),prepareMs=avg(x['timings']['prepareMs'] for x in first),inferenceMs=avg(x['timings']['inferenceMs'] for x in first),
    peakMiB=round(max(x['cgroupPeak'] or 0 for x in items)/1048576,2)))
- save('quota',out)
+ save('quota' if name=='cpu' else name,out)
  assert len(rows)==75
  for group in grouped(rows,lambda x:x['q']).values():assert len({x['digest'] for x in group})==1
-pacing();quota()
+pacing();quota();quota('wide')
+def scaling():
+ rows=[]
+ for folder in ['replicas','settled']:
+  a=read(base/folder/'events.jsonl')
+  for n in [1,2,4]:
+   selected=[e for e in a if e.get('tag','').startswith(f'scale-n{n}-')]
+   batches=[e for e in selected if e['event']=='batch']
+   rr=[e for e in selected if e['event']=='request']
+   assert len(rr)==48 and len(batches)==3 and all(e['ok'] for e in rr)
+   rows.append(dict(run=folder,n=n,sent=len(rr),valid=sum(e['ok'] for e in rr),
+    tps=div(len(rr),sum(e['n']/e['tps'] for e in batches)),redos=sum(e['attempts']>1 for e in rr),
+    maxQueue=max(r['queue'] for r in rr),**stats([1000*r['wall'] for r in rr])))
+ save('scale',rows)
+scaling()
