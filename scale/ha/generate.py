@@ -35,6 +35,7 @@ for x in list(docs):
   c['volumeMounts']=[dict(name='store',mountPath='/data')]
   spec['volumeClaimTemplates']=[dict(metadata=dict(name='store'),spec=dict(accessModes=['ReadWriteOnce'],resources=dict(requests=dict(storage='300Mi'))))]
  if a=='worker':
+  c['resources']['requests']['cpu']='10m'
   pod['tolerations']=[dict(key='node.kubernetes.io/'+t,effect='NoExecute',operator='Exists',tolerationSeconds=15) for t in ('not-ready','unreachable')]
  if a=='api':c['resources']['limits']['memory']='512Mi'
  term=dict(labelSelector=match,topologyKey='kubernetes.io/hostname')

@@ -43,7 +43,7 @@ def consume(mid,j):
     num=begin(keys=['j:'+job],args=[mid,name,int(time.time()*1000)])
     if not num:return
     if env.get('PORT'):print(json.dumps(dict(event='claim',job=job,worker=name,attempt=num)),flush=True)
-    if Path('/tmp/hold-claim').exists():time.sleep(20)
+    if j['kind']=='probe' and num==1:time.sleep(23)
     try:
         if num>2 or j['kind']=='poison':raise ValueError('exhausted')
         if j['kind']=='infra':

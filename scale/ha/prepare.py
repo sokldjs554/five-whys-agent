@@ -17,6 +17,7 @@ s=s.replace("if(!code){","""if(cluster && code===1 && +(await redis.wait(1,850))
 s=s.replace("return reply(ok<0?409:200,{ok})","""if(cluster && ok===1 && +(await redis.wait(1,850))<1)return reply(503,{reason:'unconfirmed'})
    return reply(ok<0?409:200,{ok})""").replace("console.error(e.message.slice(0,120));reply(500,{})","console.error(e.name);reply(503,{reason:'broker'})")
 s=s.replace("../experiments/","../../experiments/")
+s=s.replace("'infra','poison'","'infra','poison','probe'")
 Path('ha/gateway.mjs').write_text(s)
 s=Path('consumer.py').read_text().replace("db=redis.Redis(", """from redis.sentinel import Sentinel
 hosts=env.get('REDIS_SENTINELS')
@@ -25,4 +26,5 @@ if hosts:
     db=Sentinel(peers,sentinel_kwargs=dict(password=env['LAB_KEY'],socket_timeout=1),password=env['LAB_KEY'],socket_connect_timeout=1,socket_timeout=2,decode_responses=True).master_for('fw')
 else:db=redis.Redis(""")
 s=s.replace('lease=int','lease=int')
+s=s.replace("if Path('/tmp/hold-claim').exists():time.sleep(20)","if j['kind']=='probe' and num==1:time.sleep(23)")
 Path('ha/consumer.py').write_text(s)

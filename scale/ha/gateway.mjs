@@ -87,7 +87,7 @@ createServer(async(req,res)=>{
   const b=JSON.parse(raw||'{}')
   if(!/^[a-f0-9]{32}$/.test(b.id))return reply(400,{})
   if(req.url==='/submit'){
-   if(!Number.isInteger(b.q)||!plans[b.q]||!/^\w{1,60}$/.test(b.client)||!['model','cache','hold','infra','poison'].includes(b.type))return reply(400,{})
+   if(!Number.isInteger(b.q)||!plans[b.q]||!/^\w{1,60}$/.test(b.client)||!['model','cache','hold','infra','poison','probe'].includes(b.type))return reply(400,{})
    let plan=plans[b.q], infra=b.type==='infra'
    let [code,n,cached]=await evaluate(admit,b.id,b.client+':'+b.q+':'+(infra?'i':'m'),b.client,b.type,Date.now(),
     env.CAP||(infra?256:24),env.RATE||(infra?3000:120),plan.hold?JSON.stringify(plan.hold):'',+!!(b.type==='cache'),plan.query||questions[b.q])

@@ -367,7 +367,7 @@ spec:
               key: token
         resources:
           requests:
-            cpu: 20m
+            cpu: 10m
             memory: 192Mi
           limits:
             cpu: '1'
