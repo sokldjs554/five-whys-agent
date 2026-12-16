@@ -27,7 +27,7 @@ try{
   const noScroll=async()=>{const spill=await page.evaluate(()=>[document.body.scrollWidth,innerWidth,...Array.from(document.querySelectorAll("*")).filter(el=>el.getBoundingClientRect().right>innerWidth+1&&el.clientWidth).filter(el=>el.checkVisibility()).slice(0,45).map(el=>[el.tagName,el.className,el.parentElement.className,el.getBoundingClientRect().right,el.clientWidth])]);console.log("layout",JSON.stringify(spill));assert.ok(spill[0]<=spill[1]+1)}
   try{
     await page.goto('https://lab.invalid/practice')
-    await page.locator('.practice nav').waitFor()
+    await page.locator('.practice .levels').waitFor()
     await page.evaluate(()=>document.fonts.ready)
     await noScroll()
     await page.locator('#hypothesis').fill('배포 이후 느려진 조회가 원인인지 비교합니다.')

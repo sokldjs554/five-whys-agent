@@ -109,12 +109,12 @@ export default function Practice() {
   return (
     <div className="app study practice">
       <main>
-        <header>
+        <div className="topLine">
           <a href="/" className="studylogo">
             <span>5</span> Five Whys AI
           </a>
           <a href="/participate">익명 평가 참여 →</a>
-        </header>
+        </div>
         <div className="labIntro">
           <p className="tag">
             <Layers3 size={17} /> 장애 조사 실습 · 합성 사례
@@ -125,7 +125,7 @@ export default function Practice() {
             호출 없이 바로 시작할 수 있어요.
           </p>
         </div>
-        <nav aria-label="실습 난이도">
+        <div className="levels" role="group" aria-label="실습 난이도">
           {cases.map((c, i) => (
             <button
               key={c.level}
@@ -140,7 +140,7 @@ export default function Practice() {
               {c.level}
             </button>
           ))}
-        </nav>
+        </div>
         <section>
           <p className="tag">
             <FileSearch size={17} /> 사례 0{index + 1} / 03{" "}

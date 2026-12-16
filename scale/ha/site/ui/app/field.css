@@ -391,20 +391,20 @@
 .practice main {
   width: min(100%, 760px);
 }
-.practice header,
-.practice nav {
+.practice .topLine,
+.practice .levels {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
 }
-.practice header > a:last-child {
+.practice .topLine > a:last-child {
   font-size: 14px;
 }
 .practice .labIntro {
   margin: 42px auto 24px;
 }
-.practice nav button {
+.practice .levels button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -417,7 +417,7 @@
   border-radius: 13px;
   font-size: 15px;
 }
-.practice nav button[aria-pressed="true"] {
+.practice .levels button[aria-pressed="true"] {
   color: white;
   background: #1b3274;
   border-color: #678efb;
@@ -495,7 +495,7 @@
   .practice .studylogo {
     font-size: 18px;
   }
-  .practice header > a:last-child {
+  .practice .topLine > a:last-child {
     font-size: 13px;
   }
   .practice .labIntro {
