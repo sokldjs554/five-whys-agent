@@ -1,27 +1,27 @@
-# Five Whys AI · 근거를 확인할 수 있는 주문 장애 조사
+# Five Whys AI V20 · 근거를 따라가는 장애 조사
 
-[**공개 V19 열기**](https://five-whys-ai.ykh13571.chatgpt.site/) · [3분 시연과 재현](https://github.com/sokldjs554/five-whys-agent/blob/7f9a98f84941eb1cf588a869cd911f258c451bec/scale/REPRODUCE.md) · [아키텍처](https://github.com/sokldjs554/five-whys-agent/blob/7f9a98f84941eb1cf588a869cd911f258c451bec/scale/ARCHITECTURE.md) · [실험 결과와 원자료](https://github.com/sokldjs554/five-whys-agent/tree/7f9a98f84941eb1cf588a869cd911f258c451bec/scale) · [제논 공고 대조](https://github.com/sokldjs554/five-whys-agent/blob/7f9a98f84941eb1cf588a869cd911f258c451bec/scale/ROLE.md)
+[**공개 서비스**](https://five-whys-ai.ykh13571.chatgpt.site/) · [**바로 실습**](https://five-whys-ai.ykh13571.chatgpt.site/practice) · [**3분 시연**](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/REPRODUCE.md) · [**검증 보고서**](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/README.md) · [**실행 24건**](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/RUNS.md) · [**제논 공고 대조**](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/GENOS.md)
 
-**시작 질문**　주문 연동부가 상류 서버의 응답을 기다리다 끊긴 건 어느 배포와 관련 있어? (개발자 테스트)
+주문 서비스 장애를 한국어로 질문하면 Qwen이 조사 계획을 세우고 Python 에이전트가 MCP로 로그, 배포, 과거 보고서를 조사합니다. 인용에서 원문을 확인하고 근거가 충돌할 때는 보류 사유를 볼 수 있습니다. [저장된 조사 열기](https://five-whys-ai.ykh13571.chatgpt.site/#examples/qwen-after-reply-0)에서는 서버 기동을 기다릴 필요가 없습니다.
 
-Qwen2.5가 조사 계획을 세우고 Python 워커가 MCP로 예제 로그·배포·과거 보고서를 검색한다. 인용을 열어 원문을 보거나 근거가 부족한 경우 보류 사유를 확인할 수 있다. 공개 무료 서버는 유휴 후 첫 응답에 1분 이상 걸릴 수 있다.
-
-## 검증 결과
-
-| 구분 | 실제로 확인한 내용 |
+| 검증 환경 | 실제 결과와 한계 |
 |---|---|
-| [기존 외부 평가](https://github.com/sokldjs554/five-whys-agent/blob/7f9a98f84941eb1cf588a869cd911f258c451bec/experiments/five-whys/validation/PAIRED.md) | V10 평가와 V16 로직 재평가 10쌍에서 3.1 → 4.3점. 5쌍 상승, 5쌍 유지. V19의 신규 평가는 아직 진행하지 않았다. |
-| [검색 자동 평가](https://github.com/sokldjs554/five-whys-agent/blob/7f9a98f84941eb1cf588a869cd911f258c451bec/experiments/five-whys/submission/SEARCH.md) | 이전 60문항 × 3회 비교에서 V16 → V18 Recall@5 75.8% → 100%. 소규모 주문 예제 자료에 한정한다. |
-| [웹 V19와 관측](https://github.com/sokldjs554/five-whys-agent/blob/7f9a98f84941eb1cf588a869cd911f258c451bec/scale/FIELD.md) | [일반 참여](https://five-whys-ai.ykh13571.chatgpt.site/participate)와 [동시 실험](https://five-whys-ai.ykh13571.chatgpt.site/participate?group=1)을 분리했다. 개발자 점검 1건 96.55초. 30분간 분당 1회 HTTP 및 DB 응답 31/31. |
-| [Kind에서 실제 Qwen 조사](https://github.com/sokldjs554/five-whys-agent/blob/7f9a98f84941eb1cf588a869cd911f258c451bec/scale/KIND.md) | [수동 실행 성공](https://github.com/sokldjs554/five-whys-agent/actions/runs/49464897140). 워커 삭제 후 작업 16.07초, 모델 서버 중단 후 작업 15.96초에 복구. 각각 2회 시도, 결과 저장 1회. HPA 1 → 3 → 1. |
-| [격리 부하 시험](https://github.com/sokldjs554/five-whys-agent/blob/7f9a98f84941eb1cf588a869cd911f258c451bec/scale/METHOD.md) | 1 RPS로 1시간 동안 실제 Qwen 3,601건 완료, p95 488ms. 1.5 RPS 약 75초 × 3회에서 V18 141/339건, 모델을 분리한 Streams 구성 339/339건 완료. 큐와 요청 상한도 달랐다. |
-| [과부하와 실패](https://github.com/sokldjs554/five-whys-agent/blob/7f9a98f84941eb1cf588a869cd911f258c451bec/scale/results/lab/summary.csv) | 1,000건 동시 시도 × 3회에서 2워커·모델 2대의 실제 추론 74건 완료, 2,926건 거절. 무모델·캐시·판단 보류 결과는 모델 처리량에서 제외했다. |
+| [공개 V20](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/STARTUP.md) | 무료 서버 유휴 후 평균 50.64초로 V19 재측정 36.83초보다 느렸습니다. V20에서 준비 후 같은 질문은 2.46초, 다른 질문은 4.19초였습니다. 각 두 번의 개발자 점검입니다. |
+| [실제 외부 평가](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/experiments/five-whys/validation/PAIRED.md) | 기존 V10과 V16 로직 재평가 10쌍에서 3.1→4.3점, 5쌍 상승·5쌍 유지입니다. V20을 새로 평가한 결과는 없습니다. |
+| [자동 검색 평가](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/experiments/five-whys/submission/SEARCH.md) | 이전 60문항 × 3회 실험에서 V16→V18 Recall@5는 75.8%→100%였습니다. 소규모 주문 장애 자료에 한정합니다. |
+| [Kind 1시간 실제 Qwen](https://github.com/sokldjs554/five-whys-agent/actions/runs/49781490137) | 워커 노드 3개에서 0.5 RPS로 배경 요청 1,801건을 완료했습니다. 장애·배포 18회, 저장 누락·중복 관측 0건, p95 0.776초, p99 13.691초입니다. 통신 오류 후 재시도를 포함합니다. |
+| [Redis와 노드 복구](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/REDIS.md) | [Primary 노드 중단](https://github.com/sokldjs554/five-whys-agent/actions/runs/49779837351) 3회에서 승격은 4.13~4.87초였습니다. 별도 복제 단절 시험에서는 복제 확인을 받지 못한 쓰기가 매회 10건씩 유실됐습니다. |
+| [동시 제출 한계](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/LOAD.md) | 최종 구성에서 1,000건 동시 제출 × 3회 시도 중 Qwen 72건 완료, 97.6% 큐 거절입니다. 무모델 인프라 수치는 따로 기록했습니다. |
 
-![격리된 Qwen 처리량과 지연](https://raw.githubusercontent.com/sokldjs554/five-whys-agent/7f9a98f84941eb1cf588a869cd911f258c451bec/scale/results/bursts.svg)
+**실험 범위**　공개 서버는 Sites와 무료 Render를 사용합니다. Kubernetes·Sentinel은 GitHub Actions의 단일 물리 호스트에서 실행한 격리 실험입니다. 합성 동시 요청을 실제 참여자 수로 집계하지 않습니다.
 
-## 버전과 범위
+[아키텍처와 공개 화면](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/DEPLOYMENT.md) · [V20 소스·원자료](https://github.com/sokldjs554/five-whys-agent/tree/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha) · [재현 명령과 디버깅](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/REPRODUCE.md) · [검산 워크플로](https://github.com/sokldjs554/five-whys-agent/actions/workflows/v20-verify.yml) · [외부 평가 안내](https://five-whys-ai.ykh13571.chatgpt.site/participate)
 
-- [검증 소스](https://github.com/sokldjs554/five-whys-agent/tree/7f9a98f84941eb1cf588a869cd911f258c451bec/scale) `7f9a98f849`. [운영 소스 대조](https://github.com/sokldjs554/five-whys-agent/blob/7f9a98f84941eb1cf588a869cd911f258c451bec/scale/results/live.json)에는 Sites V19, Render 무료 워커 `77d2a25c`, 공개 스크립트 해시가 있다. Redis와 Kubernetes는 별도 격리 환경에서만 사용했다.
-- [클러스터 워크플로](https://github.com/sokldjs554/five-whys-agent/actions/workflows/genos-kind.yml)와 [브라우저 검사](https://github.com/sokldjs554/five-whys-agent/actions/workflows/genos-web.yml)는 main에서 수동 실행한다. [모바일과 PC 검사 결과](https://github.com/sokldjs554/five-whys-agent/actions/runs/49464099282).
-- [이전 GitHub Pages](https://sokldjs554.github.io/five-whys-agent/desk/)는 기록 재생용이다. GitHub Issues 파일럿은 이전 참여 방식이다. 현재 조사는 첫 줄의 공개 서비스에서 실행한다.
-- 이 안내서는 GitHub가 우선 표시하는 `.github/README.md`다. 루트 README는 고정한 모델 서버 빌드의 파일 무결성 검사에 포함돼 당시 원본을 유지한다. [이전 검증 기록](https://github.com/sokldjs554/five-whys-agent/blob/704a4daa83a60a35450f726203aab7fd665bddca/README.md)도 보존했다.
+![격리된 실제 Qwen 요청의 처리량과 응답 시간, HTTP 429](https://raw.githubusercontent.com/sokldjs554/five-whys-agent/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/results/burst-model.svg)
+
+## 코드와 실행 구분
+
+- 검증 자료는 [f865bf5](https://github.com/sokldjs554/five-whys-agent/tree/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha), 최종 클러스터 실행은 [9637655](https://github.com/sokldjs554/five-whys-agent/tree/9637655d08ff791b54af409864c6ad28277a2b9c/scale/ha)입니다. [웹·워커 배포 버전](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/DEPLOYMENT.md)은 각 빌드와 별도로 대조합니다.
+- [장애 주입](https://github.com/sokldjs554/five-whys-agent/actions/workflows/multi.yml)과 [동일 부하 비교](https://github.com/sokldjs554/five-whys-agent/actions/workflows/paired.yml)는 main에서 수동 실행합니다. 무거운 검증은 일반 수정마다 실행하지 않습니다.
+- [이전 GitHub Pages](https://sokldjs554.github.io/five-whys-agent/desk/)는 저장된 기록 재생용입니다. 현재 서비스는 상단의 공개 서비스 링크입니다.
+- GitHub 첫 화면은 .github/README.md를 사용합니다. 루트 README와 원래 실험은 공개 워커의 빌드 입력 검증을 위해 보존했습니다.

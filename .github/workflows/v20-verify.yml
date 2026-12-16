@@ -1,0 +1,27 @@
+name: V20 evidence verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/v20-verify.yml]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: f865bf5028e65a9b0eb979ea19cc671583e856e9
+          persist-credentials: false
+      - name: Verify adapters and recompute all V20 charts and metrics
+        working-directory: scale
+        run: |
+          bash ha/check-worker.sh
+          python3 report.py ha/results/local
+          python3 ha/verify.py
+          python3 ha/figures.py
+          (cd ha/results && sha256sum --check --quiet SHA256SUMS)
+          git diff --exit-code -- ha/results
