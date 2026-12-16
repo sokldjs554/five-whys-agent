@@ -11,7 +11,7 @@ async def suite(client,server):
   t=clock();d=dict(i=i,id=req['id'],q=i%2,issued=round(t-start,4),code=0)
   try:
    code,y=await post('submit',req)
-   d.update(code=code,depth=y.get('depth'),admitMs=round((clock()-t)*1000,2))
+   d.update(code=code,cause=y.get("cause"),depth=y.get("depth"),admitMs=round((clock()-t)*1000,2))
    if code not in [200,202]:return d
    c,x=await post('result',dict(id=req['id'],wait=55000))
    refs=x.get('refs') or [];body=' '.join(p['text'] for p in x.get('points',[]))
@@ -32,11 +32,11 @@ async def suite(client,server):
     done=[r for r in a if r.get('commits')==1]
     ms=sorted(x['ms'] for x in done)
     usage=k('top','pods','--no-headers') if n!=6 else ''
-    m=dict(version=version,kind=kind,n=n,rate=rate,repeat=repeat,elapsed=round(elapsed,4),accepted=accepted,done=len(done),valid=sum(x['valid'] for x in done),tps=round(len(done)/elapsed,4),p95=ms[math.ceil(len(ms)*.95)-1] if ms else None,limited=sum(x['code']==429 for x in a),errors=sum(x['code']>=500 or bool(x.get('error')) for x in a),duplicate=sum(x.get('commits',0)>1 for x in done))
+    m=dict(version=version,kind=kind,n=n,rate=rate,repeat=repeat,elapsed=round(elapsed,4),accepted=accepted,done=len(done),valid=sum(x['valid'] for x in done),tps=round(len(done)/elapsed,4),p95=ms[math.ceil(len(ms)*.95)-1] if ms else None,limited=sum(x['code']==429 for x in a),errors=sum(x['code']>=500 or bool(x.get('error')) for x in a),duplicate=sum((x.get("commits") or 0)>1 for x in a))
     with open('proof/'+version+'.jsonl','a') as f:print(__import__('json').dumps(dict(**m,rows=a,usage=usage)),file=f)
     print(m,flush=True)
     if len(done)!=accepted or m['errors']>n*.05 or len({v['id'] for v in a})!=n:raise AssertionError('safety stop')
 async def main():
- async with aiohttp.ClientSession(connector=aiohttp.TCPConnector(limit=1100),headers={'X-Lab':os.environ['LAB_KEY']},timeout=aiohttp.ClientTimeout(total=74)) as client:
+ async with aiohttp.ClientSession(connector=aiohttp.TCPConnector(limit=1100,keepalive_timeout=1.0),headers={'X-Lab':os.environ['LAB_KEY']},timeout=aiohttp.ClientTimeout(total=74)) as client:
   await suite(client,'broker-0' if version=='v20' else __import__('test').pods('broker')[0]['metadata']['name'])
 asyncio.run(main())
