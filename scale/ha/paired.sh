@@ -22,7 +22,7 @@ PY
 curl --retry 3 -fsSL https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.7.2/components.yaml -o /tmp/metrics.yaml
 kubectl apply -f /tmp/metrics.yaml
 kubectl -n kube-system patch deployment metrics-server --type=json -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
-for v in v19 v20; do
+for v in ${VERSIONS:-v19 v20}; do
  kubectl create ns fw-proof
  export LAB_KEY=$(openssl rand -hex 32)
  printf '::add-mask::%s\n' "$LAB_KEY"
@@ -31,6 +31,7 @@ for v in v19 v20; do
  for n in api model worker;do kubectl -n fw-proof rollout status deploy/$n --timeout=200s;done
  kubectl -n fw-proof get pods,sts,pvc,services -o wide >proof/$v-state.txt
  sleep 22
+ if test "${CONTROL:-0}" = 1;then python3 -u ha/control.py; exit;fi
  /tmp/clientenv/bin/python -u ha/spikes.py $v
  if test "$v" = v19;then kubectl delete namespace fw-proof --wait=true --timeout=150s;fi
 done
