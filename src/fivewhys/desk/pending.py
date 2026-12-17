@@ -3,5 +3,12 @@ from redis.exceptions import ConnectionError, TimeoutError
 
 
 def enqueue_pending(client, key, job_id, score):
-    # TODO[3A] 동일 대기 작업의 순위를 유지하세요. 연결 오류와 시간 초과만 한 번 더 시도하고 최종 예외를 전달하세요.
-    raise NotImplementedError("실습 3A 미작성")
+    """Keep a pending job's first score, retrying one uncertain write.
+
+    A zero result can mean the first write succeeded but its reply was lost.
+    This protects membership only while the job remains in the pending set.
+    """
+    try:
+        return client.zadd(key, {job_id: score}, nx=True)
+    except (ConnectionError, TimeoutError):
+        return client.zadd(key, {job_id: score}, nx=True)

@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import BaseModel, ConfigDict, StringConstraints, field_validator
 
 from .jobs import MAX_RUNTIME, JobStore
 
@@ -18,9 +18,12 @@ class Inquiry(BaseModel):
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=700)]
     engine: Literal["rules", "local"] = "rules"
 
-    # TODO[6B] 이 클래스에 question 필드 검증 메서드를 작성하세요. import와 데코레이터를 추가하고 정상 문자열은 돌려주세요.
-    # def reject_nul(cls, value):
-    #     ...
+    @field_validator("question")
+    @classmethod
+    def reject_nul(cls, value: str) -> str:
+        if "\x00" in value:
+            raise ValueError("질문에는 NUL 문자를 포함할 수 없습니다.")
+        return value
 
 
 class Followup(BaseModel):

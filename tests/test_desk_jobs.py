@@ -1,5 +1,4 @@
 import asyncio
-import pytest
 import sqlite3
 import time
 
@@ -82,5 +81,14 @@ def test_followup_only_quotes_this_jobs_verified_evidence(tmp_path):
 
 
 def test_nul_question_rejected(tmp_path):
-    # TODO[6A] 임시 DB에서 NUL 포함 요청은 422 및 신규 작업 0개, 줄바꿈 요청은 202인지 검사하세요.
-    pytest.skip("실습 6A 미작성")
+    path = tmp_path / "jobs.db"
+    with TestClient(create_app(desk_db=path, desk_runner=fake_run)) as client:
+        rejected = client.post("/desk/jobs", json={"question": "주문\x00장애"})
+        assert rejected.status_code == 422
+        with sqlite3.connect(path) as db:
+            assert db.execute("SELECT COUNT(*) FROM desk_jobs").fetchone()[0] == 0
+
+        accepted = client.post("/desk/jobs", json={"question": "주문\n장애"})
+        assert accepted.status_code == 202
+        job = client.get(f"/desk/jobs/{accepted.json()['id']}").json()
+        assert job["question"] == "주문\n장애"

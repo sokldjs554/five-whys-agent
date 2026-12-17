@@ -6,10 +6,35 @@ from fivewhys.evaluation.ranking import (
 
 
 def test_ranking():
-    # TODO[7D] 중복 검색, 첫 순위, 결과 없음 사례를 직접 구성하고 수기로 계산한 값과 비교하세요.
-    pytest.skip("실습 7D 미작성")
+    cases = [
+        (["X", "A", "A", "B"], {"A", "B"}),
+        (["B"], {"B"}),
+        ([], {"C"}),
+    ]
+    ranked, relevant = cases[0]
+    assert recall_at_k(ranked, relevant, 3) == pytest.approx(0.5)
+    assert recall_at_k(ranked, relevant, 4) == pytest.approx(1.0)
+    assert recall_at_k(ranked, relevant, 10) == pytest.approx(1.0)
+    assert recall_at_k(*cases[1], 1) == pytest.approx(1.0)
+    assert recall_at_k(*cases[2], 3) == pytest.approx(0.0)
+    assert [reciprocal_rank(*case) for case in cases] == pytest.approx([0.5, 1.0, 0.0])
+    assert reciprocal_rank(["X", "Y"], {"A"}) == pytest.approx(0.0)
+    assert mean_reciprocal_rank(cases) == pytest.approx(0.5)
+    assert mean_reciprocal_rank(iter(cases)) == pytest.approx(0.5)
 
 
 def test_invalid_ranking():
-    # TODO[7E] k가 0 이하이거나 정답 집합 또는 평가 묶음이 비어 있는 경우를 검사하세요.
-    pytest.skip("실습 7E 미작성")
+    for k in (0, -1):
+        with pytest.raises(ValueError):
+            recall_at_k(["A"], {"A"}, k)
+    for ranked in ([], ["A"]):
+        with pytest.raises(ValueError):
+            recall_at_k(ranked, set(), 1)
+        with pytest.raises(ValueError):
+            reciprocal_rank(ranked, set())
+    with pytest.raises(ValueError):
+        mean_reciprocal_rank([])
+    with pytest.raises(ValueError):
+        mean_reciprocal_rank(iter(()))
+    with pytest.raises(ValueError):
+        mean_reciprocal_rank([(["A"], set())])

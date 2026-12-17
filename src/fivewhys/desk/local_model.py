@@ -43,9 +43,30 @@ class LocalModelError(RuntimeError):
     """A fresh model plan could not be obtained or validated."""
 
 
-def parse_plan(raw):
-    # TODO[4B] 중복 키와 누락·추가 필드를 거부하세요. 구현 후 아래 LocalPlanner의 plan = json.loads(...) 한 곳을 이 함수로 연결하세요.
-    raise NotImplementedError("실습 4B 미작성")
+def parse_plan(raw: str) -> dict:
+    """Read one unambiguous JSON object with exactly the expected plan fields."""
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise LocalModelError(f"Model plan contains a duplicate key: {key}")
+            result[key] = value
+        return result
+
+    def reject_constant(value):
+        raise LocalModelError(f"Model plan contains an invalid JSON constant: {value}")
+
+    try:
+        plan = json.loads(
+            raw, object_pairs_hook=unique_object, parse_constant=reject_constant
+        )
+    except (ValueError, TypeError) as exc:
+        raise LocalModelError("Model plan is not valid JSON") from exc
+    if not isinstance(plan, dict) or set(plan) != {
+        "first_tool", "log_query", "report_query"
+    }:
+        raise LocalModelError("Model plan must contain exactly the expected fields")
+    return plan
 
 
 class LocalPlanner:
@@ -158,7 +179,7 @@ class LocalPlanner:
                 raise LocalModelError(
                     "Model identity or completion status was unexpected"
                 )
-            plan = json.loads(choice["message"]["content"])
+            plan = parse_plan(choice["message"]["content"])
             first = plan["first_tool"]
             if first not in TOOLS:
                 raise LocalModelError("Model chose an unavailable evidence tool")

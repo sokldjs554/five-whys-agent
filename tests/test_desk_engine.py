@@ -252,8 +252,17 @@ def test_named_intermediary_needs_its_own_witness_even_without_timeout_keyword()
 
 
 def test_unrelated_service_log_cannot_be_cited():
-    # TODO[1A] LOG 복사본의 service만 payment-service로 바꾸고 보류 사유와 빈 인용 목록을 확인하세요.
-    pytest.skip("실습 1A 미작성")
+    unrelated_log = {**LOG, "service": "payment-service"}
+    result = run(_result_hook=lambda name, rows:
+                 [unrelated_log] if name == "search_logs" else rows)
+
+    assert result["status"] == "withheld"
+    assert result["reason"] == "insufficient_evidence"
+    assert result["citations"] == []
+    outputs = {step["tool"]: step["output"] for step in result["steps"]}
+    assert outputs["list_change_events"] == [CHANGE]
+    assert outputs["search_past_incidents"] == [DOC]
+    assert LOG["service"] == "order-service"
 
 
 @pytest.mark.parametrize(("service", "expected"), [
@@ -261,15 +270,88 @@ def test_unrelated_service_log_cannot_be_cited():
     ("order-service", "answered"),
 ])
 def test_report_service_matches_incident(service, expected):
-    # TODO[2A] DOC 복사본에 서비스 이름을 넣고 과거 보고서만 바꿔 보세요. 정상일 때 원문까지 대조하세요.
-    pytest.skip("실습 2A 미작성")
+    passage = f"{service} HikariPool 연결 풀이 고갈되었다."
+    report = {**DOC, "text": "요약\n" + passage}
+    result = run(_result_hook=lambda name, rows:
+                 [report] if name == "search_past_incidents" else rows)
+
+    assert result["status"] == expected
+    if expected == "withheld":
+        assert result["reason"] == "insufficient_evidence"
+        assert result["citations"] == []
+    else:
+        assert result["reason"] == "verified"
+        citation = next(ref for ref in result["citations"] if ref["id"].startswith("doc:"))
+        assert citation["text"] == report["text"]
+        assert passage in result["answer"]
+    assert DOC["text"] == "요약\nHikariPool connection pool이 고갈되었다."
 
 
 def test_504_needs_gateway_witness():
-    # TODO[5A] 주문 서비스 504 오류 질문에 DB 풀 로그만 주고 근거 부족으로 보류하는지 검사하세요.
-    pytest.skip("실습 5A 미작성")
+    result = asyncio.run(investigate("주문 서비스 504 오류 원인을 조사해 줘.", session_factory=stub))
+
+    assert result["status"] == "withheld"
+    assert result["reason"] == "insufficient_evidence"
+    assert result["citations"] == []
 
 
 def test_504_with_gateway_witness():
-    # TODO[5B] 동일 질문에 실제 504를 나타내는 게이트웨이 로그와 관련 문서를 넣고 인용 출처를 확인하세요.
-    pytest.skip("실습 5B 미작성")
+    gateway_log = {**LOG, "service": "api-gateway",
+                   "message": "order-service upstream timeout responding 504"}
+    report = {**DOC, "text": "요약\n주문 서비스 HikariPool 연결 풀이 고갈되었다."}
+
+    def hook(name, rows):
+        if name == "search_logs":
+            return [gateway_log]
+        if name == "search_past_incidents":
+            return [report]
+        return rows
+
+    result = asyncio.run(investigate("주문 서비스 504 오류 원인을 조사해 줘.",
+                                    session_factory=stub, _result_hook=hook))
+
+    assert result["status"] == "answered"
+    assert result["reason"] == "verified"
+    citation = next(ref for ref in result["citations"] if ref["id"].startswith("log:"))
+    assert citation["text"] == gateway_log["message"]
+    assert " · api-gateway · " in citation["source"]
+    assert f"[{citation['id']}]" in result["answer"]
+    assert result["citations"][-1]["text"] == report["text"]
+
+
+@pytest.mark.parametrize(("sentence", "expected"), [
+    ("ORDER-SERVICE HikariPool 연결 풀이 고갈되었다.", False),
+    ("PAYMENT-SERVICE HikariPool 연결 풀이 고갈되었다.", True),
+    ("order-service and payment-service HikariPool 연결 풀이 고갈되었다.", True),
+    ("billing-api-service HikariPool 연결 풀이 고갈되었다.", True),
+    ("HikariPool 연결 풀이 고갈되었다.", False),
+])
+def test_explicit_report_service_names(sentence, expected):
+    from fivewhys.desk.evidence import mentions_other_service
+
+    assert mentions_other_service(sentence) is expected
+
+
+def test_historical_report_skips_other_service_and_keeps_searching():
+    unrelated = "payment-service HikariPool 연결 풀이 고갈되었다."
+    relevant = "order-service HikariPool 연결 풀이 고갈되었다."
+    report = {**DOC, "text": "요약\n" + unrelated + " " + relevant}
+    result = run(_result_hook=lambda name, rows:
+                 [report] if name == "search_past_incidents" else rows)
+
+    assert result["reason"] == "verified"
+    assert relevant in result["answer"]
+    assert unrelated not in result["answer"]
+    assert result["citations"][-1]["text"] == report["text"]
+
+
+def test_embedded_504_digits_do_not_require_gateway_witness():
+    from fivewhys.desk.evidence import current_evidence
+
+    _, log, _, citations = current_evidence(
+        {"list_change_events": [CHANGE], "search_logs": [LOG]},
+        "주문 서비스 요청 15042의 장애 원인을 조사해 줘.",
+    )
+
+    assert log == LOG
+    assert citations[-1]["text"] == LOG["message"]
