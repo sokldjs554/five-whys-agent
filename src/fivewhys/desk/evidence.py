@@ -32,7 +32,15 @@ _MULTI_REPORT = re.compile(
     r"(?:문서|사례|보고서)\s*(?:두|세|[2-9]|각각)|"
     r"\b(?:both|two|multiple|all|each)\s+(?:(?:historical|past|incident)\s+)*(?:reports?|documents?|postmortems?|cases?)",
     re.I)
-_SERVICE = re.compile(r"\b[a-z]+(?:-[a-z]+)*-service\b", re.I)
+_SERVICE = re.compile(
+    r"(?<![a-z0-9_-])[a-z0-9]+(?:-[a-z0-9]+)*-service(?![a-z0-9_-])",
+    re.I | re.ASCII,
+)
+_KOREAN_SERVICE = re.compile(
+    r"(?<![\w-])([가-힣][가-힣0-9_-]*)[ \t]*서비스(?![A-Za-z0-9_-])"
+)
+_SERVICE_REFERENCES = {"해당", "이", "그", "본", "같은", "동일"}
+_HTTP_504 = re.compile(r"(?<!\d)504(?!\d)")
 _VERSION = re.compile(r"v\d+\.\d+(?:\.\d+)?", re.I)
 
 
@@ -81,12 +89,18 @@ def missing_gateway_reply(question: str) -> bool:
     return bool(order_gateway_source(question) and _MISSING_REPLY.search(question))
 
 
+def has_504_code(question: str) -> bool:
+    """Match 504 as a complete number, not as part of a longer request ID."""
+    return bool(_HTTP_504.search(question))
+
+
 def current_log_query(question):
     lower = question.lower()
+    is_504 = has_504_code(question)
     log_args = {"query": "HikariPool Connection is not available timed out", "service": "order-service"}
-    if missing_gateway_reply(question) and "504" not in lower and not korean_gateway_timeout(question):
+    if missing_gateway_reply(question) and not is_504 and not korean_gateway_timeout(question):
         log_args = {"query": "upstream", "service": "api-gateway"}
-    elif "504" in lower or "게이트웨이" in lower or "gateway" in lower or korean_gateway_timeout(question):
+    elif is_504 or "게이트웨이" in lower or "gateway" in lower or korean_gateway_timeout(question):
         log_args = {"query": "Upstream timeout responding 504", "service": "api-gateway"}
     elif "customer_ref" in lower or "슬로우" in lower or "slow query" in lower:
         log_args = {"query": "slow query customer_ref", "service": "mysql"}
@@ -147,8 +161,18 @@ _NEGATED = re.compile(
     r"(?:no|not|never)\s+(?:pool\s+)?(?:exhaust|timed out)|ruled out", re.I)
 
 
+def mentioned_services(sentence: str) -> set[str]:
+    """Extract explicit names; references such as '해당 서비스' inherit context."""
+    names = {name.lower() for name in _SERVICE.findall(sentence)}
+    for name in _KOREAN_SERVICE.findall(sentence):
+        if name in _SERVICE_REFERENCES:
+            continue
+        names.add("order-service" if name in {"주문", "오더"} else f"ko:{name}")
+    return names
+
+
 def mentions_other_service(sentence: str) -> bool:
-    return any(name.lower() != "order-service" for name in _SERVICE.findall(sentence))
+    return any(name != "order-service" for name in mentioned_services(sentence))
 
 
 def historical_quote(doc, log, deployment):
@@ -156,11 +180,19 @@ def historical_quote(doc, log, deployment):
     # Returned filenames, headings and number of retrieved chunks confer no support.
     text = doc["text"].removeprefix(doc["section"] + "\n")
     current = log["message"].lower()
-    order_subject = "order-service" in text.lower() or "주문" in text
+    service_context = set()
+    order_subject = False
     shares_pool = "hikaripool" in current or "sqltransientconnectionexception" in current
     shares_query = "customer_ref" in deployment["description"].lower()
     for sentence in re.split(r"(?<=[.!?])\s+|\n(?=[-*0-9])", text):
-        if _NEGATED.search(sentence) or mentions_other_service(sentence):
+        names = mentioned_services(sentence)
+        if names:
+            service_context = names
+            order_subject = names == {"order-service"}
+        elif not service_context and "주문" in sentence:
+            # Preserve reports that describe the order API without a service ID.
+            order_subject = True
+        if _NEGATED.search(sentence) or any(name != "order-service" for name in service_context):
             continue
         if shares_query and "customer_ref" in sentence.lower() and _QUERY_FAILURE.search(sentence):
             return sentence.strip()
@@ -182,7 +214,7 @@ def current_evidence(data, question):
     deployment = next((r for r in deployments if "customer_ref" in r["description"]), None)
     # Even when the symptom could not be normalized for planning, evidence
     # from another service cannot establish what the named intermediary saw.
-    if order_gateway_source(question) or re.search(r"(?<!\d)504(?!\d)", question):
+    if order_gateway_source(question) or has_504_code(question):
         logs = [r for r in logs if r["service"] == "api-gateway"]
     match = next(((r, msg) for r in logs if (msg := log_observation(r))), None)
     if not (deployment and match):
