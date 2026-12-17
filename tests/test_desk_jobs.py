@@ -1,4 +1,5 @@
 import asyncio
+import pytest
 import sqlite3
 import time
 
@@ -78,3 +79,8 @@ def test_followup_only_quotes_this_jobs_verified_evidence(tmp_path):
         assert followup.json()["reply"]["text"] == "pool timeout"
     with TestClient(create_app(desk_db=path, desk_runner=fake_run)) as client:
         assert client.get(url).json() == [followup.json()]
+
+
+def test_nul_question_rejected(tmp_path):
+    # TODO[6A] 임시 DB에서 NUL 포함 요청은 422 및 신규 작업 0개, 줄바꿈 요청은 202인지 검사하세요.
+    pytest.skip("실습 6A 미작성")

@@ -18,6 +18,10 @@ class Inquiry(BaseModel):
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=700)]
     engine: Literal["rules", "local"] = "rules"
 
+    # TODO[6B] 이 클래스에 question 필드 검증 메서드를 작성하세요. import와 데코레이터를 추가하고 정상 문자열은 돌려주세요.
+    # def reject_nul(cls, value):
+    #     ...
+
 
 class Followup(BaseModel):
     citation_id: Annotated[str, StringConstraints(min_length=1, max_length=250)]

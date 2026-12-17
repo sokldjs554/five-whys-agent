@@ -116,3 +116,12 @@ def test_missing_reply_is_a_component_search_not_a_presumed_error_code():
     for question in ("주문 프록시가 회신을 받았습니다", "메일 회신을 못 받아 주문을 취소했어요",
                      "배송 프록시가 응답을 받지 못했습니다"):
         assert not missing_gateway_reply(question)
+
+
+@pytest.mark.parametrize("suffix", [
+    ',"first_tool":"search_logs"',
+    ',"extra":true',
+])
+def test_ambiguous_plan(monkeypatch, suffix):
+    # TODO[4A] 원시 JSON 문자열에 suffix를 삽입하세요. 모델 전송은 가짜 응답으로 대체하고 예외와 last_usage를 검사하세요.
+    pytest.skip("실습 4A 미작성")

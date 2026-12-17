@@ -249,3 +249,27 @@ def test_named_intermediary_needs_its_own_witness_even_without_timeout_keyword()
     with pytest.raises(DeskError) as exc:
         current_evidence({"list_change_events": [CHANGE], "search_logs": [LOG]}, question)
     assert exc.value.reason == "insufficient_evidence"
+
+
+def test_unrelated_service_log_cannot_be_cited():
+    # TODO[1A] LOG 복사본의 service만 payment-service로 바꾸고 보류 사유와 빈 인용 목록을 확인하세요.
+    pytest.skip("실습 1A 미작성")
+
+
+@pytest.mark.parametrize(("service", "expected"), [
+    ("payment-service", "withheld"),
+    ("order-service", "answered"),
+])
+def test_report_service_matches_incident(service, expected):
+    # TODO[2A] DOC 복사본에 서비스 이름을 넣고 과거 보고서만 바꿔 보세요. 정상일 때 원문까지 대조하세요.
+    pytest.skip("실습 2A 미작성")
+
+
+def test_504_needs_gateway_witness():
+    # TODO[5A] 주문 서비스 504 오류 질문에 DB 풀 로그만 주고 근거 부족으로 보류하는지 검사하세요.
+    pytest.skip("실습 5A 미작성")
+
+
+def test_504_with_gateway_witness():
+    # TODO[5B] 동일 질문에 실제 504를 나타내는 게이트웨이 로그와 관련 문서를 넣고 인용 출처를 확인하세요.
+    pytest.skip("실습 5B 미작성")

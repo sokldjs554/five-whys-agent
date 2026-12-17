@@ -142,7 +142,13 @@ _NEGATED = re.compile(
     r"(?:no|not|never)\s+(?:pool\s+)?(?:exhaust|timed out)|ruled out", re.I)
 
 
+def mentions_other_service(sentence: str) -> bool:
+    # TODO[2B] 문장에서 명시적인 영문 서비스명을 추출하세요. 주문 외 서비스가 하나라도 있으면 참입니다.
+    raise NotImplementedError("실습 2B 미작성")
+
+
 def historical_quote(doc, log, deployment):
+    # TODO[2C] 아래 문장 순회에서 2B를 적용하세요. 다른 서비스를 명시한 문장은 건너뛰세요.
     # Check the text itself for both an overlapping entity and a failure mechanism.
     # Returned filenames, headings and number of retrieved chunks confer no support.
     text = doc["text"].removeprefix(doc["section"] + "\n")
@@ -173,6 +179,7 @@ def current_evidence(data, question):
     deployment = next((r for r in deployments if "customer_ref" in r["description"]), None)
     # Even when the symptom could not be normalized for planning, evidence
     # from another service cannot establish what the named intermediary saw.
+    # TODO[5C] 기존 게이트웨이 조건을 보존하면서 독립된 오류 코드 504에도 게이트웨이 로그를 요구하세요.
     if order_gateway_source(question):
         logs = [r for r in logs if r["service"] == "api-gateway"]
     match = next(((r, msg) for r in logs if (msg := log_observation(r))), None)

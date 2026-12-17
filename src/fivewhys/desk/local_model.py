@@ -43,6 +43,11 @@ class LocalModelError(RuntimeError):
     """A fresh model plan could not be obtained or validated."""
 
 
+def parse_plan(raw):
+    # TODO[4B] 중복 키와 누락·추가 필드를 거부하세요. 구현 후 아래 LocalPlanner의 plan = json.loads(...) 한 곳을 이 함수로 연결하세요.
+    raise NotImplementedError("실습 4B 미작성")
+
+
 class LocalPlanner:
     """Call once per investigation. Each fresh response supplies priority and queries."""
 
