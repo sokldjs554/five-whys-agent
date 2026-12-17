@@ -126,7 +126,12 @@ def log_observation(row) -> str | None:
         return "주문 조회가 DB 연결 예외로 실패했습니다."
     if service == "mysql" and "slow query" in msg and "customer_ref" in msg:
         return "MySQL이 customer_ref 조건의 주문 조회를 슬로우 쿼리로 기록했습니다."
-    if service == "api-gateway" and all(term in msg for term in ("order-service", "timeout", "504")):
+    if (
+        service == "api-gateway"
+        and re.search(r"(?<![\w-])order-service(?![\w-])", msg)
+        and "timeout" in msg
+        and re.search(r"\b(?:http|responding)\s+504(?![\w.])", msg)
+    ):
         return "게이트웨이가 주문 서비스의 응답을 기다리다가 504를 반환했습니다."
     return None
 
