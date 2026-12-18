@@ -68,7 +68,7 @@ QWEN_HOME=/absolute/path/to/runtime bash scripts/evidence/replay.sh
 
 ## 구현 이력과 운영 범위
 
-- 제출자가 커밋한 [로그 판별](https://github.com/sokldjs554/five-whys-agent/commit/a0de5d1fe9f18552bca8b767184603b5dd360e39), [보고서 문맥](https://github.com/sokldjs554/five-whys-agent/commit/fc00ebd95dee5f2572817c9677b4299778cb21b6), [최종 504 및 API 문맥 수정](https://github.com/sokldjs554/five-whys-agent/commit/af7c8f0b14042eb6a86fb64daf11cac82bc200a6)을 보존했다. 초기 실습 7건은 제출 ZIP을 Codex가 가져온 기록이다. Codex가 진단과 힌트, 워커·웹 연동, CI, 배포와 재검증을 담당했다.
+- 제출자가 커밋한 [로그 판별](https://github.com/sokldjs554/five-whys-agent/commit/a0de5d1fe9f18552bca8b767184603b5dd360e39), [보고서 문맥](https://github.com/sokldjs554/five-whys-agent/commit/fc00ebd95dee5f2572817c9677b4299778cb21b6), [최종 504 및 API 문맥 수정](https://github.com/sokldjs554/five-whys-agent/commit/af7c8f0b14042eb6a86fb64daf11cac82bc200a6)을 보존했다. 초기 변경 7건은 Codex가 제출받은 ZIP에서 가져와 등록했다. Codex는 워커와 웹서비스 연동, CI 구성, 배포와 재검증을 담당했다.
 - 웹 릴리스 표시는 V20, 워커는 V20.1, 소스는 af7c8f0이다. Render 기본 빌드 4848706에서 고정된 원본을 확인한 뒤, [통합 커밋](https://github.com/sokldjs554/five-whys-agent/commit/c63e5e9b75a31384ac08a9f299f451747b2693e2)의 어댑터가 별도 복사본에 소스 변경을 적용한다. CI에서 원본과 최종 소스의 일치 여부를 확인한다. 패키지 SHA-256은 `7077393f690af840a9e12578b38a3a7bd59d21e503c40be5b185fe3f82e97858`이다. 이전 웹 응답은 새 리비전의 캐시로 재사용되지 않는다.
 - 배포 중 원본 Git 작업 트리 하위에서 변경 경로를 인식하지 못한 첫 조립 시도는 SHA-256 확인에서 실패했다. 별도 조립 디렉터리의 상위 저장소 탐색 범위를 제한하고 결과를 Git 원본과 대조했다.
 - 장애 시 직전 V20 어댑터와 Sites 버전을 함께 복원하고 /health와 /api/availability를 대조한다. 이전 어댑터 해시는 `9af13bed027a3787ef9d828b88ad616f976a5130e45ec2417924181d0b56b233`이다. 롤백 자체는 공개 서버에서 실행하지 않았다.
