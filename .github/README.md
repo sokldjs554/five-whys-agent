@@ -1,5 +1,7 @@
 # Five Whys AI V20 · 근거를 따라가는 장애 조사
 
+**V20.1 워커** · [HTTP 504와 요청 번호 504의 차이](../docs/desk/evidence-validation/README.md) · [209건 검증](https://github.com/sokldjs554/five-whys-agent/actions/runs/50221456644)
+
 [**공개 서비스**](https://five-whys-ai.ykh13571.chatgpt.site/) · [**바로 실습**](https://five-whys-ai.ykh13571.chatgpt.site/practice) · [**3분 시연**](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/REPRODUCE.md) · [**검증 보고서**](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/README.md) · [**실행 24건**](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/RUNS.md) · [**제논 공고 대조**](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/GENOS.md)
 
 주문 서비스 장애를 한국어로 질문하면 Qwen이 조사 계획을 세우고 Python 에이전트가 MCP로 로그, 배포, 과거 보고서를 조사합니다. 인용에서 원문을 확인하고 근거가 충돌할 때는 보류 사유를 볼 수 있습니다. [저장된 조사 열기](https://five-whys-ai.ykh13571.chatgpt.site/#examples/qwen-after-reply-0)에서는 서버 기동을 기다릴 필요가 없습니다.
