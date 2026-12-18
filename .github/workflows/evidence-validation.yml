@@ -1,0 +1,36 @@
+name: Evidence validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/evidence-validation.yml]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fc63648aed225d0b78a1ec66b97eb665d4848b2a
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y redis-server
+          python -m pip install -e '.[dev,desk-cache]'
+      - run: bash scripts/evidence/check.sh
+      - name: Verify adapter and reconstructed source
+        run: bash scripts/evidence/check-package.sh
+      - name: Recompute the recorded checks and test the public routing policy
+        run: |
+          python docs/desk/evidence-validation/verify.py
+          node docs/desk/evidence-validation/test-policy.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-junit
+          path: /tmp/fw-review.*/pytest.xml

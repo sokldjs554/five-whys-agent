@@ -2,6 +2,18 @@
 
 [**공개 서비스**](https://five-whys-ai.ykh13571.chatgpt.site/) · [**바로 실습**](https://five-whys-ai.ykh13571.chatgpt.site/practice) · [**3분 시연**](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/REPRODUCE.md) · [**검증 보고서**](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/README.md) · [**실행 24건**](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/RUNS.md) · [**제논 공고 대조**](https://github.com/sokldjs554/five-whys-agent/blob/f865bf5028e65a9b0eb979ea19cc671583e856e9/scale/ha/GENOS.md)
 
+### V20.1 워커에서 달라진 점
+
+[구현과 검증 기록](https://github.com/sokldjs554/five-whys-agent/tree/fc63648aed225d0b78a1ec66b97eb665d4848b2a/docs/desk/evidence-validation) · [Python 코드](https://github.com/sokldjs554/five-whys-agent/blob/fc63648aed225d0b78a1ec66b97eb665d4848b2a/src/fivewhys/desk/evidence.py) · [209건 CI](https://github.com/sokldjs554/five-whys-agent/actions/runs/50221456644) · [모델 비교 재현](https://github.com/sokldjs554/five-whys-agent/blob/fc63648aed225d0b78a1ec66b97eb665d4848b2a/scripts/evidence/replay.sh)
+
+**HTTP 504와 요청 번호 504를 구분합니다.** 공개 개발자 점검에서 HTTP 504는 게이트웨이 로그를 인용했습니다. 요청 번호 504는 서비스 수준의 증상만 제시하고 개별 요청에 대한 판단을 보류했습니다. 두 건 모두 실제 Qwen을 호출했고 참여자 통계에서 제외했습니다.
+
+- [점검 원본 2건](https://github.com/sokldjs554/five-whys-agent/blob/fc63648aed225d0b78a1ec66b97eb665d4848b2a/docs/desk/evidence-validation/public.jsonl) · 격리 Qwen 8문항 비교에서 모델 호출 7회 → 6회. 서비스명이 없는 요청 번호 질문을 추론 전에 보류했습니다.
+- 개발 중 발견한 경계 사례 11/22 → 22/22. 이 22건은 209건에 포함됩니다. 외부 참여자의 만족도는 아래 V10·V16 평가에 한정합니다.
+- 웹 릴리스 V20 · 워커 V20.1 · [적용 소스 af7c8f0](https://github.com/sokldjs554/five-whys-agent/commit/af7c8f0b14042eb6a86fb64daf11cac82bc200a6). main은 Render가 검증하는 기반 소스를 유지합니다. [통합 브랜치](https://github.com/sokldjs554/five-whys-agent/tree/integration/evidence-validation)에서 변경 이력과 배포 패키지를 관리합니다.
+
+### 기존 검증 자료
+
 주문 서비스 장애를 한국어로 질문하면 Qwen이 조사 계획을 세우고 Python 에이전트가 MCP로 로그, 배포, 과거 보고서를 조사합니다. 인용에서 원문을 확인하고 근거가 충돌할 때는 보류 사유를 볼 수 있습니다. [저장된 조사 열기](https://five-whys-ai.ykh13571.chatgpt.site/#examples/qwen-after-reply-0)에서는 서버 기동을 기다릴 필요가 없습니다.
 
 | 검증 환경 | 실제 결과와 한계 |
