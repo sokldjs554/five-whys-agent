@@ -37,5 +37,5 @@ where = ["src"]
 fivewhys = ["data/postmortems/*.md"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "review"]
 addopts = "-q"

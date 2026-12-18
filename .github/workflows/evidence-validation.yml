@@ -1,0 +1,32 @@
+name: Evidence validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/evidence-validation]
+  pull_request:
+    branches: [integration/evidence-validation]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y redis-server
+          python -m pip install -e '.[dev,desk-cache]'
+      - run: bash scripts/evidence/check.sh
+      - name: Verify adapter and reconstructed source
+        run: bash scripts/evidence/check-package.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-junit
+          path: /tmp/fw-review.*/pytest.xml
