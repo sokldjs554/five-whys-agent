@@ -15,7 +15,7 @@ WINDOW_END = WINDOW_START + timedelta(minutes=INCIDENT_MINUTES)
 # operational questions whose requested fact cannot be established from these sources.
 _SUBJECT = re.compile(
     r"주문|오더|orders?\b|order-service|hikari|커넥션|연결\s*풀|connection\s*pool|"
-    r"db\s*(pool|풀)|customer_ref|504|db_pool_exhaustion", re.I)
+    r"db\s*(pool|풀)|customer_ref|db_pool_exhaustion", re.I)
 _INTENT = re.compile(
     r"장애|근거|증거|원인|배포|비교|문서|로그|타임아웃|고갈|이력|변경|유사|오류|왜|실패|지연|"
     r"진단|조사|분석|문제|무슨\s*일|incident|cause|evidence|deploy|change|timeout|timed out|"
@@ -37,23 +37,49 @@ _SERVICE = re.compile(
     re.I | re.ASCII,
 )
 _KOREAN_SERVICE = re.compile(
-    r"(?<![\w-])([가-힣][가-힣0-9_-]*)[ \t]*서비스(?![A-Za-z0-9_-])"
+    r"(?<![\w-])([가-힣][가-힣0-9_-]*)"
+    r"(?:[ \t]*서비스|"
+    r"(?:[ \t]+(?:조회|생성|검색|등록|수정|삭제)"
+    r"(?:/(?:조회|생성|검색|등록|수정|삭제))*)?[ \t]*API)"
+    r"(?![A-Za-z0-9_-])",
+    re.I,
 )
-_SERVICE_REFERENCES = {"해당", "이", "그", "본", "같은", "동일"}
-_HTTP_504 = re.compile(r"(?<!\d)504(?!\d)")
+_SERVICE_REFERENCES = {"해당", "이", "그", "본", "같은", "동일", "이후", "이전", "당시"}
+_SERVICE_TARGET = re.compile(r"서비스|(?<![a-z0-9_])(?:api|service)(?![a-z0-9_])", re.I)
+_HTTP_504 = re.compile(r"(?<![A-Za-z0-9_.])504(?![A-Za-z0-9_]|\.\d)")
+_REQUEST_IDENTIFIER = re.compile(
+    r"(?:\b(?:request|req)[ _-]*(?:id|number|no)\b"
+    r"|요청\s*(?:번호|식별자|아이디|id)"
+    r"|요청(?=\s*[:=#]?\s*\d))"
+    r"""["']?\s*[:=#]?\s*["']?(?P<value>[a-z0-9][a-z0-9_.:-]*)""",
+    re.I,
+)
+_HTTP_504_PREFIX = re.compile(
+    r"(?:\bhttp(?:/\d+(?:\.\d+)*)?\s+|\bresponding\s+|"
+    r"""\b(?:http[_ -]?)?status(?:[_ -]?code)?["']?\s*[:=]\s*["']?\s*|"""
+    r"(?:오류|에러|응답|상태)\s*(?:코드)?\s*[:=]?\s*)$",
+    re.I,
+)
+_HTTP_504_SUFFIX = re.compile(
+    r"^\s*(?:gateway\s+timeout\b|error\b|timeout\b|오류|에러|타임아웃)",
+    re.I,
+)
 _VERSION = re.compile(r"v\d+\.\d+(?:\.\d+)?", re.I)
 
 
 def unsupported_current_subject(question: str) -> bool:
-    return bool(_UNSUPPORTED.search(question) or
-                any(name.lower() != "order-service" for name in _SERVICE.findall(question)))
+    return bool(_UNSUPPORTED.search(question) or mentions_other_service(question))
 
 
 def in_scope(question: str) -> bool:
     if not isinstance(question, str) or not 0 < len(question.strip()) <= 800:
         return False
+    subject = bool(_SUBJECT.search(question))
+    is_504 = has_504_code(question)
+    intent = bool(_INTENT.search(question) or is_504
+                  or subject and _REQUEST_IDENTIFIER.search(question))
     return bool(
-        _SUBJECT.search(question) and _INTENT.search(question)
+        (subject or is_504) and intent
         and not unsupported_current_subject(question) and not _MULTI_REPORT.search(question)
     )
 
@@ -90,8 +116,15 @@ def missing_gateway_reply(question: str) -> bool:
 
 
 def has_504_code(question: str) -> bool:
-    """Match 504 as a complete number, not as part of a longer request ID."""
-    return bool(_HTTP_504.search(question))
+    """Require status context and exclude numeric occurrences inside request IDs."""
+    identifiers = [match.span("value") for match in _REQUEST_IDENTIFIER.finditer(question)]
+    for match in _HTTP_504.finditer(question):
+        if any(start <= match.start() < end for start, end in identifiers):
+            continue
+        if (_HTTP_504_PREFIX.search(question[:match.start()])
+                or _HTTP_504_SUFFIX.match(question[match.end():])):
+            return True
+    return False
 
 
 def current_log_query(question):
@@ -144,7 +177,7 @@ def log_observation(row) -> str | None:
         service == "api-gateway"
         and re.search(r"(?<![\w-])order-service(?![\w-])", msg)
         and "timeout" in msg
-        and re.search(r"\b(?:http|responding)\s+504(?![\w.])", msg)
+        and has_504_code(msg)
     ):
         return "게이트웨이가 주문 서비스의 응답을 기다리다가 504를 반환했습니다."
     return None
@@ -162,7 +195,7 @@ _NEGATED = re.compile(
 
 
 def mentioned_services(sentence: str) -> set[str]:
-    """Extract explicit names; references such as '해당 서비스' inherit context."""
+    """Normalize named service/API targets; leave references for the caller's context."""
     names = {name.lower() for name in _SERVICE.findall(sentence)}
     for name in _KOREAN_SERVICE.findall(sentence):
         if name in _SERVICE_REFERENCES:
@@ -180,7 +213,8 @@ def historical_quote(doc, log, deployment):
     # Returned filenames, headings and number of retrieved chunks confer no support.
     text = doc["text"].removeprefix(doc["section"] + "\n")
     current = log["message"].lower()
-    service_context = set()
+    # None: no target stated yet; empty set: a target was mentioned but unresolved.
+    service_context = None
     order_subject = False
     shares_pool = "hikaripool" in current or "sqltransientconnectionexception" in current
     shares_query = "customer_ref" in deployment["description"].lower()
@@ -189,10 +223,10 @@ def historical_quote(doc, log, deployment):
         if names:
             service_context = names
             order_subject = names == {"order-service"}
-        elif not service_context and "주문" in sentence:
-            # Preserve reports that describe the order API without a service ID.
-            order_subject = True
-        if _NEGATED.search(sentence) or any(name != "order-service" for name in service_context):
+        elif service_context is None and _SERVICE_TARGET.search(sentence):
+            service_context = set()
+        if (_NEGATED.search(sentence)
+                or service_context is not None and service_context != {"order-service"}):
             continue
         if shares_query and "customer_ref" in sentence.lower() and _QUERY_FAILURE.search(sentence):
             return sentence.strip()
