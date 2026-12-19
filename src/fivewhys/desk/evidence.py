@@ -17,7 +17,7 @@ _SUBJECT = re.compile(
     r"주문|오더|orders?\b|order-service|hikari|커넥션|연결\s*풀|connection\s*pool|"
     r"db\s*(pool|풀)|customer_ref|db_pool_exhaustion", re.I)
 _INTENT = re.compile(
-    r"장애|근거|증거|원인|배포|비교|문서|로그|타임아웃|고갈|이력|변경|유사|오류|왜|실패|지연|"
+    r"장애|근거|증거|원인|배포|비교|문서|로그|타임아웃|고갈|이력|변경|유사|오류|왜|실패|지연|느려|느린|느리|"
     r"진단|조사|분석|문제|무슨\s*일|incident|cause|evidence|deploy|change|timeout|timed out|"
     r"exhaust|logs?\b|diagnos|compar|postmortem|why|fail|investigat|went wrong", re.I)
 _UNSUPPORTED = re.compile(
@@ -27,6 +27,21 @@ _UNSUPPORTED = re.compile(
     r"revenue|loss|how (many|much)|error rate|percent|password|credential|email|weather|"
     r"region|country|recover|restor|resolution time|duration|issuer|certificate|kubernetes|"
     r"\b(?:k8s|dns|tls|redis|kafka|oom|cache|payment|disk|memory)\b", re.I)
+# An order-related operation can belong to another investigation target. Match
+# explicit systems or a target with its own symptom, not a bare mention: an
+# alert about order API latency is still an order API investigation.
+_UNSUPPORTED_TARGET = re.compile(
+    r"(?:알림|배송)\s*(?:서비스|API|시스템|서버|모듈)|"
+    r"추천\s*(?:모델|엔진|시스템|서비스|API)|"
+    r"(?:느려진|느린|지연된|늦은|실패한)\s*(?:주문|오더)(?:\s*(?:완료|서비스))?\s*(?:알림|배송)|"
+    r"(?:알림|배송|추천)(?:은|는|이|가|을|를|도|만|의|에서)?\s*"
+    r"(?:(?:응답|처리|전송|발송|속도)(?:은|는|이|가|을|를|도|만|의)?\s*){0,2}(?:왜\s*)?"
+    r"(?:지연|느려|느린|느리|늦|장애|오류|실패|타임아웃|고갈|원인|조사|분석|진단)|"
+    r"\b(?:delayed|slow|failed)\s+orders?\s+(?:notifications?|shipping|deliver(?:y|ies))\b|"
+    r"\b(?:notifications?|deliver(?:y|ies)|shipping|recommendations?)\b"
+    r"(?:[-_\s]+(?:service|api|system|server|model|engine)\b|"
+    r"[-_\s]+(?:(?:response|processing|dispatch|is|are)\s+){0,2}"
+    r"(?:latency|delays?|delayed|slow|timeouts?|failures?|errors?)\b)", re.I)
 _MULTI_REPORT = re.compile(
     r"(?:여러|각각|양쪽|두|세|모든|전체|복수|[2-9])\s*(?:개의?\s*)?(?:장애\s*)?(?:문서|사례|보고서)|"
     r"(?:문서|사례|보고서)\s*(?:두|세|[2-9]|각각)|"
@@ -68,7 +83,8 @@ _VERSION = re.compile(r"v\d+\.\d+(?:\.\d+)?", re.I)
 
 
 def unsupported_current_subject(question: str) -> bool:
-    return bool(_UNSUPPORTED.search(question) or mentions_other_service(question))
+    return bool(_UNSUPPORTED.search(question) or _UNSUPPORTED_TARGET.search(question)
+                or mentions_other_service(question))
 
 
 def in_scope(question: str) -> bool:
