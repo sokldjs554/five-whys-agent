@@ -15,6 +15,7 @@ import shutil
 import socket
 import subprocess
 import sys
+from threading import Event
 import time
 import types
 from urllib.error import HTTPError, URLError
@@ -667,3 +668,471 @@ def test_invalid_finish_body_is_rejected_without_mutation(gateway, broker, worke
     assert gateway.request("/finish", body)[0] == 400
     assert broker.db.hgetall("j:" + job) == before
     assert broker.db.xlen("in") == broker.db.xpending("in", "agents")["pending"] == 1
+
+
+def _legacy_admission(db, *, job=None, created=None, kind="infra", reordered=False):
+    """Create the old admission schema directly, before mid was stored in hashes."""
+    job = job or uuid.uuid4().hex
+    created = str(created if created is not None else int(time.time() * 1000) - 1000)
+    row = {"identity": "client:0:" + ("i" if kind == "infra" else "m"),
+           "created": created, "kind": kind, "cached": "0"}
+    fields = {"job": job, "q": "주문 서비스 장애 조사", "kind": kind, "created": created}
+    if reordered:
+        fields = {name: fields[name] for name in ("created", "q", "kind", "job")}
+    with db.pipeline(transaction=True) as pipeline:
+        pipeline.hset("j:" + job, mapping=row)
+        pipeline.expire("j:" + job, 7200)
+        pipeline.xadd("in", fields)
+        _, _, mid = pipeline.execute()
+    assert not db.hexists("j:" + job, "mid")
+    return job, mid, fields
+
+
+@pytest.mark.parametrize("reordered", [False, True], ids=["original-fields", "reordered-fields"])
+def test_legacy_queued_job_reaches_result_without_resubmission(gateway, broker, worker_factory, reordered):
+    job, expected_mid, _ = _legacy_admission(broker.db, reordered=reordered)
+    original = broker.db.hgetall("j:" + job)
+    assert gateway.request("/result", {"id": job})[0] == 202
+    duplicate = gateway.submit(job=job)
+    assert duplicate[1] == 200 and duplicate[2]["duplicate"]
+    assert broker.db.xlen("in") == 1
+    broker.db.pexpire("j:" + job, 40000)
+    remaining = broker.db.pttl("j:" + job)
+    worker = worker_factory("upgraded-worker")
+    mid, fields = _read(broker.db, worker)
+    assert mid == expected_mid
+    worker.consume(mid, fields)
+    code, result = gateway.request("/result", {"id": job})
+    assert code == 200 and result["status"] == "ack" and result["echo"] == job
+    row = broker.db.hgetall("j:" + job)
+    assert row["mid"] == mid and row["owner"] == row["worker"] == worker.name
+    assert row["attempts"] == row["commits"] == "1"
+    assert all(row[name] == value for name, value in original.items())
+    assert 0 < broker.db.pttl("j:" + job) <= remaining
+    assert broker.db.xlen("in") == broker.db.xpending("in", "agents")["pending"] == 0
+    before = broker.db.hgetall("j:" + job)
+    assert gateway.submit(job=job)[1] == 200
+    assert gateway.finish(job, mid, worker.name) == (200, {"ok": 0})
+    assert broker.db.hgetall("j:" + job) == before
+    worker.h.run.assert_not_called()
+
+
+def test_legacy_pending_job_is_reclaimed_with_attempt_history(gateway, broker, worker_factory):
+    job, expected_mid, _ = _legacy_admission(broker.db)
+    old, new = worker_factory("legacy-worker"), worker_factory("upgraded-worker")
+    mid, _ = _read(broker.db, old)
+    assert mid == expected_mid
+    # The old worker's successful begin did not have a mid field to populate.
+    broker.db.hset("j:" + job, mapping={"owner": old.name, "start": "1", "attempts": "1"})
+    broker.db.pexpire("j:" + job, 40000)
+    remaining = broker.db.pttl("j:" + job)
+    fields = _reclaim(broker.db, new, mid)
+    pending = broker.db.xpending_range("in", "agents", mid, mid, 1)
+    before = broker.db.hgetall("j:" + job)
+    assert _begin(old, mid, job) == 0
+    assert broker.db.hgetall("j:" + job) == before
+    remaining_pending = broker.db.xpending_range("in", "agents", mid, mid, 1)
+    stable_fields = ("message_id", "consumer", "times_delivered")
+    assert [tuple(row[key] for key in stable_fields) for row in remaining_pending] == [
+        tuple(row[key] for key in stable_fields) for row in pending]
+    new.consume(mid, fields)
+    code, result = gateway.request("/result", {"id": job})
+    assert code == 200 and result["attempts"] == 2 and result["commits"] == 1
+    row = broker.db.hgetall("j:" + job)
+    assert row["mid"] == mid and row["worker"] == new.name
+    assert 0 < broker.db.pttl("j:" + job) <= remaining
+    assert gateway.finish(job, mid, old.name)[0] == 409
+    assert broker.db.hgetall("j:" + job) == row
+    assert broker.db.xpending("in", "agents")["pending"] == 0
+
+
+@pytest.mark.parametrize("field,replacement", [
+    ("job", None), ("job", "f" * 32),
+    ("created", None), ("created", "1"),
+    ("kind", None), ("kind", "model"),
+    ("q", None), ("q", ""),
+], ids=["missing-job", "other-job", "missing-created", "old-created",
+        "missing-kind", "other-kind", "missing-question", "empty-question"])
+def test_legacy_message_requires_matching_stored_fields(gateway, broker, worker_factory, field, replacement):
+    job, original_mid, fields = _legacy_admission(broker.db)
+    assert broker.db.xdel("in", original_mid) == 1
+    fields = dict(fields)
+    if replacement is None:
+        fields.pop(field)
+    else:
+        fields[field] = replacement
+    expected_mid = broker.db.xadd("in", fields)
+    worker = worker_factory()
+    mid, _ = _read(broker.db, worker)
+    assert mid == expected_mid
+    before = broker.db.hgetall("j:" + job)
+    remaining = broker.db.pttl("j:" + job)
+    assert _begin(worker, mid, job) == 0
+    assert broker.db.hgetall("j:" + job) == before
+    assert 0 < broker.db.pttl("j:" + job) <= remaining
+    assert not broker.db.hexists("j:" + job, "mid")
+    if field == "job" and replacement is not None:
+        # A misaddressed message may belong to another live job; preserve it.
+        assert broker.db.xrange("in", mid, mid)
+        assert broker.db.xpending("in", "agents")["pending"] == 1
+    else:
+        assert broker.db.xrange("in", mid, mid) == []
+        assert broker.db.xpending("in", "agents")["pending"] == 0
+    if field == "job" and replacement is None:
+        dead = broker.db.xrange("dead")
+        assert len(dead) == 1
+        assert dead[0][1]["error"] == "missing_job"
+        assert dead[0][1]["mid"] == mid
+        assert "job" not in json.loads(dead[0][1]["raw"])
+
+
+@pytest.mark.parametrize("state", ["expired", "completed", "missing-identity",
+                                    "missing-created", "missing-kind", "empty-identity"])
+def test_legacy_incomplete_or_completed_job_is_not_adopted(gateway, broker, worker_factory, state):
+    job, expected_mid, _ = _legacy_admission(broker.db)
+    worker = worker_factory()
+    mid, _ = _read(broker.db, worker)
+    assert mid == expected_mid
+    if state == "expired":
+        _expire(broker.db, job)
+    elif state == "completed":
+        broker.db.hset("j:" + job, mapping={"value": '{"status":"ack"}', "commits": "1"})
+    elif state == "empty-identity":
+        broker.db.hset("j:" + job, "identity", "")
+    else:
+        broker.db.hdel("j:" + job, state.removeprefix("missing-"))
+    before = broker.db.hgetall("j:" + job)
+    assert _begin(worker, mid, job) == 0
+    assert broker.db.hgetall("j:" + job) == before
+    assert not broker.db.hexists("j:" + job, "mid")
+    assert broker.db.xlen("in") == broker.db.xpending("in", "agents")["pending"] == 0
+
+
+@pytest.mark.parametrize("stored", ["0-1", ""], ids=["different-message", "empty-existing-field"])
+def test_existing_mid_is_never_rebound_by_legacy_path(gateway, broker, worker_factory, stored):
+    job, expected_mid, _ = _legacy_admission(broker.db)
+    broker.db.hset("j:" + job, "mid", stored)
+    worker = worker_factory()
+    mid, _ = _read(broker.db, worker)
+    assert mid == expected_mid
+    before = broker.db.hgetall("j:" + job)
+    assert _begin(worker, mid, job) == 0
+    assert broker.db.hgetall("j:" + job) == before
+    assert broker.db.hget("j:" + job, "mid") == stored
+    assert broker.db.xlen("in") == broker.db.xpending("in", "agents")["pending"] == 0
+
+
+def test_old_message_cannot_bind_newer_legacy_registration(gateway, broker, worker_factory):
+    created = int(time.time() * 1000) - 2000
+    job, old_mid, _ = _legacy_admission(broker.db, created=created)
+    worker = worker_factory()
+    mid, old_fields = _read(broker.db, worker)
+    assert mid == old_mid
+    _expire(broker.db, job)
+    _, new_mid, _ = _legacy_admission(broker.db, job=job, created=created + 1000)
+    before = broker.db.hgetall("j:" + job)
+    worker.consume(old_mid, old_fields)
+    assert broker.db.hgetall("j:" + job) == before
+    assert broker.db.xrange("in", old_mid, old_mid) == []
+    assert broker.db.xrange("in", new_mid, new_mid)
+    mid, new_fields = _read(broker.db, worker)
+    assert mid == new_mid
+    worker.consume(mid, new_fields)
+    row = broker.db.hgetall("j:" + job)
+    assert row["mid"] == new_mid and row["created"] == str(created + 1000)
+    assert row["attempts"] == row["commits"] == "1"
+    assert gateway.request("/result", {"id": job})[0] == 200
+
+
+def test_fabricated_payload_cannot_adopt_another_jobs_real_message(gateway, broker, worker_factory):
+    target, unused_mid, _ = _legacy_admission(broker.db, kind="model")
+    assert broker.db.xdel("in", unused_mid) == 1
+    actual, actual_mid, _ = _legacy_admission(broker.db)
+    worker = worker_factory()
+    mid, fields = _read(broker.db, worker)
+    assert mid == actual_mid and fields["job"] == actual
+    target_before = broker.db.hgetall("j:" + target)
+    actual_before = broker.db.hgetall("j:" + actual)
+    entry_before = broker.db.xrange("in", mid, mid)
+    worker.consume(mid, {**fields, "job": target, "kind": "model", "created": target_before["created"]})
+    worker.h.run.assert_not_called()
+    assert broker.db.hgetall("j:" + target) == target_before
+    assert broker.db.hgetall("j:" + actual) == actual_before
+    assert broker.db.xrange("in", mid, mid) == entry_before
+    assert broker.db.xpending_range("in", "agents", mid, mid, 1)[0]["consumer"] == worker.name
+    worker.consume(mid, fields)
+    assert gateway.request("/result", {"id": actual})[0] == 200
+    assert broker.db.hgetall("j:" + target) == target_before
+
+
+def test_ambiguous_legacy_stream_fields_are_not_adopted(gateway, broker, worker_factory):
+    job, unused_mid, fields = _legacy_admission(broker.db)
+    assert broker.db.xdel("in", unused_mid) == 1
+    mid = broker.db.execute_command("XADD", "in", "*", "job", job, "q", fields["q"],
+                                   "kind", "infra", "created", "1", "created", fields["created"])
+    worker = worker_factory()
+    delivered_mid, _ = _read(broker.db, worker)
+    assert delivered_mid == mid
+    before = broker.db.hgetall("j:" + job)
+    assert _begin(worker, mid, job) == 0
+    assert broker.db.hgetall("j:" + job) == before
+    assert broker.db.xrange("in", mid, mid) == []
+    assert broker.db.xpending("in", "agents")["pending"] == 0
+    assert broker.db.xlen("dead") == 1
+
+
+def _duplicate_legacy_message(db, *, field="created", keep_valid=False):
+    job, original_mid, fields = _legacy_admission(db)
+    assert db.xdel("in", original_mid) == 1
+    conflicting = {"job": uuid.uuid4().hex, "q": "다른 질문", "kind": "model", "created": "1"}
+    raw = []
+    for name, value in fields.items():
+        if name == field:
+            raw.extend((name, conflicting[name]))
+        raw.extend((name, value))
+    mid = db.execute_command("XADD", "in", "*", *raw)
+    valid_mid = db.xadd("in", fields) if keep_valid else None
+    return job, mid, raw, valid_mid
+
+
+@pytest.mark.parametrize("field", ["job", "q", "kind", "created"])
+def test_duplicate_fields_are_quarantined_once_without_changing_job(
+        gateway, broker, worker_factory, field):
+    job, bad_mid, raw, good_mid = _duplicate_legacy_message(broker.db, field=field, keep_valid=True)
+    worker = worker_factory()
+    mid, fields = _read(broker.db, worker)
+    assert mid == bad_mid
+    broker.db.pexpire("j:" + job, 40000)
+    before = broker.db.hgetall("j:" + job)
+    remaining = broker.db.pttl("j:" + job)
+    good_entry = broker.db.xrange("in", good_mid, good_mid)
+    worker.consume(mid, fields)
+    worker.h.run.assert_not_called()
+    assert broker.db.hgetall("j:" + job) == before
+    assert 0 < broker.db.pttl("j:" + job) <= remaining
+    assert broker.db.xrange("in", bad_mid, bad_mid) == []
+    assert broker.db.xpending("in", "agents")["pending"] == 0
+    assert broker.db.xrange("in", good_mid, good_mid) == good_entry
+    dead = broker.db.xrange("dead")
+    assert len(dead) == 1
+    record = dead[0][1]
+    assert record["source"] == "in" and record["mid"] == bad_mid
+    assert record["error"] == "duplicate_field" and record["field"] == field
+    assert "job" not in record  # Duplicate job fields cannot be attributed safely.
+    assert json.loads(record["raw"]) == raw
+    for index in range(3):
+        assert _begin(worker, bad_mid, job) == 0
+        reclaimed = broker.db.xautoclaim("in", "agents", "replacement-" + str(index), 0, "0-0", count=10)
+        assert reclaimed[1] == []
+        assert broker.db.xrange("dead") == dead
+    assert broker.db.hgetall("j:" + job) == before
+    mid, fields = _read(broker.db, worker)
+    assert mid == good_mid
+    worker.consume(mid, fields)
+    code, result = gateway.request("/result", {"id": job})
+    assert code == 200 and result["attempts"] == result["commits"] == 1
+    assert broker.db.hget("j:" + job, "mid") == good_mid
+    assert broker.db.xrange("dead") == dead
+
+
+def test_only_current_owner_can_quarantine_duplicate_fields(gateway, broker, worker_factory):
+    job, bad_mid, _, _ = _duplicate_legacy_message(broker.db)
+    old, new = worker_factory("old-worker"), worker_factory("new-worker")
+    mid, _ = _read(broker.db, old)
+    assert mid == bad_mid
+    fields = _reclaim(broker.db, new, mid)
+    before = broker.db.hgetall("j:" + job)
+    source = broker.db.xrange("in", mid, mid)
+    pending = broker.db.xpending_range("in", "agents", mid, mid, 1)[0]
+    assert _begin(old, mid, job) == 0
+    assert broker.db.hgetall("j:" + job) == before
+    assert broker.db.xrange("in", mid, mid) == source
+    assert broker.db.xlen("dead") == 0
+    current = broker.db.xpending_range("in", "agents", mid, mid, 1)[0]
+    assert (current["consumer"], current["times_delivered"]) == (new.name, pending["times_delivered"])
+    new.consume(mid, fields)
+    assert broker.db.hgetall("j:" + job) == before
+    assert broker.db.xpending("in", "agents")["pending"] == broker.db.xlen("in") == 0
+    assert broker.db.xlen("dead") == 1
+    assert _begin(old, mid, job) == 0
+    assert broker.db.xlen("dead") == 1
+
+
+def test_failed_dlq_write_retains_source_until_quarantine_succeeds(gateway, broker, worker_factory):
+    job, bad_mid, raw, _ = _duplicate_legacy_message(broker.db)
+    worker = worker_factory()
+    mid, fields = _read(broker.db, worker)
+    assert mid == bad_mid
+    before = broker.db.hgetall("j:" + job)
+    source = broker.db.xrange("in", mid, mid)
+    broker.db.set("dead", "unavailable-stream")
+    with pytest.raises(redis.ResponseError, match="WRONGTYPE"):
+        worker.consume(mid, fields)
+    assert broker.db.hgetall("j:" + job) == before
+    assert broker.db.xrange("in", mid, mid) == source
+    assert broker.db.xpending("in", "agents")["pending"] == 1
+    assert broker.db.xpending_range("in", "agents", mid, mid, 1)[0]["consumer"] == worker.name
+    worker.h.run.assert_not_called()
+    assert broker.db.get("dead") == "unavailable-stream"
+    broker.db.delete("dead")
+    worker.consume(mid, fields)
+    assert broker.db.hgetall("j:" + job) == before
+    assert broker.db.xpending("in", "agents")["pending"] == broker.db.xlen("in") == 0
+    dead = broker.db.xrange("dead")
+    assert len(dead) == 1 and json.loads(dead[0][1]["raw"]) == raw
+    worker.consume(mid, fields)
+    assert broker.db.xrange("dead") == dead
+
+
+def test_duplicate_message_is_removed_by_running_worker_loop(gateway, broker, tmp_path):
+    job, bad_mid, _, good_mid = _duplicate_legacy_message(broker.db, keep_valid=True)
+    with _worker_loop(gateway, tmp_path / "loop"):
+        def completed():
+            code, result = gateway.request("/result", {"id": job})
+            return result if code == 200 else None
+        result = _eventually(completed, message="malformed message prevented valid work from finishing")
+        assert result["attempts"] == result["commits"] == 1
+        assert broker.db.hget("j:" + job, "mid") == good_mid
+        assert broker.db.xrange("in", bad_mid, bad_mid) == []
+        assert broker.db.xlen("dead") == 1
+        assert broker.db.xpending("in", "agents")["pending"] == broker.db.xlen("in") == 0
+
+
+def test_running_legacy_worker_recovers_with_one_result_commit(gateway, broker, worker_factory):
+    job, expected_mid, _ = _legacy_admission(broker.db, kind="model")
+    old, new = worker_factory("legacy-running"), worker_factory("upgraded-worker")
+    # Exact begin Lua from the pre-mid worker (upstream 95457195).
+    old.begin = broker.db.register_script("""
+local p=redis.call('XPENDING','in','agents',ARGV[1],ARGV[1],1)
+if #p==0 or p[1][2]~=ARGV[2] then return 0 end
+redis.call('HSET',KEYS[1],'owner',ARGV[2],'start',ARGV[3])
+return redis.call('HINCRBY',KEYS[1],'attempts',1)
+""")
+    response = {"status": "held", "reason": "insufficient_evidence", "modelCalls": 1}
+    running, release = Event(), Event()
+
+    def already_running(*args):
+        running.set()
+        assert release.wait(5), "test did not release the in-flight legacy backend"
+        return dict(response)
+
+    old.h.run = Mock(side_effect=already_running)
+    new.h.run = Mock(return_value=dict(response))
+    mid, fields = _read(broker.db, old)
+    assert mid == expected_mid
+    broker.db.pexpire("j:" + job, 40000)
+    remaining = broker.db.pttl("j:" + job)
+    # The already-running legacy worker can execute but cannot commit without mid.
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        in_flight = pool.submit(old.consume, mid, fields)
+        try:
+            assert running.wait(3), "legacy backend never started"
+            row = broker.db.hgetall("j:" + job)
+            assert row["attempts"] == "1" and row["owner"] == old.name and "mid" not in row
+            assert gateway.request("/result", {"id": job})[0] == 202
+        finally:
+            release.set()
+        with pytest.raises(HTTPError) as rejected:
+            in_flight.result(timeout=5)
+    assert rejected.value.code == 409
+    old.h.run.assert_called_once()
+    before = broker.db.hgetall("j:" + job)
+    assert before["attempts"] == "1" and before["owner"] == old.name
+    assert "mid" not in before and "value" not in before and "commits" not in before
+    assert gateway.request("/result", {"id": job})[0] == 202
+    assert broker.db.xrange("in", mid, mid)
+    fields = _reclaim(broker.db, new, mid)
+    new.consume(mid, fields)
+    new.h.run.assert_called_once()
+    assert new.h.run.call_args.args[0] == old.h.run.call_args.args[0]
+    code, result = gateway.request("/result", {"id": job})
+    assert code == 200 and result["attempts"] == 2 and result["commits"] == 1
+    row = broker.db.hgetall("j:" + job)
+    assert row["mid"] == mid and row["owner"] == row["worker"] == new.name
+    assert 0 < broker.db.pttl("j:" + job) <= remaining
+    assert broker.db.xpending("in", "agents")["pending"] == broker.db.xlen("in") == 0
+    assert broker.db.xlen("dead") == 0
+    assert gateway.finish(job, mid, old.name, response)[0] == 409
+    assert gateway.finish(job, mid, new.name, response) == (200, {"ok": 0})
+    assert broker.db.hgetall("j:" + job) == row
+    # Two isolated backend calls demonstrate repeatable execution, not exactly-once inference.
+    assert old.h.run.call_count + new.h.run.call_count == 2
+
+# Missing-job and duplicate-job checks must inspect the original Stream payload
+# before any job-hash lookup (redis-py collapses duplicate fields into a dict).
+def test_missing_job_field_is_quarantined_once(gateway, broker, worker_factory):
+    raw = ["q", "주문 상태 조회", "kind", "infra", "created", "12345"]
+    bad_mid = broker.db.execute_command("XADD", "in", "*", *raw)
+    job, code, _ = gateway.submit(client="untouched_job")
+    assert code == 202
+    before = broker.db.hgetall("j:" + job)
+    worker = worker_factory("missing-job-worker")
+    mid, fields = _read(broker.db, worker)
+    assert mid == bad_mid and "job" not in fields
+    worker.consume(mid, fields)  # Must not raise KeyError or start the model.
+    worker.h.run.assert_not_called()
+    assert broker.db.hgetall("j:" + job) == before
+    assert broker.db.xrange("in", bad_mid, bad_mid) == []
+    assert broker.db.xpending("in", "agents")["pending"] == 0
+    dead = broker.db.xrange("dead")
+    assert len(dead) == 1
+    assert dead[0][1]["error"] == "missing_job"
+    assert dead[0][1]["field"] == "job"
+    assert dead[0][1]["mid"] == bad_mid
+    assert json.loads(dead[0][1]["raw"]) == raw
+    worker.consume(mid, fields)
+    assert broker.db.xrange("dead") == dead
+    assert broker.db.xautoclaim("in", "agents", "reclaimer", 0, "0-0", count=10)[1] == []
+
+
+@pytest.mark.parametrize("valid_last", [False, True], ids=["valid-id-first", "valid-id-last"])
+def test_duplicate_job_field_order_independent(gateway, broker, worker_factory, valid_last):
+    job, original_mid, fields = _legacy_admission(broker.db)
+    assert broker.db.xdel("in", original_mid) == 1
+    other = uuid.uuid4().hex
+    ordered = (other, job) if valid_last else (job, other)
+    raw = ["job", ordered[0], "job", ordered[1], "q", fields["q"],
+           "kind", fields["kind"], "created", fields["created"]]
+    bad_mid = broker.db.execute_command("XADD", "in", "*", *raw)
+    worker = worker_factory("duplicate-job-worker")
+    mid, parsed = _read(broker.db, worker)
+    assert mid == bad_mid and parsed["job"] == ordered[1]
+    broker.db.pexpire("j:" + job, 40000)
+    remaining = broker.db.pttl("j:" + job)
+    before = broker.db.hgetall("j:" + job)
+    worker.consume(mid, parsed)
+    worker.h.run.assert_not_called()
+    assert broker.db.hgetall("j:" + job) == before
+    assert 0 < broker.db.pttl("j:" + job) <= remaining
+    assert not broker.db.exists("j:" + other)
+    assert broker.db.xrange("in", bad_mid, bad_mid) == []
+    assert broker.db.xpending("in", "agents")["pending"] == 0
+    dead = broker.db.xrange("dead")
+    assert len(dead) == 1
+    assert dead[0][1]["error"] == "duplicate_field"
+    assert dead[0][1]["field"] == "job"
+    assert dead[0][1]["mid"] == bad_mid
+    assert json.loads(dead[0][1]["raw"]) == raw
+    worker.consume(mid, parsed)
+    assert broker.db.xrange("dead") == dead
+
+
+def test_normal_job_completes_after_malformed_messages(gateway, broker, tmp_path):
+    missing_mid = broker.db.execute_command(
+        "XADD", "in", "*", "q", "missing job", "kind", "infra", "created", "123"
+    )
+    job, code, _ = gateway.submit(client="healthy_after_corruption")
+    assert code == 202
+    original = broker.db.hgetall("j:" + job)
+    with _worker_loop(gateway, tmp_path / "recover-malformed"):
+        def completed():
+            code, result = gateway.request("/result", {"id": job})
+            return result if code == 200 else None
+        result = _eventually(completed, timeout=8, message="bad entry blocked valid work")
+    assert result["status"] == "ack" and result["echo"] == job
+    assert result["attempts"] == result["commits"] == 1
+    assert broker.db.hget("j:" + job, "identity") == original["identity"]
+    assert broker.db.xrange("in", missing_mid, missing_mid) == []
+    assert broker.db.xpending("in", "agents")["pending"] == 0
+    dead = broker.db.xrange("dead")
+    assert len(dead) == 1 and dead[0][1]["error"] == "missing_job"

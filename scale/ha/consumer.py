@@ -35,14 +35,52 @@ if env.get('PORT'):
 begin=db.register_script("""
 local p=redis.call('XPENDING','in','agents',ARGV[1],ARGV[1],1)
 if #p==0 or p[1][2]~=ARGV[2] then return 0 end
--- A job ID may be reused after expiry; only its current stream entry can run.
-if redis.call('EXISTS',KEYS[1])==0
- or redis.call('HEXISTS',KEYS[1],'identity')==0
- or redis.call('HGET',KEYS[1],'mid')~=ARGV[1]
- or redis.call('HEXISTS',KEYS[1],'value')==1 then
+local function discard()
  redis.call('XACK','in','agents',ARGV[1])
  redis.call('XDEL','in',ARGV[1])
  return 0
+end
+local function quarantine(error,field,raw)
+ -- Write the DLQ entry before removing the source; on failure, keep it retryable.
+ redis.call('XADD','dead','*','source','in','mid',ARGV[1],
+  'error',error,'field',field,'raw',cjson.encode(raw))
+ return discard()
+end
+-- Inspect the original field/value pairs before looking up the job hash.
+-- A Redis client dictionary loses repeated keys (the last job wins).
+local entry=redis.call('XRANGE','in',ARGV[1],ARGV[1])
+if #entry~=1 then return discard() end
+local raw=entry[1][2]
+local fields={}
+for i=1,#raw,2 do
+ local field=raw[i]
+ if fields[field]~=nil then
+  return quarantine('duplicate_field',field,raw)
+ end
+ fields[field]=raw[i+1]
+end
+if not fields.job or fields.job=='' then
+ return quarantine('missing_job','job',raw)
+end
+-- The supplied job key must agree with the authenticated stream record.
+-- Do not remove a message that may belong to some other live job.
+if 'j:'..fields.job~=KEYS[1] then return 0 end
+if redis.call('EXISTS',KEYS[1])==0
+ or redis.call('HEXISTS',KEYS[1],'identity')==0
+ or redis.call('HEXISTS',KEYS[1],'value')==1 then return discard() end
+local mid=redis.call('HGET',KEYS[1],'mid')
+if not mid then
+ -- Older admissions have no mid; bind only their original stream record.
+ if redis.call('HGET',KEYS[1],'identity')==''
+  or not fields.created or fields.created==''
+  or fields.created~=redis.call('HGET',KEYS[1],'created')
+  or not fields.kind or fields.kind==''
+  or fields.kind~=redis.call('HGET',KEYS[1],'kind')
+  or not fields.q or fields.q=='' then return discard() end
+ redis.call('HSET',KEYS[1],'mid',ARGV[1])
+elseif mid~=ARGV[1] then
+ -- A present, different mid belongs to another admission and cannot be rebound.
+ return discard()
 end
 redis.call('HSET',KEYS[1],'owner',ARGV[2],'start',ARGV[3])
 return redis.call('HINCRBY',KEYS[1],'attempts',1)
@@ -59,7 +97,9 @@ end
 return removed
 """)
 def consume(mid,j):
-    job=j['job']
+    # A malformed stream entry may have no job field at all. The Lua script
+    # quarantines it using the original stream payload, without a job lookup.
+    job=j.get('job') or ''
     num=begin(keys=['j:'+job],args=[mid,name,int(time.time()*1000)])
     if not num:return
     if env.get('PORT'):print(json.dumps(dict(event='claim',job=job,worker=name,attempt=num)),flush=True)
