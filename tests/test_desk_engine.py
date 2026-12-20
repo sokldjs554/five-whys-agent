@@ -199,7 +199,7 @@ def test_compare_missing_named_report_withholds():
 
 
 @pytest.mark.parametrize(("fault", "reason"), [
-    ("missing", "insufficient_evidence"), ("duplicate", "conflict"), ("swapped", "conflict"),
+    ("missing", "insufficient_evidence"), ("duplicate", "conflict"), ("swapped", "invalid_result"),
 ])
 def test_two_report_attribution_fails_closed(fault, reason):
     def hook(name, rows):
@@ -212,7 +212,17 @@ def test_two_report_attribution_fails_closed(fault, reason):
         return rows
     result = compare("Compare the DNS resolution and disk full logging reports", _result_hook=hook)
     assert result["reason"] == reason
+    assert result["retry_count"] == 0
+    assert result["status"] == "withheld"
     assert result["citations"] == []
+    assert result["steps"][0]["input"] == result["plan"][0]["input"]
+    assert result["steps"][0]["output"] == []
+    if fault == "missing":
+        assert len(result["steps"]) == 2
+        assert all(step["status"] == "ok" for step in result["steps"])
+    else:
+        assert len(result["steps"]) == 1
+        assert result["steps"][0]["status"] == reason
 
 
 def test_observed_symptom_and_named_reports_include_live_evidence():
@@ -257,11 +267,14 @@ def test_unrelated_service_log_cannot_be_cited():
                  [unrelated_log] if name == "search_logs" else rows)
 
     assert result["status"] == "withheld"
-    assert result["reason"] == "insufficient_evidence"
+    assert result["reason"] == "invalid_result"
     assert result["citations"] == []
     outputs = {step["tool"]: step["output"] for step in result["steps"]}
-    assert outputs["list_change_events"] == [CHANGE]
+    assert "list_change_events" not in outputs
+    assert outputs["search_logs"] == []
     assert outputs["search_past_incidents"] == [DOC]
+    assert result["steps"][-1]["status"] == "invalid_result"
+    assert result["retry_count"] == 0
     assert LOG["service"] == "order-service"
 
 
@@ -287,12 +300,25 @@ def test_report_service_matches_incident(service, expected):
     assert DOC["text"] == "요약\nHikariPool connection pool이 고갈되었다."
 
 
-def test_504_needs_gateway_witness():
-    result = asyncio.run(investigate("주문 서비스 504 오류 원인을 조사해 줘.", session_factory=stub))
+@pytest.mark.parametrize(("logs", "reason"), [
+    ([], "insufficient_evidence"),
+    ([LOG], "invalid_result"),
+], ids=["empty-gateway-result", "wrong-service-result"])
+def test_504_needs_gateway_witness(logs, reason):
+    result = asyncio.run(investigate(
+        "주문 서비스 504 오류 원인을 조사해 줘.", session_factory=stub,
+        _result_hook=lambda name, rows: logs if name == "search_logs" else rows,
+    ))
 
     assert result["status"] == "withheld"
-    assert result["reason"] == "insufficient_evidence"
+    assert result["reason"] == reason
     assert result["citations"] == []
+    assert result["retry_count"] == 0
+    log_step = next(step for step in result["steps"] if step["tool"] == "search_logs")
+    assert log_step["input"]["service"] == "api-gateway"
+    assert log_step["output"] == []
+    assert log_step["status"] == ("invalid_result" if logs else "ok")
+    assert len(result["steps"]) == (2 if logs else 3)
 
 
 def test_504_with_gateway_witness():
@@ -476,14 +502,25 @@ def test_historical_retry_does_not_replace_missing_or_invalid_current_evidence(f
     assert result["citations"] == []
 
 
-def test_historical_retry_requires_the_current_gateway_witness():
-    session = RetrySession([[]])
+@pytest.mark.parametrize(("logs", "reason"), [
+    ([], "insufficient_evidence"),
+    ([LOG], "invalid_result"),
+], ids=["empty-gateway-result", "wrong-service-result"])
+def test_historical_retry_requires_the_current_gateway_witness(logs, reason):
+    session = RetrySession([[], [DOC]], logs=logs)
 
     result = run_retry_session(session, "주문 서비스 HTTP 504 오류 원인을 조사해 줘.")
 
-    assert result["reason"] == "insufficient_evidence"
+    assert result["status"] == "withheld"
+    assert result["reason"] == reason
     assert result["retry_count"] == 0
     assert session.past_calls == 1
+    assert result["citations"] == []
+    log_step = next(step for step in result["steps"] if step["tool"] == "search_logs")
+    assert log_step["input"]["service"] == "api-gateway"
+    assert log_step["status"] == ("invalid_result" if logs else "ok")
+    assert log_step["output"] == []
+    assert len(session.calls) == len(result["steps"]) == (2 if logs else 3)
 
 
 @pytest.mark.parametrize(("response", "reason"), [
@@ -737,19 +774,19 @@ def test_retry_stops_at_limit():
     assert len(set(result["search_history"])) == 3
 
 
-@pytest.mark.parametrize("logs", [
-    [],
-    [{**LOG, "level": "INFO"}],
-    [{**LOG, "ts": "2026-07-02T14:05:00+09:00"}],
-    [{**LOG, "service": "notification-service"}],
+@pytest.mark.parametrize(("logs", "reason"), [
+    ([], "insufficient_evidence"),
+    ([{**LOG, "level": "INFO"}], "insufficient_evidence"),
+    ([{**LOG, "ts": "2026-07-02T14:05:00+09:00"}], "insufficient_evidence"),
+    ([{**LOG, "service": "notification-service"}], "invalid_result"),
 ], ids=["absent", "informational", "outside-current-window", "another-service"])
-def test_no_retry_without_current_log(logs):
+def test_no_retry_without_current_log(logs, reason):
     session = RetrySession([[], [DOC]], logs=logs)
 
     result = run_retry_session(session)
 
     assert result["status"] == "withheld"
-    assert result["reason"] == "insufficient_evidence"
+    assert result["reason"] == reason
     assert result["retry_count"] == 0
     assert result["retry_query"] is None
     assert session.past_calls == len(result["search_history"]) == 1
@@ -869,7 +906,8 @@ def test_retry_timeout():
     assert result["citations"] == []
 
 
-def test_retry_uses_confirmed_evidence():
+@pytest.mark.parametrize("service_filtered", [False, True], ids=["unfiltered", "order-service-filter"])
+def test_retry_uses_confirmed_evidence(service_filtered):
     unrelated = {**DOC, "doc": "unconfirmed-cause", "text": "요약\n다른 장애의 원인은 deadlock과 full scan이었다."}
     logs = [
         {**LOG, "id": 29, "service": "payment-service", "message": "deadlock from full scan"},
@@ -881,12 +919,28 @@ def test_retry_uses_confirmed_evidence():
     async def planner(question, specs):
         calls = await offline_plan(question, specs)
         calls[0]["input"]["query"] = "order-service deadlock full scan"
+        # An unfiltered read may return several services; evidence selects the valid order log.
+        if not service_filtered:
+            calls[1]["input"].pop("service")
         return calls
 
     result = run_retry_session(session, "주문 서비스 응답이 느려졌어", planner=planner)
 
+    log_step = next(step for step in result["steps"] if step["tool"] == "search_logs")
+    assert ("service" in log_step["input"]) == service_filtered
+    if service_filtered:
+        assert result["status"] == "withheld"
+        assert result["reason"] == "invalid_result"
+        assert result["retry_count"] == 0
+        assert session.past_calls == 1
+        assert [call["tool"] for call in session.calls] == ["search_past_incidents", "search_logs"]
+        assert log_step["status"] == "invalid_result"
+        assert log_step["output"] == result["citations"] == []
+        return
+    assert result["status"] == "answered"
     assert result["reason"] == "verified"
     assert result["retry_count"] == 2
+    assert session.past_calls == 3
     queries = result["search_history"][1:]
     assert len(queries) == 2
     assert all("hikaripool" in query.casefold() for query in queries)
