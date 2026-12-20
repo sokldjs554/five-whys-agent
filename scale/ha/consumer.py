@@ -35,8 +35,28 @@ if env.get('PORT'):
 begin=db.register_script("""
 local p=redis.call('XPENDING','in','agents',ARGV[1],ARGV[1],1)
 if #p==0 or p[1][2]~=ARGV[2] then return 0 end
+-- A job ID may be reused after expiry; only its current stream entry can run.
+if redis.call('EXISTS',KEYS[1])==0
+ or redis.call('HEXISTS',KEYS[1],'identity')==0
+ or redis.call('HGET',KEYS[1],'mid')~=ARGV[1]
+ or redis.call('HEXISTS',KEYS[1],'value')==1 then
+ redis.call('XACK','in','agents',ARGV[1])
+ redis.call('XDEL','in',ARGV[1])
+ return 0
+end
 redis.call('HSET',KEYS[1],'owner',ARGV[2],'start',ARGV[3])
 return redis.call('HINCRBY',KEYS[1],'attempts',1)
+""")
+# Redis 6.2 can claim a deleted entry as [None, None] without removing its PEL row.
+discard_deleted=db.register_script("""
+local pending=redis.call('XPENDING','in','agents',ARGV[1],ARGV[2],10,ARGV[3])
+local removed=0
+for _,p in ipairs(pending) do
+ if p[2]==ARGV[3] and #redis.call('XRANGE','in',p[1],p[1])==0 then
+  removed=removed+redis.call('XACK','in','agents',p[1])
+ end
+end
+return removed
 """)
 def consume(mid,j):
     job=j['job']
@@ -104,7 +124,12 @@ def loop():
             rows=[]
             if time.monotonic()>=check:
                 check=time.monotonic()+.3
+                start=cursor
                 cursor,rows,*_=db.xautoclaim('in','agents',name,lease,cursor,count=1)
+                if any(mid is None or fields is None for mid,fields in rows):
+                    # COUNT 1 scans at most ten PEL rows; retain that cursor window.
+                    discard_deleted(args=[start,'+' if cursor=='0-0' else '('+cursor,name])
+                    rows=[(mid,fields) for mid,fields in rows if mid is not None and fields is not None]
             if not rows:
                 batch=db.xreadgroup('agents',name,{'in':'>'},count=1,block=250)
                 rows=batch[0][1] if batch else []
@@ -113,4 +138,5 @@ def loop():
         except Exception as exc:
             print('queue',type(exc).__name__,str(exc)[:90],flush=True)
             time.sleep(.3)
-loop()
+if __name__=='__main__':
+    loop()

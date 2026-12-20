@@ -51,23 +51,35 @@ for _,k in ipairs({'rate',user}) do
  redis.call('ZADD',k,now,ARGV[1])
  redis.call('EXPIRE',k,61)
 end
+-- A legacy worker may have recreated an expired hash without an identity.
+-- Clear that incomplete generation only after admission has been accepted.
+redis.call('DEL',key)
 redis.call('HSET',key,'identity',ARGV[2],'created',now,'cached',cached,'kind',ARGV[4])
 if value~='' then
  redis.call('HSET',key,'value',value,'finished',now,'commits',1)
 else
- redis.call('XADD','in','*','job',ARGV[1],'q',ARGV[10],'kind',ARGV[4],'created',ARGV[5])
+ local mid=redis.call('XADD','in','*','job',ARGV[1],'q',ARGV[10],'kind',ARGV[4],'created',ARGV[5])
+ redis.call('HSET',key,'mid',mid)
 end
 redis.call('EXPIRE',key,7200)
 return {1,active,cached}
 `
-// Fence by Redis PEL owner and a unique consumer name for every worker lifetime.
+// Fence both the admission's message ID and the current worker's ownership.
 const commit=`
 local j='j:'..ARGV[1]
+if redis.call('EXISTS',j)==0 or redis.call('HEXISTS',j,'identity')==0 then return -2 end
+if redis.call('HGET',j,'mid')~=ARGV[2] or redis.call('HGET',j,'owner')~=ARGV[3] then return -1 end
 local m=redis.call('XPENDING','in','agents',ARGV[2],ARGV[2],1)
 if #m==0 then return 0 end
 if m[1][2]~=ARGV[3] or redis.call('HEXISTS',j,'value')==1 then return -1 end
 local entry=redis.call('XRANGE','in',ARGV[2],ARGV[2])
-if #entry==0 or entry[1][2][2]~=ARGV[1] then return -1 end
+if #entry==0 then return -1 end
+local fields=entry[1][2]
+local job=nil
+for i=1,#fields,2 do
+ if fields[i]=='job' then job=fields[i+1] end
+end
+if job~=ARGV[1] then return -1 end
 redis.call('HSET',j,'value',ARGV[4],'finished',ARGV[5],'worker',ARGV[3],'commits',1)
 if ARGV[6]=='cache' then
  redis.call('SET','cache:v18:'..redis.call('HGET',j,'identity'),ARGV[4],'EX',900)
@@ -99,17 +111,21 @@ createServer(async(req,res)=>{
    return reply(code<0?409:code===2?200:202,{depth:n,cached,duplicate:code===2})
   }
   if(req.url==='/finish'){
-   const kind=await r.hGet('j:'+b.id,'kind')
-   if(!kind)return reply(404,{})
+   if(typeof b.mid!=='string'||!/^\d+-\d+$/.test(b.mid)||typeof b.worker!=='string'||!b.worker.length||b.worker.length>256||
+      !b.result||typeof b.result!=='object'||Array.isArray(b.result)||typeof b.result.status!=='string'||!b.result.status)return reply(400,{})
+   const job=await r.hGetAll('j:'+b.id)
+   if(!job.identity||!job.kind)return reply(404,{})
+   if(job.mid!==b.mid)return reply(409,{ok:-1})
    const failure=b.result.status==='failed'
    let v=b.result
-   if(kind!=='infra'&&!failure){
-    const idx=+(await r.hGet('j:'+b.id,'identity')).split(':')[1]
+   if(job.kind!=='infra'&&!failure){
+    const idx=+job.identity.split(':')[1]
     v=reconcile(plans[idx],v)
    }
    const mode=failure?'dead':v.status==='answered'&&!v.partial?'cache':''
    const ok=await evaluate(commit,b.id,b.mid,b.worker,JSON.stringify(v),Date.now(),mode,v.reason||'')
    if(cluster && ok===1 && +(await redis.wait(1,850))<1)return reply(503,{reason:'unconfirmed'})
+   if(ok===-2)return reply(404,{ok})
    return reply(ok<0?409:200,{ok})
   }
   if(req.url==='/result'){
