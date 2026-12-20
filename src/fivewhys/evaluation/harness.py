@@ -10,6 +10,9 @@
 - evidence_precision   : 인용한 로그 id 중 실제 존재하며 장애 구간에
                           속하는 비율 (환각 인용 탐지, 0~1). 인용이 하나도
                           없으면 None — "인용 안 함"과 "전부 환각"을 구분한다
+- duplicate_citation_rate : 전체 인용 중 반복 인용의 비율
+- nonexistent_citation_rate: 고유 인용 중 저장소에 존재하지 않는 비율
+- out_of_window_citation_rate: 고유 인용 중 장애 시간 범위를 벗어난 비율
 - whys_depth           : 왜? 체인 길이
 
 주관적 품질(체인의 논리적 일관성)만 선택적으로 LLM-judge(judge.py)에 맡긴다.
@@ -46,6 +49,11 @@ class EvalResult:
     n_turns: int
     predicted_service: str
     error: str | None = None
+    # Keep evidence_count as the original number of citations for compatibility.
+    unique_evidence_count: int = 0
+    duplicate_citation_rate: float = 0.0
+    nonexistent_citation_rate: float = 0.0
+    out_of_window_citation_rate: float = 0.0
 
 
 @dataclass
@@ -83,6 +91,46 @@ class EvalSummary:
         return mean(r.evidence_precision is None for r in ok) if ok else 0.0
 
 
+    @property
+    def total_evidence_count(self) -> int:
+        return sum(r.evidence_count for r in self.results if r.error is None)
+
+    @property
+    def total_unique_evidence_count(self) -> int:
+        return sum(r.unique_evidence_count for r in self.results if r.error is None)
+
+    @property
+    def mean_unique_evidence_count(self) -> float:
+        ok = [r.unique_evidence_count for r in self.results if r.error is None]
+        return mean(ok) if ok else 0.0
+
+    def _mean_citation_rate(self, field_name: str) -> float:
+        # No-citation reports are counted by no_citation_rate instead of
+        # reducing the observed error rates of reports that actually cited logs.
+        cited = [r for r in self.results if r.error is None and r.evidence_count]
+        return mean(getattr(r, field_name) for r in cited) if cited else 0.0
+
+    @property
+    def mean_duplicate_citation_rate(self) -> float:
+        return self._mean_citation_rate("duplicate_citation_rate")
+
+    @property
+    def mean_nonexistent_citation_rate(self) -> float:
+        return self._mean_citation_rate("nonexistent_citation_rate")
+
+    @property
+    def mean_out_of_window_citation_rate(self) -> float:
+        return self._mean_citation_rate("out_of_window_citation_rate")
+
+    @property
+    def failure_rate(self) -> float:
+        return mean(r.error is not None for r in self.results) if self.results else 0.0
+
+    @property
+    def evaluation_failure_rate(self) -> float:
+        return self.failure_rate
+
+
 def score_report(
     report: RCAReport, bundle: ScenarioBundle, store: LogStore
 ) -> dict:
@@ -101,13 +149,25 @@ def score_report(
     cited: list[int] = []
     for step in report.five_whys:
         cited.extend(step.evidence_log_ids)
-    valid = 0
+
+    # The same log can appear in several Why steps. Verify each ID once,
+    # without hiding how many times it was actually cited.
+    unique_ids = list(dict.fromkeys(cited))
+    valid = nonexistent = out_of_window = 0
     i_start, i_end = bundle.incident
-    for log_id in cited:
+    start_epoch, end_epoch = i_start.timestamp(), i_end.timestamp()
+    for log_id in unique_ids:
         row = store.get_log(log_id)
-        if row and i_start.timestamp() <= row["epoch"] <= i_end.timestamp():
+        if row is None:
+            nonexistent += 1
+        elif not start_epoch <= row["epoch"] <= end_epoch:
+            out_of_window += 1
+        else:
             valid += 1
-    evidence_precision = round(valid / len(cited), 3) if cited else None
+
+    unique_count = len(unique_ids)
+    total_count = len(cited)
+    evidence_precision = round(valid / unique_count, 3) if unique_count else None
 
     return {
         "root_service_correct": root_service_correct,
@@ -115,7 +175,11 @@ def score_report(
         "culprit_applicable": culprit_applicable,
         "culprit_identified": culprit_identified,
         "evidence_precision": evidence_precision,
-        "evidence_count": len(cited),
+        "evidence_count": total_count,
+        "unique_evidence_count": unique_count,
+        "duplicate_citation_rate": round((total_count - unique_count) / total_count, 3) if total_count else 0.0,
+        "nonexistent_citation_rate": round(nonexistent / unique_count, 3) if unique_count else 0.0,
+        "out_of_window_citation_rate": round(out_of_window / unique_count, 3) if unique_count else 0.0,
         "whys_depth": len(report.five_whys),
         "predicted_service": report.root_cause_service,
     }
@@ -141,12 +205,13 @@ def evaluate(
     summary = EvalSummary(engine=engine)
     for name in scenario_names or list(SCENARIOS):
         for seed in seeds:
-            bundle = get_scenario(name, seed)
-            store, _ = build_store(bundle)
-            retriever = build_retriever(store)
-            executor = ToolExecutor.for_bundle(bundle, store, retriever)
-            agent_llm = llm_factory() if llm_factory is not None else _make_llm(engine)
+            store: LogStore | None = None
             try:
+                bundle = get_scenario(name, seed)
+                store, _ = build_store(bundle)
+                retriever = build_retriever(store)
+                executor = ToolExecutor.for_bundle(bundle, store, retriever)
+                agent_llm = llm_factory() if llm_factory is not None else _make_llm(engine)
                 result = run_five_whys_agent(bundle, executor, agent_llm)
                 scores = score_report(result.report, bundle, store)
                 summary.results.append(
@@ -172,30 +237,47 @@ def evaluate(
                     )
                 )
             finally:
-                store.close()
+                if store is not None:
+                    store.close()
     return summary
 
 
 def render_markdown(summary: EvalSummary) -> str:
+    columns = [
+        "시나리오", "seed", "근본원인 서비스", "키워드", "원인 변경",
+        "증거 정밀도", "인용 수", "고유 인용", "중복 인용률",
+        "없는 로그 인용률", "구간 밖 인용률", "체인 깊이", "턴",
+    ]
     lines = [
         f"### 평가 결과 — engine: `{summary.engine}`",
         "",
-        "| 시나리오 | seed | 근본원인 서비스 | 키워드 | 원인 변경 | 증거 정밀도 | 인용 수 | 체인 깊이 | 턴 |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| " + " | ".join(columns) + " |",
+        "|" + "---|" * len(columns),
     ]
     for r in summary.results:
         if r.error:
-            lines.append(f"| {r.scenario} | {r.seed} | 오류: {r.error} | | | | | | |")
-            continue
-        culprit = ("✅" if r.culprit_identified else "❌") if r.culprit_applicable else "—"
-        precision = "—" if r.evidence_precision is None else f"{r.evidence_precision:.2f}"
-        lines.append(
-            f"| {r.scenario} | {r.seed} "
-            f"| {'✅' if r.root_service_correct else '❌ (' + r.predicted_service + ')'} "
-            f"| {'✅' if r.root_cause_keyword_hit else '❌'} "
-            f"| {culprit} "
-            f"| {precision} | {r.evidence_count} | {r.whys_depth} | {r.n_turns} |"
-        )
+            # Do not let error text break the Markdown table structure.
+            message = r.error
+            cells = [r.scenario, str(r.seed), f"오류: {message}"] + [""] * (len(columns) - 3)
+        else:
+            culprit = ("✅" if r.culprit_identified else "❌") if r.culprit_applicable else "—"
+            precision = "—" if r.evidence_precision is None else f"{r.evidence_precision:.2f}"
+            cells = [
+                r.scenario,
+                str(r.seed),
+                "✅" if r.root_service_correct else "❌ (" + r.predicted_service + ")",
+                "✅" if r.root_cause_keyword_hit else "❌",
+                culprit,
+                precision,
+                str(r.evidence_count),
+                str(r.unique_evidence_count),
+                f"{r.duplicate_citation_rate:.1%}",
+                f"{r.nonexistent_citation_rate:.1%}",
+                f"{r.out_of_window_citation_rate:.1%}",
+                str(r.whys_depth),
+                str(r.n_turns),
+            ]
+        lines.append("| " + " | ".join(str(c).replace("|", r"\|").replace("\n", " ") for c in cells) + " |")
     lines += [
         "",
         f"- 근본원인 서비스 정확도: **{summary.root_service_accuracy:.0%}**",
@@ -203,5 +285,10 @@ def render_markdown(summary: EvalSummary) -> str:
         f"- 원인 변경 식별 정확도: **{summary.culprit_accuracy:.0%}** (해당 시나리오 한정)",
         f"- 평균 증거 정밀도: **{summary.mean_evidence_precision:.2f}**"
         f" (인용 없는 보고서 비율: {summary.no_citation_rate:.0%})",
+        f"- 전체 인용 횟수 / 고유 인용 근거 수: **{summary.total_evidence_count} / {summary.total_unique_evidence_count}**",
+        f"- 평균 중복 인용률: **{summary.mean_duplicate_citation_rate:.1%}**",
+        f"- 평균 없는 로그 인용률: **{summary.mean_nonexistent_citation_rate:.1%}**",
+        f"- 평균 장애 구간 밖 인용률: **{summary.mean_out_of_window_citation_rate:.1%}**",
+        f"- 평가 실행 실패율: **{summary.failure_rate:.1%}**",
     ]
     return "\n".join(lines)
