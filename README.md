@@ -1,4 +1,33 @@
-# Five Whys Agent
+# Five Whys AI · 근거를 따라가는 장애 조사
+
+주문 장애를 한국어로 질문하면 Qwen이 조사 계획을 세우고 Python 에이전트가 MCP로 로그, 배포 이력과 과거 보고서를 조회합니다. 인용 번호로 원문을 열고, 근거가 부족하면 어떤 자료가 더 필요한지 확인할 수 있습니다.
+
+[**공개 서비스**](https://five-whys-ai.ykh13571.chatgpt.site/) · [**저장된 조사 바로 열기**](https://five-whys-ai.ykh13571.chatgpt.site/#examples/qwen-after-reply-0) · [**실습**](https://five-whys-ai.ykh13571.chatgpt.site/practice) · [**3분 시연**](scale/ha/REPRODUCE.md)
+
+## 통합 코드와 검증 결과
+
+[**회귀 테스트 609건 통과 · 건너뛰기 0건**](https://github.com/sokldjs554/five-whys-agent/actions/runs/50698775460)　[여섯 기능의 커밋과 재현 방법](docs/desk/integration.md) · [GitHub Actions](https://github.com/sokldjs554/five-whys-agent/actions/workflows/incident-desk.yml) · [통합 PR #5](https://github.com/sokldjs554/five-whys-agent/pull/5)
+
+| 확인할 질문 | 구현 |
+|---|---|
+| 무관한 보고서가 검색되면 어떻게 처리할까? | [검색 순위 조정](src/fivewhys/rag/retriever.py) · [조건부 재검색](src/fivewhys/desk/engine.py) · [MCP 응답 검증](src/fivewhys/desk/mcp_tools.py) |
+| 요청이 반복되거나 처리 중 워커가 교체되면? | [FastAPI 멱등성](src/fivewhys/desk/jobs.py) · [Redis Streams 작업 회수와 결과 저장](scale/ha/consumer.py) |
+| 같은 로그를 반복 인용하거나 잘못된 채점 결과가 오면? | [고유 로그 기준 집계](src/fivewhys/evaluation/harness.py) · [LLM 채점 검증](src/fivewhys/evaluation/judge.py) |
+
+공개 웹은 V20, 워커는 V20.1입니다. 이번 통합본은 격리 환경에서 검증했습니다. 아래의 참여자 평가, 모델 실험과 클러스터 부하 수치는 각 실험 당시 버전의 결과입니다.
+
+[배포 구조와 검증 자료](scale/ha/README.md) · [Kind 실행 24건](scale/ha/RUNS.md) · [제논 공고 대조](scale/ha/GENOS.md)
+
+## 버전별 자료
+
+- [공개 워커 V20.1 검증](docs/desk/evidence-validation/README.md) · [운영 버전과 저장소 버전](docs/desk/integration.md#배포-경계)
+- [V20 Redis 장애 복구](scale/ha/REDIS.md) · [Kind와 실제 Qwen 합성 부하](scale/ha/LOAD.md)
+- [V10·V16 실제 평가 10쌍](experiments/five-whys/validation/PAIRED.md) · [격리한 검색 비교](experiments/five-whys/submission/SEARCH.md)
+- [이전 V19 기록](scale/README.md) · [V18 제출 당시 실험](experiments/five-whys/submission/README.md)
+
+## 이전 GitHub 파일럿 및 CLI 기록
+
+아래는 초기 버전의 사용법과 실험입니다. 현재 데모는 상단 공개 서비스에서 열 수 있습니다.
 
 ## 공개 조사 파일럿
 

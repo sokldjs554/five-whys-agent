@@ -1,6 +1,22 @@
-# Five Whys AI V20 · 근거를 따라가는 장애 조사
+# Five Whys AI · 근거를 따라가는 장애 조사
 
-[**공개 서비스**](https://five-whys-ai.ykh13571.chatgpt.site/) · [**바로 실습**](https://five-whys-ai.ykh13571.chatgpt.site/practice) · [**3분 시연**](https://github.com/sokldjs554/five-whys-agent/blob/95457195b0d9d5935a4c6111d5bd82aa7aa923a4/scale/ha/REPRODUCE.md) · [**검증 보고서**](https://github.com/sokldjs554/five-whys-agent/blob/95457195b0d9d5935a4c6111d5bd82aa7aa923a4/scale/ha/README.md) · [**실행 24건**](https://github.com/sokldjs554/five-whys-agent/blob/95457195b0d9d5935a4c6111d5bd82aa7aa923a4/scale/ha/RUNS.md) · [**제논 공고 대조**](https://github.com/sokldjs554/five-whys-agent/blob/95457195b0d9d5935a4c6111d5bd82aa7aa923a4/scale/ha/GENOS.md)
+주문 장애를 한국어로 질문하면 Qwen이 조사 계획을 세우고 Python 에이전트가 MCP로 로그, 배포 이력과 과거 보고서를 조회합니다. 인용 번호로 원문을 열고, 근거가 부족하면 어떤 자료가 더 필요한지 확인할 수 있습니다.
+
+[**공개 서비스**](https://five-whys-ai.ykh13571.chatgpt.site/) · [**저장된 조사 바로 열기**](https://five-whys-ai.ykh13571.chatgpt.site/#examples/qwen-after-reply-0) · [**실습**](https://five-whys-ai.ykh13571.chatgpt.site/practice) · [**3분 시연**](../scale/ha/REPRODUCE.md)
+
+## 통합 코드와 검증 결과
+
+[**회귀 테스트 609건 통과 · 건너뛰기 0건**](https://github.com/sokldjs554/five-whys-agent/actions/runs/50698775460)　[여섯 기능의 커밋과 재현 방법](../docs/desk/integration.md) · [GitHub Actions](https://github.com/sokldjs554/five-whys-agent/actions/workflows/incident-desk.yml) · [통합 PR #5](https://github.com/sokldjs554/five-whys-agent/pull/5)
+
+| 확인할 질문 | 구현 |
+|---|---|
+| 무관한 보고서가 검색되면 어떻게 처리할까? | [검색 순위 조정](../src/fivewhys/rag/retriever.py) · [조건부 재검색](../src/fivewhys/desk/engine.py) · [MCP 응답 검증](../src/fivewhys/desk/mcp_tools.py) |
+| 요청이 반복되거나 처리 중 워커가 교체되면? | [FastAPI 멱등성](../src/fivewhys/desk/jobs.py) · [Redis Streams 작업 회수와 결과 저장](../scale/ha/consumer.py) |
+| 같은 로그를 반복 인용하거나 잘못된 채점 결과가 오면? | [고유 로그 기준 집계](../src/fivewhys/evaluation/harness.py) · [LLM 채점 검증](../src/fivewhys/evaluation/judge.py) |
+
+공개 웹은 V20, 워커는 V20.1입니다. 이번 통합본은 격리 환경에서 검증했습니다. 아래의 참여자 평가, 모델 실험과 클러스터 부하 수치는 각 실험 당시 버전의 결과입니다.
+
+[배포 구조와 검증 자료](../scale/ha/README.md) · [Kind 실행 24건](../scale/ha/RUNS.md) · [제논 공고 대조](../scale/ha/GENOS.md)
 
 ### V20.1 워커에서 달라진 점
 
@@ -10,11 +26,9 @@
 
 - [점검 원본 2건](https://github.com/sokldjs554/five-whys-agent/blob/8eac03a865187f5651c77615f5510de867988c91/docs/desk/evidence-validation/public.jsonl) · 격리 Qwen 8문항 비교에서 모델 호출 7회 → 6회. 서비스명이 없는 요청 번호 질문을 추론 전에 보류했습니다.
 - 개발 중 발견한 경계 사례 11/22 → 22/22. 이 22건은 209건에 포함됩니다. 외부 참여자의 만족도는 아래 V10·V16 평가에 한정합니다.
-- 웹 릴리스 V20 · 워커 V20.1 · [적용 소스 af7c8f0](https://github.com/sokldjs554/five-whys-agent/commit/af7c8f0b14042eb6a86fb64daf11cac82bc200a6). main은 Render가 검증하는 기반 소스를 유지합니다. [통합 브랜치](https://github.com/sokldjs554/five-whys-agent/tree/integration/evidence-validation)에서 변경 이력과 배포 패키지를 관리합니다.
+- [워커 적용 소스 af7c8f0](https://github.com/sokldjs554/five-whys-agent/commit/af7c8f0b14042eb6a86fb64daf11cac82bc200a6) · [Render 고정 빌드 입력 4848706](https://github.com/sokldjs554/five-whys-agent/commit/484870609a444249f880bdd12ca9dfc212e5f4d3) · [재빌드 주의사항](../docs/desk/integration.md#배포-경계)
 
 ### 기존 검증 자료
-
-주문 서비스 장애를 한국어로 질문하면 Qwen이 조사 계획을 세우고 Python 에이전트가 MCP로 로그, 배포, 과거 보고서를 조사합니다. 인용에서 원문을 확인하고 근거가 충돌할 때는 보류 사유를 볼 수 있습니다. [저장된 조사 열기](https://five-whys-ai.ykh13571.chatgpt.site/#examples/qwen-after-reply-0)에서는 서버 기동을 기다릴 필요가 없습니다.
 
 | 검증 환경 | 실제 결과와 한계 |
 |---|---|
@@ -36,4 +50,3 @@
 - 검증 자료는 [9545719](https://github.com/sokldjs554/five-whys-agent/tree/95457195b0d9d5935a4c6111d5bd82aa7aa923a4/scale/ha), 최종 클러스터 실행은 [9637655](https://github.com/sokldjs554/five-whys-agent/tree/9637655d08ff791b54af409864c6ad28277a2b9c/scale/ha)입니다. [웹·워커 배포 버전](https://github.com/sokldjs554/five-whys-agent/blob/95457195b0d9d5935a4c6111d5bd82aa7aa923a4/scale/ha/DEPLOYMENT.md)은 각 빌드와 별도로 대조합니다.
 - [장애 주입](https://github.com/sokldjs554/five-whys-agent/actions/workflows/multi.yml)과 [동일 부하 비교](https://github.com/sokldjs554/five-whys-agent/actions/workflows/paired.yml)는 main에서 수동 실행합니다. 무거운 검증은 일반 수정마다 실행하지 않습니다.
 - [이전 GitHub Pages](https://sokldjs554.github.io/five-whys-agent/desk/)는 저장된 기록 재생용입니다. 현재 서비스는 상단의 공개 서비스 링크입니다.
-- GitHub 첫 화면은 .github/README.md를 사용합니다. 루트 README와 원래 실험은 공개 워커의 빌드 입력 검증을 위해 보존했습니다.

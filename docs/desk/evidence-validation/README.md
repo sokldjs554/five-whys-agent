@@ -43,11 +43,12 @@
 
 ## 재현
 
-GitHub의 기본 브랜치는 Render가 검사하는 고정 입력을 유지한다. 아래 명령은 별도 통합 브랜치에서 실행한다.
+아래는 과거 209건을 재현하는 명령이다. [최신 통합 검사와 고정 빌드 입력](../integration.md)은 별도 절차를 따른다.
 
 ```bash
-git clone --branch integration/evidence-validation https://github.com/sokldjs554/five-whys-agent.git
+git clone https://github.com/sokldjs554/five-whys-agent.git
 cd five-whys-agent
+git checkout --detach 8eac03a865187f5651c77615f5510de867988c91
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev,desk-cache]'
