@@ -14,7 +14,9 @@
 | 요청이 반복되거나 처리 중 워커가 교체되면? | [FastAPI 멱등성](../src/fivewhys/desk/jobs.py) · [Redis Streams 작업 회수와 결과 저장](../scale/ha/consumer.py) |
 | 같은 로그를 반복 인용하거나 잘못된 채점 결과가 오면? | [고유 로그 기준 집계](../src/fivewhys/evaluation/harness.py) · [LLM 채점 검증](../src/fivewhys/evaluation/judge.py) |
 
-공개 웹은 V20, 워커는 V20.1입니다. 이번 통합본은 격리 환경에서 검증했습니다. 아래의 참여자 평가, 모델 실험과 클러스터 부하 수치는 각 실험 당시 버전의 결과입니다.
+**공개 웹과 Qwen 워커 모두 V21을 사용합니다.** [여섯 기능의 적용 범위와 공개 검증 기록](../deploy/v21/README.md) · [실시간 버전 확인](https://five-whys-ai.ykh13571.chatgpt.site/api/availability)
+
+아래의 참여자 평가, 모델 실험과 클러스터 부하 수치는 각 실험 당시 버전의 결과입니다.
 
 [배포 구조와 검증 자료](../scale/ha/README.md) · [Kind 실행 24건](../scale/ha/RUNS.md) · [제논 공고 대조](../scale/ha/GENOS.md)
 

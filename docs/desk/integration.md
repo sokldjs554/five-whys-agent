@@ -50,6 +50,6 @@ python -m pytest -o addopts='' -q tests/test_desk_engine.py -k historical_retry
 
 ## 배포 경계
 
-공개 웹 V20과 워커 V20.1은 별도 릴리스다. 이 통합은 저장소와 테스트 환경에 적용했다. 공개 서버의 모델, 사용자 기록, 큐 설정은 변경하지 않았다.
+[공개 웹 V21과 Render 워커 V21](../../deploy/v21/README.md)이 위 여섯 경로를 사용한다. 워커는 [11d0f80](https://github.com/sokldjs554/five-whys-agent/commit/11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb)에 고정했다. 공개 HTTP 입구와 영구 기록은 기존 Sites와 D1에 둔다. 워커에서 FastAPI의 접수 로직과 Redis Streams의 소유권 검사를 재사용한다. 인용 집계는 자동으로 실행하고 추가 모델 검토는 사용자가 선택한다.
 
-운영 워커 재빌드에는 Render의 **Deploy a specific commit**에서 [4848706](https://github.com/sokldjs554/five-whys-agent/commit/484870609a444249f880bdd12ca9dfc212e5f4d3)과 기존 V20.1 어댑터를 사용한다. 이 커밋의 소스, 패키지 설정, 루트 README와 데모 파일이 빌드의 고정 검사값에 일치함을 확인했다. 최신 main은 입력이 달라 기존 빌드에서 거부된다. 통합본을 운영에 적용하려면 별도 빌드와 회귀 검증이 필요하다. [재구성 검사](../../scripts/evidence/check-package.sh)는 고정된 과거 커밋으로 V20.1 패키지를 검증한다.
+[이전 V20.1 패키지 재구성](../../scripts/evidence/check-package.sh)은 당시 전용 커밋 4848706을 검증한다. 새 릴리스의 빌드 명령과 해시는 [V21 문서](../../deploy/v21/README.md)에서 확인할 수 있다.
