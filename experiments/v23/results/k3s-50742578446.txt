@@ -1,0 +1,101 @@
+https://github.com/sokldjs554/five-whys-agent/actions/runs/50742578446
+Selected runner output (timestamps removed)
+noble-server-cloudimg-amd64.img: OK
+k3s: OK
+lab0             UP             192.168.173.10/24 fe80::5054:ff:fe12:3500/64
+lab0             UP             192.168.173.11/24 fe80::5054:ff:fe12:3501/64
+lab0             UP             192.168.173.12/24 fe80::5054:ff:fe12:3502/64
+fw0    Ready    control-plane,master   14s   v1.33.6+k3s1   192.168.173.10   <none>        Ubuntu 24.04.5 LTS   6.8.0-155-generic   containerd://2.1.5-k3s1.33
+fw1    Ready    <none>                 1s    v1.33.6+k3s1   192.168.173.11   <none>        Ubuntu 24.04.5 LTS   6.8.0-155-generic   containerd://2.1.5-k3s1.33
+fw2    Ready    <none>                 1s    v1.33.6+k3s1   192.168.173.12   <none>        Ubuntu 24.04.5 LTS   6.8.0-155-generic   containerd://2.1.5-k3s1.33
+waiting for node image inventory 'images' [8, 4, 0]
+waiting for node image inventory 'images' [8, 4, 0]
+waiting for node image inventory 'images' [8, 4, 0]
+waiting for node image inventory 'images' [8, 4, 0]
+Three ready VMs with distinct IDs and all required images
+Three ready VMs with distinct IDs and all required images
+{
+  "pods": {
+    "api-7947f54db7-q2dz8": "fw1",
+    "api-7947f54db7-wkqrd": "fw2",
+    "broker-0": "fw1",
+    "broker-1": "fw2",
+    "broker-2": "fw0",
+    "model-55796cfcc7-52cg8": "fw2",
+    "model-55796cfcc7-pbxkn": "fw1",
+    "sentinel-0": "fw0",
+    "sentinel-1": "fw1",
+    "sentinel-2": "fw2",
+    "worker-67d8947bfb-7b6v9": "fw0",
+    "worker-67d8947bfb-nmdp7": "fw2"
+  },
+  "probe": {
+    "worker": "worker-67d8947bfb-7b6v9-8611af34",
+    "attempts": 1,
+    "commits": 1,
+    "status": "answered",
+    "tokens": 4,
+    "calls": 1,
+    "refs": [
+      "change:2",
+      "log:1913",
+      "doc:2025-11-14-db-connection-pool:6fc2881d21"
+    ],
+    "ms": 1884
+  }
+}
+pod/api-7947f54db7-q2dz8      1/1     Running   0          26s   10.42.1.2   fw1    <none>           <none>
+pod/api-7947f54db7-wkqrd      1/1     Running   0          26s   10.42.2.2   fw2    <none>           <none>
+pod/broker-0                  1/1     Running   0          26s   10.42.1.6   fw1    <none>           <none>
+pod/broker-1                  1/1     Running   0          26s   10.42.2.7   fw2    <none>           <none>
+pod/broker-2                  1/1     Running   0          26s   10.42.0.9   fw0    <none>           <none>
+pod/model-55796cfcc7-52cg8    1/1     Running   0          26s   10.42.2.4   fw2    <none>           <none>
+pod/model-55796cfcc7-pbxkn    1/1     Running   0          26s   10.42.1.3   fw1    <none>           <none>
+pod/sentinel-0                1/1     Running   0          26s   10.42.0.8   fw0    <none>           <none>
+pod/sentinel-1                1/1     Running   0          26s   10.42.1.7   fw1    <none>           <none>
+pod/sentinel-2                1/1     Running   0          25s   10.42.2.8   fw2    <none>           <none>
+pod/worker-67d8947bfb-7b6v9   1/1     Running   0          26s   10.42.0.5   fw0    <none>           <none>
+pod/worker-67d8947bfb-nmdp7   1/1     Running   0          26s   10.42.2.3   fw2    <none>           <none>
+persistentvolumeclaim/store-broker-0     Bound    pvc-6a82d441-b16f-488b-8149-08a6e0bf5961   300Mi      RWO            local-path     <unset>                 26s   Filesystem
+persistentvolumeclaim/store-broker-1     Bound    pvc-21c1dcc1-fa61-4351-b99d-96262fc28068   300Mi      RWO            local-path     <unset>                 26s   Filesystem
+persistentvolumeclaim/store-broker-2     Bound    pvc-35a0ab09-9ad9-4b2d-a8dd-53429e1b0021   300Mi      RWO            local-path     <unset>                 26s   Filesystem
+persistentvolumeclaim/store-sentinel-0   Bound    pvc-74b7f3a5-3c07-4310-8310-4ac4b076be04   300Mi      RWO            local-path     <unset>                 26s   Filesystem
+persistentvolumeclaim/store-sentinel-1   Bound    pvc-399e4dbb-b35e-40cd-b0b0-ba2288f18465   300Mi      RWO            local-path     <unset>                 26s   Filesystem
+persistentvolumeclaim/store-sentinel-2   Bound    pvc-948b3c09-ad2c-4d91-8333-8f023af56b6a   300Mi      RWO            local-path     <unset>                 26s   Filesystem
+service/api           ClusterIP   10.43.225.243   <none>        9090/TCP    26s   app=api
+service/api-peers     ClusterIP   None            <none>        9090/TCP    25s   app=api
+service/broker        ClusterIP   None            <none>        6379/TCP    26s   app=broker
+service/model         ClusterIP   10.43.8.177     <none>        9091/TCP    26s   app=model
+service/model-peers   ClusterIP   None            <none>        9091/TCP    25s   app=model
+service/sentinel      ClusterIP   None            <none>        26379/TCP   25s   app=sentinel
+service/target-0      ClusterIP   10.43.27.38     <none>        6379/TCP    26s   statefulset.kubernetes.io/pod-name=broker-0
+service/target-1      ClusterIP   10.43.155.128   <none>        6379/TCP    26s   statefulset.kubernetes.io/pod-name=broker-1
+service/target-2      ClusterIP   10.43.91.163    <none>        6379/TCP    26s   statefulset.kubernetes.io/pod-name=broker-2
+service/vote-0        ClusterIP   10.43.216.196   <none>        26379/TCP   26s   statefulset.kubernetes.io/pod-name=sentinel-0
+service/vote-1        ClusterIP   10.43.82.128    <none>        26379/TCP   26s   statefulset.kubernetes.io/pod-name=sentinel-1
+service/vote-2        ClusterIP   10.43.246.113   <none>        26379/TCP   26s   statefulset.kubernetes.io/pod-name=sentinel-2
+service/worker        ClusterIP   10.43.8.124     <none>        9092/TCP    26s   app=worker
+10s         Warning   Unhealthy               pod/api-7947f54db7-q2dz8                 Startup probe failed: Get "http://10.42.1.2:9090/live": dial tcp 10.42.1.2:9090: connect: connection refused
+9s          Warning   Unhealthy               pod/worker-67d8947bfb-7b6v9              Readiness probe failed: HTTP probe failed with statuscode: 503
+9s          Warning   Unhealthy               pod/api-7947f54db7-wkqrd                 Startup probe failed: Get "http://10.42.2.2:9090/live": dial tcp 10.42.2.2:9090: connect: connection refused
+8s          Warning   Unhealthy               pod/broker-2                             Startup probe failed: dial tcp 10.42.0.9:6379: connect: connection refused
+7s          Warning   Unhealthy               pod/broker-1                             Startup probe failed: dial tcp 10.42.2.7:6379: connect: connection refused
+7s          Warning   Unhealthy               pod/worker-67d8947bfb-nmdp7              Readiness probe failed: HTTP probe failed with statuscode: 503
+cycle=1 node=fw2 pause
+cycle=1 state=Unknown detection_s=53
+cycle=1 during={"worker": "worker-67d8947bfb-7b6v9-8611af34", "attempts": 1, "commits": 1, "status": "answered", "tokens": 4, "calls": 1, "refs": ["change:2", "log:1913", "doc:2025-11-14-db-connection-pool:6fc2881d21"], "ms": 944}
+cycle=1 node_ready_s=10
+cycle=1 pods_ready_s=11
+cycle=1 after={"worker": "worker-67d8947bfb-nmdp7-31e05f2f", "attempts": 1, "commits": 1, "status": "answered", "tokens": 4, "calls": 1, "refs": ["change:2", "log:1913", "doc:2025-11-14-db-connection-pool:6fc2881d21"], "ms": 895} verified_s=13
+cycle=2 node=fw2 pause
+cycle=2 state=Unknown detection_s=48
+cycle=2 during={"worker": "worker-67d8947bfb-7b6v9-8611af34", "attempts": 1, "commits": 1, "status": "answered", "tokens": 4, "calls": 1, "refs": ["change:2", "log:1913", "doc:2025-11-14-db-connection-pool:6fc2881d21"], "ms": 220}
+cycle=2 node_ready_s=10
+cycle=2 pods_ready_s=11
+cycle=2 after={"worker": "worker-67d8947bfb-7b6v9-8611af34", "attempts": 1, "commits": 1, "status": "answered", "tokens": 4, "calls": 1, "refs": ["change:2", "log:1913", "doc:2025-11-14-db-connection-pool:6fc2881d21"], "ms": 215} verified_s=12
+cycle=3 node=fw2 pause
+cycle=3 state=Unknown detection_s=51
+cycle=3 during={"worker": "worker-67d8947bfb-7b6v9-8611af34", "attempts": 1, "commits": 1, "status": "answered", "tokens": 4, "calls": 1, "refs": ["change:2", "log:1913", "doc:2025-11-14-db-connection-pool:6fc2881d21"], "ms": 199}
+cycle=3 node_ready_s=11
+cycle=3 pods_ready_s=12
+cycle=3 after={"worker": "worker-67d8947bfb-7b6v9-8611af34", "attempts": 1, "commits": 1, "status": "answered", "tokens": 4, "calls": 1, "refs": ["change:2", "log:1913", "doc:2025-11-14-db-connection-pool:6fc2881d21"], "ms": 234} verified_s=13

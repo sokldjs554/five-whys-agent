@@ -131,3 +131,22 @@ def test_prompt_challenge():
             expected["description"]=choice(r["description_logits"])
             expected["rule_mini"]=expected["mini"] if expected["rule"]=="-" else expected["rule"]
             assert expected==r["methods"]
+
+
+def test_kvm_pause_resume():
+    lines = (ROOT/"results/k3s-50742578446.txt").read_text().splitlines()
+    start = json.loads("\n".join(lines[lines.index("{"):lines.index("}")+1]))
+    probes = [start["probe"]]
+    for rep in range(1,4):
+        cycle = [s.split(" ",1)[1] for s in lines if s.startswith(f"cycle={rep} ")]
+        assert len(cycle)==6 and cycle[0]=="node=fw2 pause" and cycle[1].startswith("state=Unknown ")
+        during = json.loads(cycle[2].removeprefix("during="))
+        assert any(during["worker"].startswith(pod+"-") and n=="fw0" for pod,n in start["pods"].items())
+        after,seconds = cycle[5].removeprefix("after=").split(" verified_s=")
+        assert 0<int(cycle[3].split("=")[1])<=int(cycle[4].split("=")[1])<=int(seconds)
+        probes.extend((during,json.loads(after)))
+    assert len(probes)==7
+    for row in probes:
+        assert row["calls"]==row["commits"]==row["attempts"]==1
+        assert row["status"]=="answered" and row["tokens"]>0
+        assert row["refs"]==start["probe"]["refs"]
