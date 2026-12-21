@@ -1,0 +1,7 @@
+ui-check-*/
+replay/
+logs/
+runs/
+private/
+*.log
+*.sock

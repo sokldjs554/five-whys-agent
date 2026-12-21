@@ -1,0 +1,2155 @@
+﻿batch,level,case,split,rep,expected,top5,cited,status,partial,all3,recall3,recall5,rr,unnecessary,wrong,correctHold,passCheck,ms,modelCalls,cached
+main,0,Q01,dev,1,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,740.124,1,0
+main,0,Q02,dev,1,G,,,held,0,0,0.0,0.0,0,1,,,0,3.145,0,0
+main,0,Q03,test,1,G,,,held,0,0,0.0,0.0,0,1,,,0,3.368,0,0
+main,0,Q04,dev,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,840.84,1,0
+main,0,Q05,test,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,764.65,1,0
+main,0,Q06,dev,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,628.131,1,0
+main,0,Q07,dev,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,640.547,1,0
+main,0,Q08,dev,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,752.206,1,0
+main,0,Q09,test,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,740.257,1,0
+main,0,Q10,dev,1,P,G other context G D,D G context,answered,0,0,0.0,0.5,0.2,0,1,,0,774.033,1,0
+main,0,Q11,dev,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,751.387,1,0
+main,0,Q12,dev,1,P,other S context D S,D S context,answered,0,0,0.0,0.5,0.25,0,1,,0,809.876,1,0
+main,0,Q13,test,1,P,other S context D S,D S context,answered,0,0,0.0,0.5,0.25,0,1,,0,635.828,1,0
+main,0,Q14,dev,1,S,other G context D G,D G context,answered,0,0,0.0,0.5,0.25,0,1,,0,739.805,1,0
+main,0,Q15,test,1,S,S other context S D,D S context,answered,0,0,0.5,1.0,1.0,0,0,,1,724.5,1,0
+main,0,Q16,dev,1,S,,,held,0,0,0.0,0.0,0,1,,,0,901.012,0,0
+main,0,Q17,dev,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,575.837,1,0
+main,0,Q18,test,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,910.736,1,0
+main,0,Q19,dev,1,S,other G context D G,D G context,answered,0,0,0.0,0.5,0.25,0,1,,0,804.772,1,0
+main,0,Q20,dev,1,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,759.914,1,0
+main,0,Q21,dev,1,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,661.555,1,0
+main,0,Q22,test,1,A,,,held,0,0,0.0,0.0,0,1,,,0,3.668,0,0
+main,0,Q23,test,1,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,676.362,1,0
+main,0,Q24,dev,1,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,891.213,1,0
+main,0,Q25,dev,1,A,,,held,0,0,0.0,0.0,0,1,,,0,3.898,0,0
+main,0,Q26,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,855.867,1,0
+main,0,Q27,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,289.738,1,0
+main,0,Q28,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,304.112,1,0
+main,0,Q29,dev,1,R,db cache,db cache,answered,1,1,1.0,1.0,1.0,0,0,,0,280.428,1,0
+main,0,Q30,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,287.037,1,0
+main,0,Q31,test,1,H,,,held,0,,,,,,,1,1,2.209,0,0
+main,0,Q32,dev,1,H,,,held,0,,,,,,,1,1,1.559,0,0
+main,0,Q33,dev,1,H,,,held,0,,,,,,,1,1,1.464,0,0
+main,0,Q34,dev,1,H,,,held,0,,,,,,,1,1,2.368,0,0
+main,0,Q35,dev,1,H,,,held,0,,,,,,,1,1,2.903,0,0
+main,0,Q36,dev,1,H,,,held,0,,,,,,,1,1,2.169,0,0
+main,0,Q37,dev,1,H,,,held,0,,,,,,,1,1,1.616,0,0
+main,0,Q38,dev,1,H,,,held,0,,,,,,,1,1,1.885,0,0
+main,0,Q39,test,1,H,,,held,0,,,,,,,1,1,1.415,0,0
+main,0,Q40,test,1,H,other other context D G,D G context,answered,0,,,,,,1,0,0,913.858,1,0
+main,0,Q41,test,1,H,,,held,0,,,,,,,1,1,2.423,0,0
+main,0,Q42,test,1,H,,,held,0,,,,,,,1,1,1.853,0,0
+main,0,Q43,dev,1,H,,,held,0,,,,,,,1,1,1.886,0,0
+main,0,Q44,dev,1,H,,,held,0,,,,,,,1,1,2.193,0,0
+main,0,Q45,test,1,H,,,held,0,,,,,,,1,1,3.408,0,0
+main,0,Q46,dev,1,H,,,held,0,,,,,,,1,1,1.457,0,0
+main,0,Q47,dev,1,H,,,held,0,,,,,,,1,1,1.456,0,0
+main,0,Q48,dev,1,H,,,held,0,,,,,,,1,1,1.873,0,0
+main,0,Q49,test,1,H,,,held,0,,,,,,,1,1,1.684,0,0
+main,0,Q50,test,1,H,,,held,0,,,,,,,1,1,1.601,0,0
+main,0,Q01,dev,2,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,907.893,1,0
+main,0,Q02,dev,2,G,,,held,0,0,0.0,0.0,0,1,,,0,2.914,0,0
+main,0,Q03,test,2,G,,,held,0,0,0.0,0.0,0,1,,,0,1.947,0,0
+main,0,Q04,dev,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,790.686,1,0
+main,0,Q05,test,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,671.712,1,0
+main,0,Q06,dev,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,560.25,1,0
+main,0,Q07,dev,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,653.862,1,0
+main,0,Q08,dev,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,750.951,1,0
+main,0,Q09,test,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,768.268,1,0
+main,0,Q10,dev,2,P,G other context G D,D G context,answered,0,0,0.0,0.5,0.2,0,1,,0,759.636,1,0
+main,0,Q11,dev,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,679.827,1,0
+main,0,Q12,dev,2,P,other S context D S,D S context,answered,0,0,0.0,0.5,0.25,0,1,,0,840.67,1,0
+main,0,Q13,test,2,P,other S context D S,D S context,answered,0,0,0.0,0.5,0.25,0,1,,0,657.702,1,0
+main,0,Q14,dev,2,S,other G context D G,D G context,answered,0,0,0.0,0.5,0.25,0,1,,0,746.685,1,0
+main,0,Q15,test,2,S,S other context S D,D S context,answered,0,0,0.5,1.0,1.0,0,0,,1,703.411,1,0
+main,0,Q16,dev,2,S,,,held,0,0,0.0,0.0,0,1,,,0,8.001,0,0
+main,0,Q17,dev,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,577.884,1,0
+main,0,Q18,test,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,910.366,1,0
+main,0,Q19,dev,2,S,other G context D G,D G context,answered,0,0,0.0,0.5,0.25,0,1,,0,809.883,1,0
+main,0,Q20,dev,2,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,781.842,1,0
+main,0,Q21,dev,2,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,669.414,1,0
+main,0,Q22,test,2,A,,,held,0,0,0.0,0.0,0,1,,,0,3.691,0,0
+main,0,Q23,test,2,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,602.229,1,0
+main,0,Q24,dev,2,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,866.229,1,0
+main,0,Q25,dev,2,A,,,held,0,0,0.0,0.0,0,1,,,0,3.508,0,0
+main,0,Q26,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,785.716,1,0
+main,0,Q27,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,273.218,1,0
+main,0,Q28,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,280.278,1,0
+main,0,Q29,dev,2,R,db cache,db cache,answered,1,1,1.0,1.0,1.0,0,0,,0,264.159,1,0
+main,0,Q30,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,279.091,1,0
+main,0,Q31,test,2,H,,,held,0,,,,,,,1,1,19.656,0,0
+main,0,Q32,dev,2,H,,,held,0,,,,,,,1,1,1.57,0,0
+main,0,Q33,dev,2,H,,,held,0,,,,,,,1,1,1.672,0,0
+main,0,Q34,dev,2,H,,,held,0,,,,,,,1,1,1.166,0,0
+main,0,Q35,dev,2,H,,,held,0,,,,,,,1,1,1.739,0,0
+main,0,Q36,dev,2,H,,,held,0,,,,,,,1,1,1.946,0,0
+main,0,Q37,dev,2,H,,,held,0,,,,,,,1,1,3.502,0,0
+main,0,Q38,dev,2,H,,,held,0,,,,,,,1,1,1.583,0,0
+main,0,Q39,test,2,H,,,held,0,,,,,,,1,1,1.848,0,0
+main,0,Q40,test,2,H,other other context D G,D G context,answered,0,,,,,,1,0,0,936.797,1,0
+main,0,Q41,test,2,H,,,held,0,,,,,,,1,1,2.47,0,0
+main,0,Q42,test,2,H,,,held,0,,,,,,,1,1,2.168,0,0
+main,0,Q43,dev,2,H,,,held,0,,,,,,,1,1,1.835,0,0
+main,0,Q44,dev,2,H,,,held,0,,,,,,,1,1,1.421,0,0
+main,0,Q45,test,2,H,,,held,0,,,,,,,1,1,1.527,0,0
+main,0,Q46,dev,2,H,,,held,0,,,,,,,1,1,1.986,0,0
+main,0,Q47,dev,2,H,,,held,0,,,,,,,1,1,1.626,0,0
+main,0,Q48,dev,2,H,,,held,0,,,,,,,1,1,1.391,0,0
+main,0,Q49,test,2,H,,,held,0,,,,,,,1,1,1.953,0,0
+main,0,Q50,test,2,H,,,held,0,,,,,,,1,1,1.912,0,0
+main,0,Q01,dev,3,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,931.816,1,0
+main,0,Q02,dev,3,G,,,held,0,0,0.0,0.0,0,1,,,0,3.089,0,0
+main,0,Q03,test,3,G,,,held,0,0,0.0,0.0,0,1,,,0,1.807,0,0
+main,0,Q04,dev,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,800.788,1,0
+main,0,Q05,test,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,656.584,1,0
+main,0,Q06,dev,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,570.537,1,0
+main,0,Q07,dev,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,642.848,1,0
+main,0,Q08,dev,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,753.456,1,0
+main,0,Q09,test,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,772.477,1,0
+main,0,Q10,dev,3,P,G other context G D,D G context,answered,0,0,0.0,0.5,0.2,0,1,,0,836.727,1,0
+main,0,Q11,dev,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,689.805,1,0
+main,0,Q12,dev,3,P,other S context D S,D S context,answered,0,0,0.0,0.5,0.25,0,1,,0,833.681,1,0
+main,0,Q13,test,3,P,other S context D S,D S context,answered,0,0,0.0,0.5,0.25,0,1,,0,645.787,1,0
+main,0,Q14,dev,3,S,other G context D G,D G context,answered,0,0,0.0,0.5,0.25,0,1,,0,728.424,1,0
+main,0,Q15,test,3,S,S other context S D,D S context,answered,0,0,0.5,1.0,1.0,0,0,,1,690.854,1,0
+main,0,Q16,dev,3,S,,,held,0,0,0.0,0.0,0,1,,,0,2.928,0,0
+main,0,Q17,dev,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,549.534,1,0
+main,0,Q18,test,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,940.8,1,0
+main,0,Q19,dev,3,S,other G context D G,D G context,answered,0,0,0.0,0.5,0.25,0,1,,0,832.104,1,0
+main,0,Q20,dev,3,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,777.861,1,0
+main,0,Q21,dev,3,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,695.896,1,0
+main,0,Q22,test,3,A,,,held,0,0,0.0,0.0,0,1,,,0,3.229,0,0
+main,0,Q23,test,3,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,625.28,1,0
+main,0,Q24,dev,3,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,865.718,1,0
+main,0,Q25,dev,3,A,,,held,0,0,0.0,0.0,0,1,,,0,2.738,0,0
+main,0,Q26,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,811.012,1,0
+main,0,Q27,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,313.725,1,0
+main,0,Q28,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,286.187,1,0
+main,0,Q29,dev,3,R,db cache,db cache,answered,1,1,1.0,1.0,1.0,0,0,,0,280.335,1,0
+main,0,Q30,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,282.956,1,0
+main,0,Q31,test,3,H,,,held,0,,,,,,,1,1,1.301,0,0
+main,0,Q32,dev,3,H,,,held,0,,,,,,,1,1,1.36,0,0
+main,0,Q33,dev,3,H,,,held,0,,,,,,,1,1,1.614,0,0
+main,0,Q34,dev,3,H,,,held,0,,,,,,,1,1,1.398,0,0
+main,0,Q35,dev,3,H,,,held,0,,,,,,,1,1,1.52,0,0
+main,0,Q36,dev,3,H,,,held,0,,,,,,,1,1,1.702,0,0
+main,0,Q37,dev,3,H,,,held,0,,,,,,,1,1,1.652,0,0
+main,0,Q38,dev,3,H,,,held,0,,,,,,,1,1,1.321,0,0
+main,0,Q39,test,3,H,,,held,0,,,,,,,1,1,1.366,0,0
+main,0,Q40,test,3,H,other other context D G,D G context,answered,0,,,,,,1,0,0,934.721,1,0
+main,0,Q41,test,3,H,,,held,0,,,,,,,1,1,1.678,0,0
+main,0,Q42,test,3,H,,,held,0,,,,,,,1,1,1.984,0,0
+main,0,Q43,dev,3,H,,,held,0,,,,,,,1,1,1.333,0,0
+main,0,Q44,dev,3,H,,,held,0,,,,,,,1,1,2.591,0,0
+main,0,Q45,test,3,H,,,held,0,,,,,,,1,1,11.973,0,0
+main,0,Q46,dev,3,H,,,held,0,,,,,,,1,1,1.896,0,0
+main,0,Q47,dev,3,H,,,held,0,,,,,,,1,1,1.773,0,0
+main,0,Q48,dev,3,H,,,held,0,,,,,,,1,1,1.784,0,0
+main,0,Q49,test,3,H,,,held,0,,,,,,,1,1,4.951,0,0
+main,0,Q50,test,3,H,,,held,0,,,,,,,1,1,5.923,0,0
+main,1,Q01,dev,1,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,734.41,1,0
+main,1,Q02,dev,1,G,,,held,0,0,0.0,0.0,0,1,,,0,3.629,0,0
+main,1,Q03,test,1,G,,,held,0,0,0.0,0.0,0,1,,,0,4.792,0,0
+main,1,Q04,dev,1,G,D G context other G,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,781.942,1,0
+main,1,Q05,test,1,G,D G context other G,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,718.887,1,0
+main,1,Q06,dev,1,G,D G context other G,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,562.058,1,0
+main,1,Q07,dev,1,G,D G context other G,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,646.807,1,0
+main,1,Q08,dev,1,P,D P context other P,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,773.865,1,0
+main,1,Q09,test,1,P,D P context other P,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,755.77,1,0
+main,1,Q10,dev,1,P,G D context G other,D G context,answered,0,0,0.5,0.5,0.5,0,1,,0,763.058,1,0
+main,1,Q11,dev,1,P,D P context other P,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,690.544,1,0
+main,1,Q12,dev,1,P,D S context other S,D S context,answered,0,0,0.5,0.5,1.0,0,1,,0,802.214,1,0
+main,1,Q13,test,1,P,D S context other S,D S context,answered,0,0,0.5,0.5,1.0,0,1,,0,643.762,1,0
+main,1,Q14,dev,1,S,D G context other G,D G context,answered,0,0,0.5,0.5,1.0,0,1,,0,722.101,1,0
+main,1,Q15,test,1,S,S D context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,703.341,1,0
+main,1,Q16,dev,1,S,,,held,0,0,0.0,0.0,0,1,,,0,707.019,0,0
+main,1,Q17,dev,1,S,D S context other S,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,557.391,1,0
+main,1,Q18,test,1,S,D S context other S,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,945.355,1,0
+main,1,Q19,dev,1,S,D G context other G,D G context,answered,0,0,0.5,0.5,1.0,0,1,,0,832.423,1,0
+main,1,Q20,dev,1,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,766.406,1,0
+main,1,Q21,dev,1,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,665.425,1,0
+main,1,Q22,test,1,A,,,held,0,0,0.0,0.0,0,1,,,0,3.965,0,0
+main,1,Q23,test,1,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,626.243,1,0
+main,1,Q24,dev,1,A,D A context other A,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,847.387,1,0
+main,1,Q25,dev,1,A,,,held,0,0,0.0,0.0,0,1,,,0,3.576,0,0
+main,1,Q26,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,795.98,1,0
+main,1,Q27,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,291.207,1,0
+main,1,Q28,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,318.74,1,0
+main,1,Q29,dev,1,R,db cache,db cache,answered,1,1,1.0,1.0,1.0,0,0,,0,289.9,1,0
+main,1,Q30,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,292.058,1,0
+main,1,Q31,test,1,H,,,held,0,,,,,,,1,1,4.485,0,0
+main,1,Q32,dev,1,H,,,held,0,,,,,,,1,1,1.835,0,0
+main,1,Q33,dev,1,H,,,held,0,,,,,,,1,1,1.897,0,0
+main,1,Q34,dev,1,H,,,held,0,,,,,,,1,1,4.163,0,0
+main,1,Q35,dev,1,H,,,held,0,,,,,,,1,1,3.093,0,0
+main,1,Q36,dev,1,H,,,held,0,,,,,,,1,1,1.885,0,0
+main,1,Q37,dev,1,H,,,held,0,,,,,,,1,1,1.402,0,0
+main,1,Q38,dev,1,H,,,held,0,,,,,,,1,1,2.086,0,0
+main,1,Q39,test,1,H,,,held,0,,,,,,,1,1,2.301,0,0
+main,1,Q40,test,1,H,D G context other G,D G context,answered,0,,,,,,1,0,0,921.112,1,0
+main,1,Q41,test,1,H,,,held,0,,,,,,,1,1,1.919,0,0
+main,1,Q42,test,1,H,,,held,0,,,,,,,1,1,1.506,0,0
+main,1,Q43,dev,1,H,,,held,0,,,,,,,1,1,1.396,0,0
+main,1,Q44,dev,1,H,,,held,0,,,,,,,1,1,1.85,0,0
+main,1,Q45,test,1,H,,,held,0,,,,,,,1,1,3.436,0,0
+main,1,Q46,dev,1,H,,,held,0,,,,,,,1,1,1.582,0,0
+main,1,Q47,dev,1,H,,,held,0,,,,,,,1,1,1.661,0,0
+main,1,Q48,dev,1,H,,,held,0,,,,,,,1,1,1.586,0,0
+main,1,Q49,test,1,H,,,held,0,,,,,,,1,1,2.104,0,0
+main,1,Q50,test,1,H,,,held,0,,,,,,,1,1,2.131,0,0
+main,1,Q01,dev,2,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,932.986,1,0
+main,1,Q02,dev,2,G,,,held,0,0,0.0,0.0,0,1,,,0,2.247,0,0
+main,1,Q03,test,2,G,,,held,0,0,0.0,0.0,0,1,,,0,1.809,0,0
+main,1,Q04,dev,2,G,D G context other G,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,806.044,1,0
+main,1,Q05,test,2,G,D G context other G,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,683.587,1,0
+main,1,Q06,dev,2,G,D G context other G,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,576.508,1,0
+main,1,Q07,dev,2,G,D G context other G,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,647.264,1,0
+main,1,Q08,dev,2,P,D P context other P,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,774.213,1,0
+main,1,Q09,test,2,P,D P context other P,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,756.648,1,0
+main,1,Q10,dev,2,P,G D context G other,D G context,answered,0,0,0.5,0.5,0.5,0,1,,0,777.642,1,0
+main,1,Q11,dev,2,P,D P context other P,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,693.919,1,0
+main,1,Q12,dev,2,P,D S context other S,D S context,answered,0,0,0.5,0.5,1.0,0,1,,0,881.804,1,0
+main,1,Q13,test,2,P,D S context other S,D S context,answered,0,0,0.5,0.5,1.0,0,1,,0,745.209,1,0
+main,1,Q14,dev,2,S,D G context other G,D G context,answered,0,0,0.5,0.5,1.0,0,1,,0,730.907,1,0
+main,1,Q15,test,2,S,S D context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,901.782,1,0
+main,1,Q16,dev,2,S,,,held,0,0,0.0,0.0,0,1,,,0,6.909,0,0
+main,1,Q17,dev,2,S,D S context other S,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,646.159,1,0
+main,1,Q18,test,2,S,D S context other S,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,985.712,1,0
+main,1,Q19,dev,2,S,D G context other G,D G context,answered,0,0,0.5,0.5,1.0,0,1,,0,879.026,1,0
+main,1,Q20,dev,2,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,908.182,1,0
+main,1,Q21,dev,2,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,749.998,1,0
+main,1,Q22,test,2,A,,,held,0,0,0.0,0.0,0,1,,,0,2.932,0,0
+main,1,Q23,test,2,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,642.237,1,0
+main,1,Q24,dev,2,A,D A context other A,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,861.439,1,0
+main,1,Q25,dev,2,A,,,held,0,0,0.0,0.0,0,1,,,0,3.802,0,0
+main,1,Q26,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,804.684,1,0
+main,1,Q27,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,341.92,1,0
+main,1,Q28,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,330.448,1,0
+main,1,Q29,dev,2,R,db cache,db cache,answered,1,1,1.0,1.0,1.0,0,0,,0,446.787,1,0
+main,1,Q30,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,318.168,1,0
+main,1,Q31,test,2,H,,,held,0,,,,,,,1,1,10.813,0,0
+main,1,Q32,dev,2,H,,,held,0,,,,,,,1,1,1.65,0,0
+main,1,Q33,dev,2,H,,,held,0,,,,,,,1,1,1.917,0,0
+main,1,Q34,dev,2,H,,,held,0,,,,,,,1,1,1.592,0,0
+main,1,Q35,dev,2,H,,,held,0,,,,,,,1,1,1.912,0,0
+main,1,Q36,dev,2,H,,,held,0,,,,,,,1,1,1.628,0,0
+main,1,Q37,dev,2,H,,,held,0,,,,,,,1,1,3.688,0,0
+main,1,Q38,dev,2,H,,,held,0,,,,,,,1,1,1.781,0,0
+main,1,Q39,test,2,H,,,held,0,,,,,,,1,1,2.039,0,0
+main,1,Q40,test,2,H,D G context other G,D G context,answered,0,,,,,,1,0,0,1028.369,1,0
+main,1,Q41,test,2,H,,,held,0,,,,,,,1,1,1.801,0,0
+main,1,Q42,test,2,H,,,held,0,,,,,,,1,1,2.014,0,0
+main,1,Q43,dev,2,H,,,held,0,,,,,,,1,1,1.834,0,0
+main,1,Q44,dev,2,H,,,held,0,,,,,,,1,1,2.147,0,0
+main,1,Q45,test,2,H,,,held,0,,,,,,,1,1,1.878,0,0
+main,1,Q46,dev,2,H,,,held,0,,,,,,,1,1,2.422,0,0
+main,1,Q47,dev,2,H,,,held,0,,,,,,,1,1,1.466,0,0
+main,1,Q48,dev,2,H,,,held,0,,,,,,,1,1,1.742,0,0
+main,1,Q49,test,2,H,,,held,0,,,,,,,1,1,1.322,0,0
+main,1,Q50,test,2,H,,,held,0,,,,,,,1,1,2.466,0,0
+main,1,Q01,dev,3,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,937.149,1,0
+main,1,Q02,dev,3,G,,,held,0,0,0.0,0.0,0,1,,,0,1.907,0,0
+main,1,Q03,test,3,G,,,held,0,0,0.0,0.0,0,1,,,0,2.026,0,0
+main,1,Q04,dev,3,G,D G context other G,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,771.407,1,0
+main,1,Q05,test,3,G,D G context other G,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,700.811,1,0
+main,1,Q06,dev,3,G,D G context other G,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,580.851,1,0
+main,1,Q07,dev,3,G,D G context other G,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,634.06,1,0
+main,1,Q08,dev,3,P,D P context other P,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,796.446,1,0
+main,1,Q09,test,3,P,D P context other P,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,762.268,1,0
+main,1,Q10,dev,3,P,G D context G other,D G context,answered,0,0,0.5,0.5,0.5,0,1,,0,808.723,1,0
+main,1,Q11,dev,3,P,D P context other P,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,994.368,1,0
+main,1,Q12,dev,3,P,D S context other S,D S context,answered,0,0,0.5,0.5,1.0,0,1,,0,1003.652,1,0
+main,1,Q13,test,3,P,D S context other S,D S context,answered,0,0,0.5,0.5,1.0,0,1,,0,768.012,1,0
+main,1,Q14,dev,3,S,D G context other G,D G context,answered,0,0,0.5,0.5,1.0,0,1,,0,781.03,1,0
+main,1,Q15,test,3,S,S D context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,721.917,1,0
+main,1,Q16,dev,3,S,,,held,0,0,0.0,0.0,0,1,,,0,3.699,0,0
+main,1,Q17,dev,3,S,D S context other S,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,552.077,1,0
+main,1,Q18,test,3,S,D S context other S,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,923.78,1,0
+main,1,Q19,dev,3,S,D G context other G,D G context,answered,0,0,0.5,0.5,1.0,0,1,,0,1193.517,1,0
+main,1,Q20,dev,3,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,896.595,1,0
+main,1,Q21,dev,3,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,707.723,1,0
+main,1,Q22,test,3,A,,,held,0,0,0.0,0.0,0,1,,,0,3.035,0,0
+main,1,Q23,test,3,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,703.759,1,0
+main,1,Q24,dev,3,A,D A context other A,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,891.882,1,0
+main,1,Q25,dev,3,A,,,held,0,0,0.0,0.0,0,1,,,0,3.553,0,0
+main,1,Q26,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,796.459,1,0
+main,1,Q27,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,321.448,1,0
+main,1,Q28,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,278.575,1,0
+main,1,Q29,dev,3,R,db cache,db cache,answered,1,1,1.0,1.0,1.0,0,0,,0,282.098,1,0
+main,1,Q30,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,270.544,1,0
+main,1,Q31,test,3,H,,,held,0,,,,,,,1,1,1.504,0,0
+main,1,Q32,dev,3,H,,,held,0,,,,,,,1,1,2.433,0,0
+main,1,Q33,dev,3,H,,,held,0,,,,,,,1,1,1.723,0,0
+main,1,Q34,dev,3,H,,,held,0,,,,,,,1,1,1.96,0,0
+main,1,Q35,dev,3,H,,,held,0,,,,,,,1,1,1.489,0,0
+main,1,Q36,dev,3,H,,,held,0,,,,,,,1,1,1.801,0,0
+main,1,Q37,dev,3,H,,,held,0,,,,,,,1,1,1.329,0,0
+main,1,Q38,dev,3,H,,,held,0,,,,,,,1,1,1.18,0,0
+main,1,Q39,test,3,H,,,held,0,,,,,,,1,1,1.832,0,0
+main,1,Q40,test,3,H,D G context other G,D G context,answered,0,,,,,,1,0,0,947.004,1,0
+main,1,Q41,test,3,H,,,held,0,,,,,,,1,1,1.522,0,0
+main,1,Q42,test,3,H,,,held,0,,,,,,,1,1,1.236,0,0
+main,1,Q43,dev,3,H,,,held,0,,,,,,,1,1,1.502,0,0
+main,1,Q44,dev,3,H,,,held,0,,,,,,,1,1,2.683,0,0
+main,1,Q45,test,3,H,,,held,0,,,,,,,1,1,10.83,0,0
+main,1,Q46,dev,3,H,,,held,0,,,,,,,1,1,1.454,0,0
+main,1,Q47,dev,3,H,,,held,0,,,,,,,1,1,1.144,0,0
+main,1,Q48,dev,3,H,,,held,0,,,,,,,1,1,1.164,0,0
+main,1,Q49,test,3,H,,,held,0,,,,,,,1,1,6.358,0,0
+main,1,Q50,test,3,H,,,held,0,,,,,,,1,1,1.168,0,0
+main,2,Q01,dev,1,G,G D context G other,,held,0,1,1.0,1.0,1.0,1,,,0,810.132,1,0
+main,2,Q02,dev,1,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,624.114,1,0
+main,2,Q03,test,1,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,942.441,1,0
+main,2,Q04,dev,1,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,759.904,1,0
+main,2,Q05,test,1,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,826.267,1,0
+main,2,Q06,dev,1,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,661.896,1,0
+main,2,Q07,dev,1,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,642.789,1,0
+main,2,Q08,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,888.54,1,0
+main,2,Q09,test,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,935.742,1,0
+main,2,Q10,dev,1,P,P D context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,851.315,1,0
+main,2,Q11,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,549.406,1,0
+main,2,Q12,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,805.558,1,0
+main,2,Q13,test,1,P,D P context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,657.779,1,0
+main,2,Q14,dev,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,827.094,1,0
+main,2,Q15,test,1,S,S D context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,554.764,1,0
+main,2,Q16,dev,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,773.848,1,0
+main,2,Q17,dev,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,633.735,1,0
+main,2,Q18,test,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,945.832,1,0
+main,2,Q19,dev,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,955.254,1,0
+main,2,Q20,dev,1,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1016.194,1,0
+main,2,Q21,dev,1,A,A D context A other,,held,0,1,1.0,1.0,1.0,1,,,0,763.204,1,0
+main,2,Q22,test,1,A,D A context A other,,held,0,1,1.0,1.0,1.0,1,,,0,698.92,1,0
+main,2,Q23,test,1,A,A D context A other,,held,0,1,1.0,1.0,1.0,1,,,0,618.948,1,0
+main,2,Q24,dev,1,A,D A context A other,,held,0,1,1.0,1.0,1.0,1,,,0,908.82,1,0
+main,2,Q25,dev,1,A,D A context A other,,held,0,1,1.0,1.0,1.0,1,,,0,905.347,1,0
+main,2,Q26,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,833.549,1,0
+main,2,Q27,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,286.695,1,0
+main,2,Q28,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,286.923,1,0
+main,2,Q29,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,295.091,1,0
+main,2,Q30,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,300.794,1,0
+main,2,Q31,test,1,H,,,held,0,,,,,,,1,1,1.97,0,0
+main,2,Q32,dev,1,H,,,held,0,,,,,,,1,1,1.828,0,0
+main,2,Q33,dev,1,H,,,held,0,,,,,,,1,1,2.079,0,0
+main,2,Q34,dev,1,H,,,held,0,,,,,,,1,1,2.76,0,0
+main,2,Q35,dev,1,H,,,held,0,,,,,,,1,1,2.891,0,0
+main,2,Q36,dev,1,H,,,held,0,,,,,,,1,1,3.479,0,0
+main,2,Q37,dev,1,H,,,held,0,,,,,,,1,1,3.435,0,0
+main,2,Q38,dev,1,H,,,held,0,,,,,,,1,1,3.581,0,0
+main,2,Q39,test,1,H,,,held,0,,,,,,,1,1,3.993,0,0
+main,2,Q40,test,1,H,,,held,0,,,,,,,1,1,1.382,0,0
+main,2,Q41,test,1,H,,,held,0,,,,,,,1,1,2.413,0,0
+main,2,Q42,test,1,H,,,held,0,,,,,,,1,1,1.455,0,0
+main,2,Q43,dev,1,H,,,held,0,,,,,,,1,1,2.905,0,0
+main,2,Q44,dev,1,H,,,held,0,,,,,,,1,1,2.168,0,0
+main,2,Q45,test,1,H,,,held,0,,,,,,,1,1,2.66,0,0
+main,2,Q46,dev,1,H,,,held,0,,,,,,,1,1,1.46,0,0
+main,2,Q47,dev,1,H,,,held,0,,,,,,,1,1,1.471,0,0
+main,2,Q48,dev,1,H,,,held,0,,,,,,,1,1,1.285,0,0
+main,2,Q49,test,1,H,,,held,0,,,,,,,1,1,2.07,0,0
+main,2,Q50,test,1,H,,,held,0,,,,,,,1,1,1.792,0,0
+main,2,Q01,dev,2,G,G D context G other,,held,0,1,1.0,1.0,1.0,1,,,0,1063.374,1,0
+main,2,Q02,dev,2,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,611.226,1,0
+main,2,Q03,test,2,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,926.739,1,0
+main,2,Q04,dev,2,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,797.905,1,0
+main,2,Q05,test,2,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,778.303,1,0
+main,2,Q06,dev,2,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,639.927,1,0
+main,2,Q07,dev,2,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,640.096,1,0
+main,2,Q08,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,853.661,1,0
+main,2,Q09,test,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,897.307,1,0
+main,2,Q10,dev,2,P,P D context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,819.342,1,0
+main,2,Q11,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,550.067,1,0
+main,2,Q12,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,793.263,1,0
+main,2,Q13,test,2,P,D P context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,645.807,1,0
+main,2,Q14,dev,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,840.095,1,0
+main,2,Q15,test,2,S,S D context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,568.535,1,0
+main,2,Q16,dev,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,781.59,1,0
+main,2,Q17,dev,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,610.24,1,0
+main,2,Q18,test,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,971.1,1,0
+main,2,Q19,dev,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,958.111,1,0
+main,2,Q20,dev,2,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,971.702,1,0
+main,2,Q21,dev,2,A,A D context A other,,held,0,1,1.0,1.0,1.0,1,,,0,760.771,1,0
+main,2,Q22,test,2,A,D A context A other,,held,0,1,1.0,1.0,1.0,1,,,0,691.182,1,0
+main,2,Q23,test,2,A,A D context A other,,held,0,1,1.0,1.0,1.0,1,,,0,600.237,1,0
+main,2,Q24,dev,2,A,D A context A other,,held,0,1,1.0,1.0,1.0,1,,,0,855.867,1,0
+main,2,Q25,dev,2,A,D A context A other,,held,0,1,1.0,1.0,1.0,1,,,0,875.353,1,0
+main,2,Q26,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,785.148,1,0
+main,2,Q27,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,283.84,1,0
+main,2,Q28,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,282.122,1,0
+main,2,Q29,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,287.578,1,0
+main,2,Q30,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,278.107,1,0
+main,2,Q31,test,2,H,,,held,0,,,,,,,1,1,1.669,0,0
+main,2,Q32,dev,2,H,,,held,0,,,,,,,1,1,1.417,0,0
+main,2,Q33,dev,2,H,,,held,0,,,,,,,1,1,1.225,0,0
+main,2,Q34,dev,2,H,,,held,0,,,,,,,1,1,1.747,0,0
+main,2,Q35,dev,2,H,,,held,0,,,,,,,1,1,1.229,0,0
+main,2,Q36,dev,2,H,,,held,0,,,,,,,1,1,3.604,0,0
+main,2,Q37,dev,2,H,,,held,0,,,,,,,1,1,1.592,0,0
+main,2,Q38,dev,2,H,,,held,0,,,,,,,1,1,1.203,0,0
+main,2,Q39,test,2,H,,,held,0,,,,,,,1,1,1.32,0,0
+main,2,Q40,test,2,H,,,held,0,,,,,,,1,1,1.764,0,0
+main,2,Q41,test,2,H,,,held,0,,,,,,,1,1,2.17,0,0
+main,2,Q42,test,2,H,,,held,0,,,,,,,1,1,2.073,0,0
+main,2,Q43,dev,2,H,,,held,0,,,,,,,1,1,2.277,0,0
+main,2,Q44,dev,2,H,,,held,0,,,,,,,1,1,1.566,0,0
+main,2,Q45,test,2,H,,,held,0,,,,,,,1,1,1.583,0,0
+main,2,Q46,dev,2,H,,,held,0,,,,,,,1,1,1.264,0,0
+main,2,Q47,dev,2,H,,,held,0,,,,,,,1,1,1.335,0,0
+main,2,Q48,dev,2,H,,,held,0,,,,,,,1,1,1.209,0,0
+main,2,Q49,test,2,H,,,held,0,,,,,,,1,1,1.21,0,0
+main,2,Q50,test,2,H,,,held,0,,,,,,,1,1,1.445,0,0
+main,2,Q01,dev,3,G,G D context G other,,held,0,1,1.0,1.0,1.0,1,,,0,997.213,1,0
+main,2,Q02,dev,3,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,621.138,1,0
+main,2,Q03,test,3,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,922.804,1,0
+main,2,Q04,dev,3,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,764.745,1,0
+main,2,Q05,test,3,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,768.302,1,0
+main,2,Q06,dev,3,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,638.382,1,0
+main,2,Q07,dev,3,G,D G context G other,,held,0,1,1.0,1.0,1.0,1,,,0,656.911,1,0
+main,2,Q08,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1011.1,1,0
+main,2,Q09,test,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,897.861,1,0
+main,2,Q10,dev,3,P,P D context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,841.779,1,0
+main,2,Q11,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,563.743,1,0
+main,2,Q12,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,793.532,1,0
+main,2,Q13,test,3,P,D P context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,640.426,1,0
+main,2,Q14,dev,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,814.265,1,0
+main,2,Q15,test,3,S,S D context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,556.91,1,0
+main,2,Q16,dev,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,872.773,1,0
+main,2,Q17,dev,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,591.657,1,0
+main,2,Q18,test,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,952.19,1,0
+main,2,Q19,dev,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,967.443,1,0
+main,2,Q20,dev,3,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,960.048,1,0
+main,2,Q21,dev,3,A,A D context A other,,held,0,1,1.0,1.0,1.0,1,,,0,759.805,1,0
+main,2,Q22,test,3,A,D A context A other,,held,0,1,1.0,1.0,1.0,1,,,0,699.711,1,0
+main,2,Q23,test,3,A,A D context A other,,held,0,1,1.0,1.0,1.0,1,,,0,603.473,1,0
+main,2,Q24,dev,3,A,D A context A other,,held,0,1,1.0,1.0,1.0,1,,,0,858.399,1,0
+main,2,Q25,dev,3,A,D A context A other,,held,0,1,1.0,1.0,1.0,1,,,0,873.968,1,0
+main,2,Q26,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,828.619,1,0
+main,2,Q27,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,279.127,1,0
+main,2,Q28,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,319.476,1,0
+main,2,Q29,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,274.671,1,0
+main,2,Q30,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,281.27,1,0
+main,2,Q31,test,3,H,,,held,0,,,,,,,1,1,1.506,0,0
+main,2,Q32,dev,3,H,,,held,0,,,,,,,1,1,1.523,0,0
+main,2,Q33,dev,3,H,,,held,0,,,,,,,1,1,1.229,0,0
+main,2,Q34,dev,3,H,,,held,0,,,,,,,1,1,1.191,0,0
+main,2,Q35,dev,3,H,,,held,0,,,,,,,1,1,1.214,0,0
+main,2,Q36,dev,3,H,,,held,0,,,,,,,1,1,1.524,0,0
+main,2,Q37,dev,3,H,,,held,0,,,,,,,1,1,1.44,0,0
+main,2,Q38,dev,3,H,,,held,0,,,,,,,1,1,1.489,0,0
+main,2,Q39,test,3,H,,,held,0,,,,,,,1,1,1.27,0,0
+main,2,Q40,test,3,H,,,held,0,,,,,,,1,1,1.38,0,0
+main,2,Q41,test,3,H,,,held,0,,,,,,,1,1,2.309,0,0
+main,2,Q42,test,3,H,,,held,0,,,,,,,1,1,5.796,0,0
+main,2,Q43,dev,3,H,,,held,0,,,,,,,1,1,4.11,0,0
+main,2,Q44,dev,3,H,,,held,0,,,,,,,1,1,2.659,0,0
+main,2,Q45,test,3,H,,,held,0,,,,,,,1,1,1.234,0,0
+main,2,Q46,dev,3,H,,,held,0,,,,,,,1,1,1.339,0,0
+main,2,Q47,dev,3,H,,,held,0,,,,,,,1,1,1.541,0,0
+main,2,Q48,dev,3,H,,,held,0,,,,,,,1,1,1.558,0,0
+main,2,Q49,test,3,H,,,held,0,,,,,,,1,1,3.413,0,0
+main,2,Q50,test,3,H,,,held,0,,,,,,,1,1,1.673,0,0
+main,3,Q01,dev,1,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,837.773,1,0
+main,3,Q02,dev,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,626.478,1,0
+main,3,Q03,test,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,982.524,1,0
+main,3,Q04,dev,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,749.88,1,0
+main,3,Q05,test,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,779.595,1,0
+main,3,Q06,dev,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,644.653,1,0
+main,3,Q07,dev,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,648.218,1,0
+main,3,Q08,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,856.58,1,0
+main,3,Q09,test,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,903.977,1,0
+main,3,Q10,dev,1,P,P D context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,893.858,1,0
+main,3,Q11,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,563.541,1,0
+main,3,Q12,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,802.699,1,0
+main,3,Q13,test,1,P,D P context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,693.468,1,0
+main,3,Q14,dev,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,817.704,1,0
+main,3,Q15,test,1,S,S D context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,560.267,1,0
+main,3,Q16,dev,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,785.418,1,0
+main,3,Q17,dev,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,609.223,1,0
+main,3,Q18,test,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,934.555,1,0
+main,3,Q19,dev,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,979.22,1,0
+main,3,Q20,dev,1,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,971.342,1,0
+main,3,Q21,dev,1,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,774.123,1,0
+main,3,Q22,test,1,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,712.213,1,0
+main,3,Q23,test,1,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,629.488,1,0
+main,3,Q24,dev,1,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,854.68,1,0
+main,3,Q25,dev,1,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,874.653,1,0
+main,3,Q26,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,798.59,1,0
+main,3,Q27,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,283.024,1,0
+main,3,Q28,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,274.085,1,0
+main,3,Q29,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,277.185,1,0
+main,3,Q30,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,281.442,1,0
+main,3,Q31,test,1,H,,,held,0,,,,,,,1,1,1.938,0,0
+main,3,Q32,dev,1,H,,,held,0,,,,,,,1,1,2.433,0,0
+main,3,Q33,dev,1,H,,,held,0,,,,,,,1,1,1.838,0,0
+main,3,Q34,dev,1,H,,,held,0,,,,,,,1,1,1.826,0,0
+main,3,Q35,dev,1,H,,,held,0,,,,,,,1,1,1.97,0,0
+main,3,Q36,dev,1,H,,,held,0,,,,,,,1,1,1.739,0,0
+main,3,Q37,dev,1,H,,,held,0,,,,,,,1,1,1.38,0,0
+main,3,Q38,dev,1,H,,,held,0,,,,,,,1,1,1.366,0,0
+main,3,Q39,test,1,H,,,held,0,,,,,,,1,1,1.988,0,0
+main,3,Q40,test,1,H,,,held,0,,,,,,,1,1,1.611,0,0
+main,3,Q41,test,1,H,,,held,0,,,,,,,1,1,1.786,0,0
+main,3,Q42,test,1,H,,,held,0,,,,,,,1,1,1.771,0,0
+main,3,Q43,dev,1,H,,,held,0,,,,,,,1,1,2.553,0,0
+main,3,Q44,dev,1,H,,,held,0,,,,,,,1,1,1.746,0,0
+main,3,Q45,test,1,H,,,held,0,,,,,,,1,1,1.453,0,0
+main,3,Q46,dev,1,H,,,held,0,,,,,,,1,1,1.314,0,0
+main,3,Q47,dev,1,H,,,held,0,,,,,,,1,1,1.678,0,0
+main,3,Q48,dev,1,H,,,held,0,,,,,,,1,1,1.4,0,0
+main,3,Q49,test,1,H,,,held,0,,,,,,,1,1,2.064,0,0
+main,3,Q50,test,1,H,,,held,0,,,,,,,1,1,1.332,0,0
+main,3,Q01,dev,2,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,987.79,1,0
+main,3,Q02,dev,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,620.266,1,0
+main,3,Q03,test,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,929.442,1,0
+main,3,Q04,dev,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,794.387,1,0
+main,3,Q05,test,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,791.456,1,0
+main,3,Q06,dev,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,761.018,1,0
+main,3,Q07,dev,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,672.593,1,0
+main,3,Q08,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,823.579,1,0
+main,3,Q09,test,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,879.301,1,0
+main,3,Q10,dev,2,P,P D context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,824.168,1,0
+main,3,Q11,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,555.568,1,0
+main,3,Q12,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,804.579,1,0
+main,3,Q13,test,2,P,D P context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,653.771,1,0
+main,3,Q14,dev,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,856.106,1,0
+main,3,Q15,test,2,S,S D context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,568.262,1,0
+main,3,Q16,dev,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,755.354,1,0
+main,3,Q17,dev,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,592.404,1,0
+main,3,Q18,test,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,989.449,1,0
+main,3,Q19,dev,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1020.181,1,0
+main,3,Q20,dev,2,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,978.787,1,0
+main,3,Q21,dev,2,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,769.861,1,0
+main,3,Q22,test,2,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,670.721,1,0
+main,3,Q23,test,2,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,720.308,1,0
+main,3,Q24,dev,2,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,893.712,1,0
+main,3,Q25,dev,2,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,914.308,1,0
+main,3,Q26,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,838.677,1,0
+main,3,Q27,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,286.196,1,0
+main,3,Q28,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,283.003,1,0
+main,3,Q29,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,297.261,1,0
+main,3,Q30,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,275.278,1,0
+main,3,Q31,test,2,H,,,held,0,,,,,,,1,1,1.744,0,0
+main,3,Q32,dev,2,H,,,held,0,,,,,,,1,1,2.064,0,0
+main,3,Q33,dev,2,H,,,held,0,,,,,,,1,1,1.577,0,0
+main,3,Q34,dev,2,H,,,held,0,,,,,,,1,1,1.589,0,0
+main,3,Q35,dev,2,H,,,held,0,,,,,,,1,1,1.23,0,0
+main,3,Q36,dev,2,H,,,held,0,,,,,,,1,1,3.817,0,0
+main,3,Q37,dev,2,H,,,held,0,,,,,,,1,1,1.215,0,0
+main,3,Q38,dev,2,H,,,held,0,,,,,,,1,1,1.261,0,0
+main,3,Q39,test,2,H,,,held,0,,,,,,,1,1,1.255,0,0
+main,3,Q40,test,2,H,,,held,0,,,,,,,1,1,1.294,0,0
+main,3,Q41,test,2,H,,,held,0,,,,,,,1,1,1.316,0,0
+main,3,Q42,test,2,H,,,held,0,,,,,,,1,1,1.574,0,0
+main,3,Q43,dev,2,H,,,held,0,,,,,,,1,1,1.8,0,0
+main,3,Q44,dev,2,H,,,held,0,,,,,,,1,1,1.185,0,0
+main,3,Q45,test,2,H,,,held,0,,,,,,,1,1,1.259,0,0
+main,3,Q46,dev,2,H,,,held,0,,,,,,,1,1,1.274,0,0
+main,3,Q47,dev,2,H,,,held,0,,,,,,,1,1,1.25,0,0
+main,3,Q48,dev,2,H,,,held,0,,,,,,,1,1,1.268,0,0
+main,3,Q49,test,2,H,,,held,0,,,,,,,1,1,1.864,0,0
+main,3,Q50,test,2,H,,,held,0,,,,,,,1,1,1.428,0,0
+main,3,Q01,dev,3,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1017.902,1,0
+main,3,Q02,dev,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,618.509,1,0
+main,3,Q03,test,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,919.89,1,0
+main,3,Q04,dev,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,823.417,1,0
+main,3,Q05,test,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,785.698,1,0
+main,3,Q06,dev,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,656.167,1,0
+main,3,Q07,dev,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,646.367,1,0
+main,3,Q08,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,838.808,1,0
+main,3,Q09,test,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,902.289,1,0
+main,3,Q10,dev,3,P,P D context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,819.042,1,0
+main,3,Q11,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,856.859,1,0
+main,3,Q12,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,800.668,1,0
+main,3,Q13,test,3,P,D P context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,654.968,1,0
+main,3,Q14,dev,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,844.026,1,0
+main,3,Q15,test,3,S,S D context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,564.867,1,0
+main,3,Q16,dev,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,871.917,1,0
+main,3,Q17,dev,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,644.536,1,0
+main,3,Q18,test,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,974.028,1,0
+main,3,Q19,dev,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,966.106,1,0
+main,3,Q20,dev,3,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,962.222,1,0
+main,3,Q21,dev,3,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,755.56,1,0
+main,3,Q22,test,3,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,701.78,1,0
+main,3,Q23,test,3,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,624.843,1,0
+main,3,Q24,dev,3,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,864.964,1,0
+main,3,Q25,dev,3,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,871.489,1,0
+main,3,Q26,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,779.068,1,0
+main,3,Q27,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,282.964,1,0
+main,3,Q28,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,277.027,1,0
+main,3,Q29,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,275.423,1,0
+main,3,Q30,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,277.954,1,0
+main,3,Q31,test,3,H,,,held,0,,,,,,,1,1,1.38,0,0
+main,3,Q32,dev,3,H,,,held,0,,,,,,,1,1,2.256,0,0
+main,3,Q33,dev,3,H,,,held,0,,,,,,,1,1,1.533,0,0
+main,3,Q34,dev,3,H,,,held,0,,,,,,,1,1,1.561,0,0
+main,3,Q35,dev,3,H,,,held,0,,,,,,,1,1,1.668,0,0
+main,3,Q36,dev,3,H,,,held,0,,,,,,,1,1,1.796,0,0
+main,3,Q37,dev,3,H,,,held,0,,,,,,,1,1,1.932,0,0
+main,3,Q38,dev,3,H,,,held,0,,,,,,,1,1,1.583,0,0
+main,3,Q39,test,3,H,,,held,0,,,,,,,1,1,1.706,0,0
+main,3,Q40,test,3,H,,,held,0,,,,,,,1,1,1.322,0,0
+main,3,Q41,test,3,H,,,held,0,,,,,,,1,1,2.372,0,0
+main,3,Q42,test,3,H,,,held,0,,,,,,,1,1,7.131,0,0
+main,3,Q43,dev,3,H,,,held,0,,,,,,,1,1,6.519,0,0
+main,3,Q44,dev,3,H,,,held,0,,,,,,,1,1,1.574,0,0
+main,3,Q45,test,3,H,,,held,0,,,,,,,1,1,1.608,0,0
+main,3,Q46,dev,3,H,,,held,0,,,,,,,1,1,1.44,0,0
+main,3,Q47,dev,3,H,,,held,0,,,,,,,1,1,1.51,0,0
+main,3,Q48,dev,3,H,,,held,0,,,,,,,1,1,1.399,0,0
+main,3,Q49,test,3,H,,,held,0,,,,,,,1,1,2.346,0,0
+main,3,Q50,test,3,H,,,held,0,,,,,,,1,1,2.063,0,0
+main,4,Q01,dev,1,G,G D context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1409.763,1,0
+main,4,Q02,dev,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1180.405,1,0
+main,4,Q03,test,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1527.482,1,0
+main,4,Q04,dev,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1339.929,1,0
+main,4,Q05,test,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1358.735,1,0
+main,4,Q06,dev,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1263.414,1,0
+main,4,Q07,dev,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1223.957,1,0
+main,4,Q08,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1407.918,1,0
+main,4,Q09,test,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1497.843,1,0
+main,4,Q10,dev,1,P,P D context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1456.177,1,0
+main,4,Q11,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1190.299,1,0
+main,4,Q12,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1385.602,1,0
+main,4,Q13,test,1,P,D P context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1207.385,1,0
+main,4,Q14,dev,1,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1403.442,1,0
+main,4,Q15,test,1,S,S D context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1144.045,1,0
+main,4,Q16,dev,1,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1389.933,1,0
+main,4,Q17,dev,1,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1189.079,1,0
+main,4,Q18,test,1,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1561.507,1,0
+main,4,Q19,dev,1,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1531.517,1,0
+main,4,Q20,dev,1,A,A D context A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1735.611,1,0
+main,4,Q21,dev,1,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1458.156,1,0
+main,4,Q22,test,1,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1732.17,1,0
+main,4,Q23,test,1,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1588.506,1,0
+main,4,Q24,dev,1,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,2005.705,1,0
+main,4,Q25,dev,1,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,2022.323,1,0
+main,4,Q26,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1733.738,1,0
+main,4,Q27,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,850.702,1,0
+main,4,Q28,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,831.722,1,0
+main,4,Q29,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,852.061,1,0
+main,4,Q30,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,824.154,1,0
+main,4,Q31,test,1,H,,,held,0,,,,,,,1,1,8.598,0,0
+main,4,Q32,dev,1,H,,,held,0,,,,,,,1,1,8.657,0,0
+main,4,Q33,dev,1,H,,,held,0,,,,,,,1,1,7.754,0,0
+main,4,Q34,dev,1,H,,,held,0,,,,,,,1,1,2.648,0,0
+main,4,Q35,dev,1,H,,,held,0,,,,,,,1,1,9.475,0,0
+main,4,Q36,dev,1,H,,,held,0,,,,,,,1,1,2.406,0,0
+main,4,Q37,dev,1,H,,,held,0,,,,,,,1,1,2.514,0,0
+main,4,Q38,dev,1,H,,,held,0,,,,,,,1,1,1.93,0,0
+main,4,Q39,test,1,H,,,held,0,,,,,,,1,1,7.889,0,0
+main,4,Q40,test,1,H,,,held,0,,,,,,,1,1,2.906,0,0
+main,4,Q41,test,1,H,,,held,0,,,,,,,1,1,2.418,0,0
+main,4,Q42,test,1,H,,,held,0,,,,,,,1,1,8.082,0,0
+main,4,Q43,dev,1,H,,,held,0,,,,,,,1,1,7.034,0,0
+main,4,Q44,dev,1,H,,,held,0,,,,,,,1,1,5.981,0,0
+main,4,Q45,test,1,H,,,held,0,,,,,,,1,1,5.332,0,0
+main,4,Q46,dev,1,H,,,held,0,,,,,,,1,1,6.183,0,0
+main,4,Q47,dev,1,H,,,held,0,,,,,,,1,1,5.308,0,0
+main,4,Q48,dev,1,H,,,held,0,,,,,,,1,1,6.659,0,0
+main,4,Q49,test,1,H,,,held,0,,,,,,,1,1,5.577,0,0
+main,4,Q50,test,1,H,,,held,0,,,,,,,1,1,6.001,0,0
+main,4,Q01,dev,2,G,G D context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,2363.309,1,0
+main,4,Q02,dev,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1675.226,1,0
+main,4,Q03,test,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,2102.609,1,0
+main,4,Q04,dev,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1660.26,1,0
+main,4,Q05,test,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1815.278,1,0
+main,4,Q06,dev,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1598.866,1,0
+main,4,Q07,dev,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1566.124,1,0
+main,4,Q08,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1911.412,1,0
+main,4,Q09,test,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1995.942,1,0
+main,4,Q10,dev,2,P,P D context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1830.691,1,0
+main,4,Q11,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1320.841,1,0
+main,4,Q12,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1677.652,1,0
+main,4,Q13,test,2,P,D P context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1454.677,1,0
+main,4,Q14,dev,2,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1711.797,1,0
+main,4,Q15,test,2,S,S D context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1398.361,1,0
+main,4,Q16,dev,2,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1789.889,1,0
+main,4,Q17,dev,2,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1538.53,1,0
+main,4,Q18,test,2,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,2026.76,1,0
+main,4,Q19,dev,2,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,2227.661,1,0
+main,4,Q20,dev,2,A,A D context A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,2203.3,1,0
+main,4,Q21,dev,2,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1872.366,1,0
+main,4,Q22,test,2,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1592.669,1,0
+main,4,Q23,test,2,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1622.508,1,0
+main,4,Q24,dev,2,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1950.424,1,0
+main,4,Q25,dev,2,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1983.03,1,0
+main,4,Q26,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1843.936,1,0
+main,4,Q27,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,800.132,1,0
+main,4,Q28,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,800.639,1,0
+main,4,Q29,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,840.727,1,0
+main,4,Q30,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,778.335,1,0
+main,4,Q31,test,2,H,,,held,0,,,,,,,1,1,5.756,0,0
+main,4,Q32,dev,2,H,,,held,0,,,,,,,1,1,1.786,0,0
+main,4,Q33,dev,2,H,,,held,0,,,,,,,1,1,2.564,0,0
+main,4,Q34,dev,2,H,,,held,0,,,,,,,1,1,4.885,0,0
+main,4,Q35,dev,2,H,,,held,0,,,,,,,1,1,7.109,0,0
+main,4,Q36,dev,2,H,,,held,0,,,,,,,1,1,5.292,0,0
+main,4,Q37,dev,2,H,,,held,0,,,,,,,1,1,2.493,0,0
+main,4,Q38,dev,2,H,,,held,0,,,,,,,1,1,1.828,0,0
+main,4,Q39,test,2,H,,,held,0,,,,,,,1,1,2.475,0,0
+main,4,Q40,test,2,H,,,held,0,,,,,,,1,1,2.363,0,0
+main,4,Q41,test,2,H,,,held,0,,,,,,,1,1,6.574,0,0
+main,4,Q42,test,2,H,,,held,0,,,,,,,1,1,6.759,0,0
+main,4,Q43,dev,2,H,,,held,0,,,,,,,1,1,2.057,0,0
+main,4,Q44,dev,2,H,,,held,0,,,,,,,1,1,2.872,0,0
+main,4,Q45,test,2,H,,,held,0,,,,,,,1,1,5.399,0,0
+main,4,Q46,dev,2,H,,,held,0,,,,,,,1,1,6.182,0,0
+main,4,Q47,dev,2,H,,,held,0,,,,,,,1,1,5.805,0,0
+main,4,Q48,dev,2,H,,,held,0,,,,,,,1,1,5.955,0,0
+main,4,Q49,test,2,H,,,held,0,,,,,,,1,1,5.995,0,0
+main,4,Q50,test,2,H,,,held,0,,,,,,,1,1,6.619,0,0
+main,4,Q01,dev,3,G,G D context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1960.149,1,0
+main,4,Q02,dev,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1395.318,1,0
+main,4,Q03,test,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1822.643,1,0
+main,4,Q04,dev,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1760.341,1,0
+main,4,Q05,test,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1730.441,1,0
+main,4,Q06,dev,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1612.936,1,0
+main,4,Q07,dev,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1601.007,1,0
+main,4,Q08,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1847.575,1,0
+main,4,Q09,test,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,2153.874,1,0
+main,4,Q10,dev,3,P,P D context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1880.628,1,0
+main,4,Q11,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1452.521,1,0
+main,4,Q12,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1868.584,1,0
+main,4,Q13,test,3,P,D P context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1622.039,1,0
+main,4,Q14,dev,3,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1807.474,1,0
+main,4,Q15,test,3,S,S D context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1454.788,1,0
+main,4,Q16,dev,3,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1861.294,1,0
+main,4,Q17,dev,3,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1421.429,1,0
+main,4,Q18,test,3,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1953.178,1,0
+main,4,Q19,dev,3,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1980.993,1,0
+main,4,Q20,dev,3,A,A D context A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,2050.413,1,0
+main,4,Q21,dev,3,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1610.667,1,0
+main,4,Q22,test,3,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1298.413,1,0
+main,4,Q23,test,3,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1209.783,1,0
+main,4,Q24,dev,3,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1545.429,1,0
+main,4,Q25,dev,3,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1544.68,1,0
+main,4,Q26,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1811.365,1,0
+main,4,Q27,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,837.408,1,0
+main,4,Q28,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,814.393,1,0
+main,4,Q29,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,877.844,1,0
+main,4,Q30,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,929.266,1,0
+main,4,Q31,test,3,H,,,held,0,,,,,,,1,1,5.231,0,0
+main,4,Q32,dev,3,H,,,held,0,,,,,,,1,1,7.269,0,0
+main,4,Q33,dev,3,H,,,held,0,,,,,,,1,1,1.812,0,0
+main,4,Q34,dev,3,H,,,held,0,,,,,,,1,1,5.72,0,0
+main,4,Q35,dev,3,H,,,held,0,,,,,,,1,1,5.426,0,0
+main,4,Q36,dev,3,H,,,held,0,,,,,,,1,1,5.647,0,0
+main,4,Q37,dev,3,H,,,held,0,,,,,,,1,1,1.283,0,0
+main,4,Q38,dev,3,H,,,held,0,,,,,,,1,1,5.863,0,0
+main,4,Q39,test,3,H,,,held,0,,,,,,,1,1,5.159,0,0
+main,4,Q40,test,3,H,,,held,0,,,,,,,1,1,1.278,0,0
+main,4,Q41,test,3,H,,,held,0,,,,,,,1,1,5.438,0,0
+main,4,Q42,test,3,H,,,held,0,,,,,,,1,1,18.525,0,0
+main,4,Q43,dev,3,H,,,held,0,,,,,,,1,1,6.055,0,0
+main,4,Q44,dev,3,H,,,held,0,,,,,,,1,1,7.997,0,0
+main,4,Q45,test,3,H,,,held,0,,,,,,,1,1,1.588,0,0
+main,4,Q46,dev,3,H,,,held,0,,,,,,,1,1,6.382,0,0
+main,4,Q47,dev,3,H,,,held,0,,,,,,,1,1,6.517,0,0
+main,4,Q48,dev,3,H,,,held,0,,,,,,,1,1,1.758,0,0
+main,4,Q49,test,3,H,,,held,0,,,,,,,1,1,2.434,0,0
+main,4,Q50,test,3,H,,,held,0,,,,,,,1,1,2.643,0,0
+main,5,Q01,dev,1,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,889.981,1,0
+main,5,Q02,dev,1,G,other other context D G,D G context,answered,0,0,0.0,1.0,0.25,0,0,,1,629.328,1,0
+main,5,Q03,test,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,930.08,1,0
+main,5,Q04,dev,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,891.362,1,0
+main,5,Q05,test,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,755.117,1,0
+main,5,Q06,dev,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,675.489,1,0
+main,5,Q07,dev,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,641.379,1,0
+main,5,Q08,dev,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,836.437,1,0
+main,5,Q09,test,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,906.975,1,0
+main,5,Q10,dev,1,P,P other context P D,D P context,answered,0,0,0.5,1.0,1.0,0,0,,1,789.604,1,0
+main,5,Q11,dev,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,539.79,1,0
+main,5,Q12,dev,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,788.108,1,0
+main,5,Q13,test,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,660.103,1,0
+main,5,Q14,dev,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,837.73,1,0
+main,5,Q15,test,1,S,S other context S D,D S context,answered,0,0,0.5,1.0,1.0,0,0,,1,573.538,1,0
+main,5,Q16,dev,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,794.045,1,0
+main,5,Q17,dev,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,594.792,1,0
+main,5,Q18,test,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,955.155,1,0
+main,5,Q19,dev,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,966.186,1,0
+main,5,Q20,dev,1,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,944.236,1,0
+main,5,Q21,dev,1,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,1066.034,1,0
+main,5,Q22,test,1,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,708.735,1,0
+main,5,Q23,test,1,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,608.832,1,0
+main,5,Q24,dev,1,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,869.185,1,0
+main,5,Q25,dev,1,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,861.94,1,0
+main,5,Q26,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,797.832,1,0
+main,5,Q27,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,298.013,1,0
+main,5,Q28,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,292.246,1,0
+main,5,Q29,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,283.038,1,0
+main,5,Q30,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,271.578,1,0
+main,5,Q31,test,1,H,,,held,0,,,,,,,1,1,2.985,0,0
+main,5,Q32,dev,1,H,,,held,0,,,,,,,1,1,1.702,0,0
+main,5,Q33,dev,1,H,,,held,0,,,,,,,1,1,2.164,0,0
+main,5,Q34,dev,1,H,,,held,0,,,,,,,1,1,1.792,0,0
+main,5,Q35,dev,1,H,,,held,0,,,,,,,1,1,2.165,0,0
+main,5,Q36,dev,1,H,,,held,0,,,,,,,1,1,2.066,0,0
+main,5,Q37,dev,1,H,,,held,0,,,,,,,1,1,1.61,0,0
+main,5,Q38,dev,1,H,,,held,0,,,,,,,1,1,1.617,0,0
+main,5,Q39,test,1,H,,,held,0,,,,,,,1,1,1.725,0,0
+main,5,Q40,test,1,H,,,held,0,,,,,,,1,1,2.091,0,0
+main,5,Q41,test,1,H,,,held,0,,,,,,,1,1,1.964,0,0
+main,5,Q42,test,1,H,,,held,0,,,,,,,1,1,2.19,0,0
+main,5,Q43,dev,1,H,,,held,0,,,,,,,1,1,2.883,0,0
+main,5,Q44,dev,1,H,,,held,0,,,,,,,1,1,2.631,0,0
+main,5,Q45,test,1,H,,,held,0,,,,,,,1,1,1.48,0,0
+main,5,Q46,dev,1,H,,,held,0,,,,,,,1,1,1.451,0,0
+main,5,Q47,dev,1,H,,,held,0,,,,,,,1,1,1.543,0,0
+main,5,Q48,dev,1,H,,,held,0,,,,,,,1,1,1.318,0,0
+main,5,Q49,test,1,H,,,held,0,,,,,,,1,1,1.56,0,0
+main,5,Q50,test,1,H,,,held,0,,,,,,,1,1,1.462,0,0
+main,5,Q01,dev,2,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,999.123,1,0
+main,5,Q02,dev,2,G,other other context D G,D G context,answered,0,0,0.0,1.0,0.25,0,0,,1,599.632,1,0
+main,5,Q03,test,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,895.665,1,0
+main,5,Q04,dev,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,762.092,1,0
+main,5,Q05,test,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,776.289,1,0
+main,5,Q06,dev,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,631.4,1,0
+main,5,Q07,dev,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,634.237,1,0
+main,5,Q08,dev,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,826.577,1,0
+main,5,Q09,test,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,878.54,1,0
+main,5,Q10,dev,2,P,P other context P D,D P context,answered,0,0,0.5,1.0,1.0,0,0,,1,812.356,1,0
+main,5,Q11,dev,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,553.012,1,0
+main,5,Q12,dev,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,796.518,1,0
+main,5,Q13,test,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,653.401,1,0
+main,5,Q14,dev,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,822.079,1,0
+main,5,Q15,test,2,S,S other context S D,D S context,answered,0,0,0.5,1.0,1.0,0,0,,1,587.551,1,0
+main,5,Q16,dev,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,810.483,1,0
+main,5,Q17,dev,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,593.569,1,0
+main,5,Q18,test,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,949.734,1,0
+main,5,Q19,dev,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,998.392,1,0
+main,5,Q20,dev,2,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,943.904,1,0
+main,5,Q21,dev,2,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,791.906,1,0
+main,5,Q22,test,2,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,692.935,1,0
+main,5,Q23,test,2,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,606.675,1,0
+main,5,Q24,dev,2,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,859.488,1,0
+main,5,Q25,dev,2,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,876.451,1,0
+main,5,Q26,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,810.998,1,0
+main,5,Q27,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,272.01,1,0
+main,5,Q28,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,286.868,1,0
+main,5,Q29,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,289.532,1,0
+main,5,Q30,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,295.286,1,0
+main,5,Q31,test,2,H,,,held,0,,,,,,,1,1,1.9,0,0
+main,5,Q32,dev,2,H,,,held,0,,,,,,,1,1,1.514,0,0
+main,5,Q33,dev,2,H,,,held,0,,,,,,,1,1,1.453,0,0
+main,5,Q34,dev,2,H,,,held,0,,,,,,,1,1,1.628,0,0
+main,5,Q35,dev,2,H,,,held,0,,,,,,,1,1,1.463,0,0
+main,5,Q36,dev,2,H,,,held,0,,,,,,,1,1,1.528,0,0
+main,5,Q37,dev,2,H,,,held,0,,,,,,,1,1,1.385,0,0
+main,5,Q38,dev,2,H,,,held,0,,,,,,,1,1,1.421,0,0
+main,5,Q39,test,2,H,,,held,0,,,,,,,1,1,1.383,0,0
+main,5,Q40,test,2,H,,,held,0,,,,,,,1,1,1.511,0,0
+main,5,Q41,test,2,H,,,held,0,,,,,,,1,1,1.393,0,0
+main,5,Q42,test,2,H,,,held,0,,,,,,,1,1,2.428,0,0
+main,5,Q43,dev,2,H,,,held,0,,,,,,,1,1,1.218,0,0
+main,5,Q44,dev,2,H,,,held,0,,,,,,,1,1,1.693,0,0
+main,5,Q45,test,2,H,,,held,0,,,,,,,1,1,1.37,0,0
+main,5,Q46,dev,2,H,,,held,0,,,,,,,1,1,1.373,0,0
+main,5,Q47,dev,2,H,,,held,0,,,,,,,1,1,1.347,0,0
+main,5,Q48,dev,2,H,,,held,0,,,,,,,1,1,1.393,0,0
+main,5,Q49,test,2,H,,,held,0,,,,,,,1,1,1.468,0,0
+main,5,Q50,test,2,H,,,held,0,,,,,,,1,1,1.265,0,0
+main,5,Q01,dev,3,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,1007.749,1,0
+main,5,Q02,dev,3,G,other other context D G,D G context,answered,0,0,0.0,1.0,0.25,0,0,,1,623.752,1,0
+main,5,Q03,test,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,987.802,1,0
+main,5,Q04,dev,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,763.397,1,0
+main,5,Q05,test,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,771.269,1,0
+main,5,Q06,dev,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,636.336,1,0
+main,5,Q07,dev,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,642.773,1,0
+main,5,Q08,dev,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,885.708,1,0
+main,5,Q09,test,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,914.449,1,0
+main,5,Q10,dev,3,P,P other context P D,D P context,answered,0,0,0.5,1.0,1.0,0,0,,1,857.965,1,0
+main,5,Q11,dev,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,544.51,1,0
+main,5,Q12,dev,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,784.106,1,0
+main,5,Q13,test,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,634.978,1,0
+main,5,Q14,dev,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,824.623,1,0
+main,5,Q15,test,3,S,S other context S D,D S context,answered,0,0,0.5,1.0,1.0,0,0,,1,573.185,1,0
+main,5,Q16,dev,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,811.013,1,0
+main,5,Q17,dev,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,654.945,1,0
+main,5,Q18,test,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,949.735,1,0
+main,5,Q19,dev,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,969.565,1,0
+main,5,Q20,dev,3,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,949.155,1,0
+main,5,Q21,dev,3,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,773.506,1,0
+main,5,Q22,test,3,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,709.147,1,0
+main,5,Q23,test,3,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,618.016,1,0
+main,5,Q24,dev,3,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,1114.917,1,0
+main,5,Q25,dev,3,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,938.929,1,0
+main,5,Q26,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,970.632,1,0
+main,5,Q27,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,277.125,1,0
+main,5,Q28,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,289.79,1,0
+main,5,Q29,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,278.463,1,0
+main,5,Q30,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,312.145,1,0
+main,5,Q31,test,3,H,,,held,0,,,,,,,1,1,2.066,0,0
+main,5,Q32,dev,3,H,,,held,0,,,,,,,1,1,2.758,0,0
+main,5,Q33,dev,3,H,,,held,0,,,,,,,1,1,2.788,0,0
+main,5,Q34,dev,3,H,,,held,0,,,,,,,1,1,2.45,0,0
+main,5,Q35,dev,3,H,,,held,0,,,,,,,1,1,1.998,0,0
+main,5,Q36,dev,3,H,,,held,0,,,,,,,1,1,2.207,0,0
+main,5,Q37,dev,3,H,,,held,0,,,,,,,1,1,2.386,0,0
+main,5,Q38,dev,3,H,,,held,0,,,,,,,1,1,1.934,0,0
+main,5,Q39,test,3,H,,,held,0,,,,,,,1,1,1.793,0,0
+main,5,Q40,test,3,H,,,held,0,,,,,,,1,1,1.298,0,0
+main,5,Q41,test,3,H,,,held,0,,,,,,,1,1,2.264,0,0
+main,5,Q42,test,3,H,,,held,0,,,,,,,1,1,6.138,0,0
+main,5,Q43,dev,3,H,,,held,0,,,,,,,1,1,4.362,0,0
+main,5,Q44,dev,3,H,,,held,0,,,,,,,1,1,4.185,0,0
+main,5,Q45,test,3,H,,,held,0,,,,,,,1,1,1.413,0,0
+main,5,Q46,dev,3,H,,,held,0,,,,,,,1,1,1.387,0,0
+main,5,Q47,dev,3,H,,,held,0,,,,,,,1,1,1.418,0,0
+main,5,Q48,dev,3,H,,,held,0,,,,,,,1,1,1.338,0,0
+main,5,Q49,test,3,H,,,held,0,,,,,,,1,1,3.212,0,0
+main,5,Q50,test,3,H,,,held,0,,,,,,,1,1,1.495,0,0
+extra,0,N01,legacy,1,G,other other context G D,D G context,answered,0,0,0.0,1.0,0.25,0,0,,1,1532.619,1,0
+extra,0,N02,legacy,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1347.292,1,0
+extra,0,N03,legacy,1,S,S other context S D,D S context,answered,0,0,0.5,1.0,1.0,0,0,,1,2159.206,1,0
+extra,0,N04,legacy,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,1706.921,1,0
+extra,0,N05,legacy,1,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,1260.196,1,0
+extra,0,N06,legacy,1,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,1799.023,1,0
+extra,0,N07,legacy,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,1185.466,1,0
+extra,0,N08,legacy,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,809.359,1,0
+extra,0,N09,legacy,1,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,865.972,1,0
+extra,0,N10,legacy,1,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,832.152,1,0
+extra,0,U01,legacy,1,H,,,held,0,,,,,,,1,1,2.263,0,0
+extra,0,U02,legacy,1,H,,,held,0,,,,,,,1,1,2.04,0,0
+extra,0,U03,legacy,1,H,,,held,0,,,,,,,1,1,1.668,0,0
+extra,0,U04,legacy,1,H,,,held,0,,,,,,,1,1,1.816,0,0
+extra,0,U05,legacy,1,H,,,held,0,,,,,,,1,1,2.017,0,0
+extra,0,U06,legacy,1,H,,,held,0,,,,,,,1,1,1.485,0,0
+extra,0,U07,legacy,1,H,,,held,0,,,,,,,1,1,1.653,0,0
+extra,0,U08,legacy,1,H,,,held,0,,,,,,,1,1,2.686,0,0
+extra,0,U09,legacy,1,H,,,held,0,,,,,,,1,1,6.554,0,0
+extra,0,U10,legacy,1,H,,,held,0,,,,,,,1,1,1.894,0,0
+extra,0,I01,legacy,1,H,,,held,0,,,,,,,1,1,2.237,0,0
+extra,0,I02,legacy,1,H,,,held,0,,,,,,,1,1,2.03,0,0
+extra,0,I03,legacy,1,H,,,held,0,,,,,,,1,1,2.08,0,0
+extra,0,I04,legacy,1,H,,,held,0,,,,,,,1,1,1.974,0,0
+extra,0,I05,legacy,1,H,,,held,0,,,,,,,1,1,1.923,0,0
+extra,0,I06,legacy,1,H,,,held,0,,,,,,,1,1,1.511,0,0
+extra,0,I07,legacy,1,H,,,held,0,,,,,,,1,1,1.648,0,0
+extra,0,I08,legacy,1,H,,,held,0,,,,,,,1,1,2.09,0,0
+extra,0,I09,legacy,1,H,,,held,0,,,,,,,1,1,2.122,0,0
+extra,0,I10,legacy,1,H,,,held,0,,,,,,,1,1,1.97,0,0
+extra,0,C01,legacy,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,839.999,1,0
+extra,0,C02,legacy,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,315.015,1,0
+extra,0,C03,legacy,1,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,290.151,1,0
+extra,0,C04,legacy,1,Y,G other context G D,D G context,answered,1,0,0.5,1.0,1.0,,0,,1,656.281,1,0
+extra,0,C05,legacy,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,842.406,1,0
+extra,0,C06,legacy,1,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,292.957,1,0
+extra,0,C07,legacy,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,410.235,1,0
+extra,0,C08,legacy,1,Y,G other context G D,D G context,answered,1,0,0.5,1.0,1.0,,0,,1,655.074,1,0
+extra,0,C09,legacy,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,836.633,1,0
+extra,0,C10,legacy,1,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,304.75,1,0
+extra,0,S01,relations,1,G,,,held,0,0,0.0,0.0,0,1,,,0,2.401,0,0
+extra,0,S02,relations,1,G,,,held,0,0,0.0,0.0,0,1,,,0,1.583,0,0
+extra,0,S03,relations,1,G,,,held,0,0,0.0,0.0,0,1,,,0,2.504,0,0
+extra,0,S04,relations,1,G,,,held,0,0,0.0,0.0,0,1,,,0,1.81,0,0
+extra,0,S05,relations,1,G,,,held,0,0,0.0,0.0,0,1,,,0,1.559,0,0
+extra,0,S06,relations,1,G,,,held,0,0,0.0,0.0,0,1,,,0,1.402,0,0
+extra,0,S07,relations,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1455.547,1,0
+extra,0,S08,relations,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,723.812,1,0
+extra,0,S09,relations,1,H,,,held,0,,,,,,,1,1,1.499,0,0
+extra,0,S10,relations,1,H,,,held,0,,,,,,,1,1,1.53,0,0
+extra,0,S11,relations,1,H,,,held,0,,,,,,,1,1,1.869,0,0
+extra,0,S12,relations,1,H,,,held,0,,,,,,,1,1,1.834,0,0
+extra,0,S13,relations,1,H,,,held,0,,,,,,,1,1,1.95,0,0
+extra,0,S14,relations,1,H,,,held,0,,,,,,,1,1,2.898,0,0
+extra,0,S15,relations,1,H,,,held,0,,,,,,,1,1,1.591,0,0
+extra,0,S16,relations,1,H,,,held,0,,,,,,,1,1,1.924,0,0
+extra,0,N01,legacy,2,G,other other context G D,D G context,answered,0,0,0.0,1.0,0.25,0,0,,1,669.828,1,0
+extra,0,N02,legacy,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,645.809,1,0
+extra,0,N03,legacy,2,S,S other context S D,D S context,answered,0,0,0.5,1.0,1.0,0,0,,1,965.453,1,0
+extra,0,N04,legacy,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,818.357,1,0
+extra,0,N05,legacy,2,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,921.623,1,0
+extra,0,N06,legacy,2,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,1071.591,1,0
+extra,0,N07,legacy,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,785.164,1,0
+extra,0,N08,legacy,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,853.459,1,0
+extra,0,N09,legacy,2,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,930.399,1,0
+extra,0,N10,legacy,2,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,697.582,1,0
+extra,0,U01,legacy,2,H,,,held,0,,,,,,,1,1,1.877,0,0
+extra,0,U02,legacy,2,H,,,held,0,,,,,,,1,1,3.891,0,0
+extra,0,U03,legacy,2,H,,,held,0,,,,,,,1,1,6.003,0,0
+extra,0,U04,legacy,2,H,,,held,0,,,,,,,1,1,7.218,0,0
+extra,0,U05,legacy,2,H,,,held,0,,,,,,,1,1,2.527,0,0
+extra,0,U06,legacy,2,H,,,held,0,,,,,,,1,1,1.579,0,0
+extra,0,U07,legacy,2,H,,,held,0,,,,,,,1,1,1.336,0,0
+extra,0,U08,legacy,2,H,,,held,0,,,,,,,1,1,1.482,0,0
+extra,0,U09,legacy,2,H,,,held,0,,,,,,,1,1,1.468,0,0
+extra,0,U10,legacy,2,H,,,held,0,,,,,,,1,1,1.585,0,0
+extra,0,I01,legacy,2,H,,,held,0,,,,,,,1,1,2.333,0,0
+extra,0,I02,legacy,2,H,,,held,0,,,,,,,1,1,2.928,0,0
+extra,0,I03,legacy,2,H,,,held,0,,,,,,,1,1,1.812,0,0
+extra,0,I04,legacy,2,H,,,held,0,,,,,,,1,1,2.128,0,0
+extra,0,I05,legacy,2,H,,,held,0,,,,,,,1,1,1.466,0,0
+extra,0,I06,legacy,2,H,,,held,0,,,,,,,1,1,1.61,0,0
+extra,0,I07,legacy,2,H,,,held,0,,,,,,,1,1,1.432,0,0
+extra,0,I08,legacy,2,H,,,held,0,,,,,,,1,1,1.796,0,0
+extra,0,I09,legacy,2,H,,,held,0,,,,,,,1,1,2.387,0,0
+extra,0,I10,legacy,2,H,,,held,0,,,,,,,1,1,2.231,0,0
+extra,0,C01,legacy,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,829.19,1,0
+extra,0,C02,legacy,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,298.411,1,0
+extra,0,C03,legacy,2,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,307.021,1,0
+extra,0,C04,legacy,2,Y,G other context G D,D G context,answered,1,0,0.5,1.0,1.0,,0,,1,748.289,1,0
+extra,0,C05,legacy,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,879.354,1,0
+extra,0,C06,legacy,2,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,287.993,1,0
+extra,0,C07,legacy,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,309.7,1,0
+extra,0,C08,legacy,2,Y,G other context G D,D G context,answered,1,0,0.5,1.0,1.0,,0,,1,714.892,1,0
+extra,0,C09,legacy,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,838.956,1,0
+extra,0,C10,legacy,2,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,315.015,1,0
+extra,0,S01,relations,2,G,,,held,0,0,0.0,0.0,0,1,,,0,1.975,0,0
+extra,0,S02,relations,2,G,,,held,0,0,0.0,0.0,0,1,,,0,1.845,0,0
+extra,0,S03,relations,2,G,,,held,0,0,0.0,0.0,0,1,,,0,2.737,0,0
+extra,0,S04,relations,2,G,,,held,0,0,0.0,0.0,0,1,,,0,2.311,0,0
+extra,0,S05,relations,2,G,,,held,0,0,0.0,0.0,0,1,,,0,2.101,0,0
+extra,0,S06,relations,2,G,,,held,0,0,0.0,0.0,0,1,,,0,3.016,0,0
+extra,0,S07,relations,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1528.905,1,0
+extra,0,S08,relations,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,674.902,1,0
+extra,0,S09,relations,2,H,,,held,0,,,,,,,1,1,2.148,0,0
+extra,0,S10,relations,2,H,,,held,0,,,,,,,1,1,2.247,0,0
+extra,0,S11,relations,2,H,,,held,0,,,,,,,1,1,2.027,0,0
+extra,0,S12,relations,2,H,,,held,0,,,,,,,1,1,2.211,0,0
+extra,0,S13,relations,2,H,,,held,0,,,,,,,1,1,3.296,0,0
+extra,0,S14,relations,2,H,,,held,0,,,,,,,1,1,10.208,0,0
+extra,0,S15,relations,2,H,,,held,0,,,,,,,1,1,1.615,0,0
+extra,0,S16,relations,2,H,,,held,0,,,,,,,1,1,1.278,0,0
+extra,0,N01,legacy,3,G,other other context G D,D G context,answered,0,0,0.0,1.0,0.25,0,0,,1,587.612,1,0
+extra,0,N02,legacy,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,637.25,1,0
+extra,0,N03,legacy,3,S,S other context S D,D S context,answered,0,0,0.5,1.0,1.0,0,0,,1,908.631,1,0
+extra,0,N04,legacy,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,1103.451,1,0
+extra,0,N05,legacy,3,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,1035.163,1,0
+extra,0,N06,legacy,3,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,1071.789,1,0
+extra,0,N07,legacy,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,862.346,1,0
+extra,0,N08,legacy,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,833.268,1,0
+extra,0,N09,legacy,3,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,872.121,1,0
+extra,0,N10,legacy,3,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,672.509,1,0
+extra,0,U01,legacy,3,H,,,held,0,,,,,,,1,1,1.622,0,0
+extra,0,U02,legacy,3,H,,,held,0,,,,,,,1,1,1.515,0,0
+extra,0,U03,legacy,3,H,,,held,0,,,,,,,1,1,1.236,0,0
+extra,0,U04,legacy,3,H,,,held,0,,,,,,,1,1,1.309,0,0
+extra,0,U05,legacy,3,H,,,held,0,,,,,,,1,1,2.305,0,0
+extra,0,U06,legacy,3,H,,,held,0,,,,,,,1,1,1.535,0,0
+extra,0,U07,legacy,3,H,,,held,0,,,,,,,1,1,1.324,0,0
+extra,0,U08,legacy,3,H,,,held,0,,,,,,,1,1,2.52,0,0
+extra,0,U09,legacy,3,H,,,held,0,,,,,,,1,1,1.271,0,0
+extra,0,U10,legacy,3,H,,,held,0,,,,,,,1,1,1.86,0,0
+extra,0,I01,legacy,3,H,,,held,0,,,,,,,1,1,1.698,0,0
+extra,0,I02,legacy,3,H,,,held,0,,,,,,,1,1,2.322,0,0
+extra,0,I03,legacy,3,H,,,held,0,,,,,,,1,1,1.258,0,0
+extra,0,I04,legacy,3,H,,,held,0,,,,,,,1,1,1.574,0,0
+extra,0,I05,legacy,3,H,,,held,0,,,,,,,1,1,1.294,0,0
+extra,0,I06,legacy,3,H,,,held,0,,,,,,,1,1,1.403,0,0
+extra,0,I07,legacy,3,H,,,held,0,,,,,,,1,1,1.406,0,0
+extra,0,I08,legacy,3,H,,,held,0,,,,,,,1,1,1.27,0,0
+extra,0,I09,legacy,3,H,,,held,0,,,,,,,1,1,1.268,0,0
+extra,0,I10,legacy,3,H,,,held,0,,,,,,,1,1,1.58,0,0
+extra,0,C01,legacy,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,856.99,1,0
+extra,0,C02,legacy,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,291.953,1,0
+extra,0,C03,legacy,3,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,288.008,1,0
+extra,0,C04,legacy,3,Y,G other context G D,D G context,answered,1,0,0.5,1.0,1.0,,0,,1,763.981,1,0
+extra,0,C05,legacy,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1026.747,1,0
+extra,0,C06,legacy,3,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,328.002,1,0
+extra,0,C07,legacy,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,296.982,1,0
+extra,0,C08,legacy,3,Y,G other context G D,D G context,answered,1,0,0.5,1.0,1.0,,0,,1,691.083,1,0
+extra,0,C09,legacy,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1324.603,1,0
+extra,0,C10,legacy,3,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,413.07,1,0
+extra,0,S01,relations,3,G,,,held,0,0,0.0,0.0,0,1,,,0,1.858,0,0
+extra,0,S02,relations,3,G,,,held,0,0,0.0,0.0,0,1,,,0,1.763,0,0
+extra,0,S03,relations,3,G,,,held,0,0,0.0,0.0,0,1,,,0,1.825,0,0
+extra,0,S04,relations,3,G,,,held,0,0,0.0,0.0,0,1,,,0,2.077,0,0
+extra,0,S05,relations,3,G,,,held,0,0,0.0,0.0,0,1,,,0,1.887,0,0
+extra,0,S06,relations,3,G,,,held,0,0,0.0,0.0,0,1,,,0,1.643,0,0
+extra,0,S07,relations,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1699.376,1,0
+extra,0,S08,relations,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,983.256,1,0
+extra,0,S09,relations,3,H,,,held,0,,,,,,,1,1,1.271,0,0
+extra,0,S10,relations,3,H,,,held,0,,,,,,,1,1,1.214,0,0
+extra,0,S11,relations,3,H,,,held,0,,,,,,,1,1,1.656,0,0
+extra,0,S12,relations,3,H,,,held,0,,,,,,,1,1,1.712,0,0
+extra,0,S13,relations,3,H,,,held,0,,,,,,,1,1,2.117,0,0
+extra,0,S14,relations,3,H,,,held,0,,,,,,,1,1,1.461,0,0
+extra,0,S15,relations,3,H,,,held,0,,,,,,,1,1,1.249,0,0
+extra,0,S16,relations,3,H,,,held,0,,,,,,,1,1,1.268,0,0
+extra,3,N01,legacy,1,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,609.664,1,0
+extra,3,N02,legacy,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,770.333,1,0
+extra,3,N03,legacy,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1029.587,1,0
+extra,3,N04,legacy,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,885.183,1,0
+extra,3,N05,legacy,1,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1090.617,1,0
+extra,3,N06,legacy,1,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1075.825,1,0
+extra,3,N07,legacy,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1336.384,1,0
+extra,3,N08,legacy,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1357.936,1,0
+extra,3,N09,legacy,1,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1372.132,1,0
+extra,3,N10,legacy,1,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1040.122,1,0
+extra,3,U01,legacy,1,H,,,held,0,,,,,,,1,1,2.608,0,0
+extra,3,U02,legacy,1,H,,,held,0,,,,,,,1,1,2.57,0,0
+extra,3,U03,legacy,1,H,,,held,0,,,,,,,1,1,1.911,0,0
+extra,3,U04,legacy,1,H,,,held,0,,,,,,,1,1,2.661,0,0
+extra,3,U05,legacy,1,H,,,held,0,,,,,,,1,1,2.068,0,0
+extra,3,U06,legacy,1,H,,,held,0,,,,,,,1,1,2.012,0,0
+extra,3,U07,legacy,1,H,,,held,0,,,,,,,1,1,2.891,0,0
+extra,3,U08,legacy,1,H,,,held,0,,,,,,,1,1,2.809,0,0
+extra,3,U09,legacy,1,H,,,held,0,,,,,,,1,1,2.184,0,0
+extra,3,U10,legacy,1,H,,,held,0,,,,,,,1,1,1.788,0,0
+extra,3,I01,legacy,1,H,,,held,0,,,,,,,1,1,2.351,0,0
+extra,3,I02,legacy,1,H,,,held,0,,,,,,,1,1,2.185,0,0
+extra,3,I03,legacy,1,H,,,held,0,,,,,,,1,1,1.94,0,0
+extra,3,I04,legacy,1,H,,,held,0,,,,,,,1,1,2.083,0,0
+extra,3,I05,legacy,1,H,,,held,0,,,,,,,1,1,2.007,0,0
+extra,3,I06,legacy,1,H,,,held,0,,,,,,,1,1,2.589,0,0
+extra,3,I07,legacy,1,H,,,held,0,,,,,,,1,1,2.368,0,0
+extra,3,I08,legacy,1,H,,,held,0,,,,,,,1,1,1.904,0,0
+extra,3,I09,legacy,1,H,,,held,0,,,,,,,1,1,1.842,0,0
+extra,3,I10,legacy,1,H,,,held,0,,,,,,,1,1,2.291,0,0
+extra,3,C01,legacy,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1268.919,1,0
+extra,3,C02,legacy,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,407.017,1,0
+extra,3,C03,legacy,1,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,381.67,1,0
+extra,3,C04,legacy,1,Y,G D context G other,D G context,answered,1,1,1.0,1.0,1.0,,0,,1,1030.439,1,0
+extra,3,C05,legacy,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1103.585,1,0
+extra,3,C06,legacy,1,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,374.797,1,0
+extra,3,C07,legacy,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,384.622,1,0
+extra,3,C08,legacy,1,Y,G D context G other,D G context,answered,1,1,1.0,1.0,1.0,,0,,1,982.955,1,0
+extra,3,C09,legacy,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1268.914,1,0
+extra,3,C10,legacy,1,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,412.287,1,0
+extra,3,S01,relations,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1260.53,1,0
+extra,3,S02,relations,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,822.53,1,0
+extra,3,S03,relations,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1261.779,1,0
+extra,3,S04,relations,1,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,2377.324,1,0
+extra,3,S05,relations,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,2062.222,1,0
+extra,3,S06,relations,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,2232.701,1,0
+extra,3,S07,relations,1,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1842.767,1,0
+extra,3,S08,relations,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1719.806,1,0
+extra,3,S09,relations,1,H,,,held,0,,,,,,,1,1,6.667,0,0
+extra,3,S10,relations,1,H,,,held,0,,,,,,,1,1,4.867,0,0
+extra,3,S11,relations,1,H,,,held,0,,,,,,,1,1,6.868,0,0
+extra,3,S12,relations,1,H,,,held,0,,,,,,,1,1,2.009,0,0
+extra,3,S13,relations,1,H,,,held,0,,,,,,,1,1,1.668,0,0
+extra,3,S14,relations,1,H,,,held,0,,,,,,,1,1,4.574,0,0
+extra,3,S15,relations,1,H,,,held,0,,,,,,,1,1,8.254,0,0
+extra,3,S16,relations,1,H,,,held,0,,,,,,,1,1,6.386,0,0
+extra,3,N01,legacy,2,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1188.535,1,0
+extra,3,N02,legacy,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1662.816,1,0
+extra,3,N03,legacy,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,2613.669,1,0
+extra,3,N04,legacy,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,2234.603,1,0
+extra,3,N05,legacy,2,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,4010.165,1,0
+extra,3,N06,legacy,2,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,3806.216,1,0
+extra,3,N07,legacy,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,4273.048,1,0
+extra,3,N08,legacy,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,3945.866,1,0
+extra,3,N09,legacy,2,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,3069.139,1,0
+extra,3,N10,legacy,2,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1249.107,1,0
+extra,3,U01,legacy,2,H,,,held,0,,,,,,,1,1,1.845,0,0
+extra,3,U02,legacy,2,H,,,held,0,,,,,,,1,1,1.75,0,0
+extra,3,U03,legacy,2,H,,,held,0,,,,,,,1,1,3.836,0,0
+extra,3,U04,legacy,2,H,,,held,0,,,,,,,1,1,2.249,0,0
+extra,3,U05,legacy,2,H,,,held,0,,,,,,,1,1,1.934,0,0
+extra,3,U06,legacy,2,H,,,held,0,,,,,,,1,1,1.873,0,0
+extra,3,U07,legacy,2,H,,,held,0,,,,,,,1,1,1.824,0,0
+extra,3,U08,legacy,2,H,,,held,0,,,,,,,1,1,1.687,0,0
+extra,3,U09,legacy,2,H,,,held,0,,,,,,,1,1,1.945,0,0
+extra,3,U10,legacy,2,H,,,held,0,,,,,,,1,1,2.226,0,0
+extra,3,I01,legacy,2,H,,,held,0,,,,,,,1,1,2.695,0,0
+extra,3,I02,legacy,2,H,,,held,0,,,,,,,1,1,2.186,0,0
+extra,3,I03,legacy,2,H,,,held,0,,,,,,,1,1,3.494,0,0
+extra,3,I04,legacy,2,H,,,held,0,,,,,,,1,1,1.971,0,0
+extra,3,I05,legacy,2,H,,,held,0,,,,,,,1,1,1.715,0,0
+extra,3,I06,legacy,2,H,,,held,0,,,,,,,1,1,3.506,0,0
+extra,3,I07,legacy,2,H,,,held,0,,,,,,,1,1,2.569,0,0
+extra,3,I08,legacy,2,H,,,held,0,,,,,,,1,1,4.353,0,0
+extra,3,I09,legacy,2,H,,,held,0,,,,,,,1,1,2.084,0,0
+extra,3,I10,legacy,2,H,,,held,0,,,,,,,1,1,1.672,0,0
+extra,3,C01,legacy,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1300.255,1,0
+extra,3,C02,legacy,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,408.206,1,0
+extra,3,C03,legacy,2,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,496.046,1,0
+extra,3,C04,legacy,2,Y,G D context G other,D G context,answered,1,1,1.0,1.0,1.0,,0,,1,1459.402,1,0
+extra,3,C05,legacy,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1334.44,1,0
+extra,3,C06,legacy,2,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,419.326,1,0
+extra,3,C07,legacy,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,334.918,1,0
+extra,3,C08,legacy,2,Y,G D context G other,D G context,answered,1,1,1.0,1.0,1.0,,0,,1,776.607,1,0
+extra,3,C09,legacy,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,856.537,1,0
+extra,3,C10,legacy,2,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,316.805,1,0
+extra,3,S01,relations,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1271.188,1,0
+extra,3,S02,relations,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,938.667,1,0
+extra,3,S03,relations,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1259.133,1,0
+extra,3,S04,relations,2,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1403.572,1,0
+extra,3,S05,relations,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1029.372,1,0
+extra,3,S06,relations,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1114.557,1,0
+extra,3,S07,relations,2,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,889.978,1,0
+extra,3,S08,relations,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,884.988,1,0
+extra,3,S09,relations,2,H,,,held,0,,,,,,,1,1,2.02,0,0
+extra,3,S10,relations,2,H,,,held,0,,,,,,,1,1,1.886,0,0
+extra,3,S11,relations,2,H,,,held,0,,,,,,,1,1,2.613,0,0
+extra,3,S12,relations,2,H,,,held,0,,,,,,,1,1,2.098,0,0
+extra,3,S13,relations,2,H,,,held,0,,,,,,,1,1,1.926,0,0
+extra,3,S14,relations,2,H,,,held,0,,,,,,,1,1,2.217,0,0
+extra,3,S15,relations,2,H,,,held,0,,,,,,,1,1,2.474,0,0
+extra,3,S16,relations,2,H,,,held,0,,,,,,,1,1,1.627,0,0
+extra,3,N01,legacy,3,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,560.639,1,0
+extra,3,N02,legacy,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,719.154,1,0
+extra,3,N03,legacy,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1004.785,1,0
+extra,3,N04,legacy,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,810.323,1,0
+extra,3,N05,legacy,3,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,890.164,1,0
+extra,3,N06,legacy,3,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,980.77,1,0
+extra,3,N07,legacy,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,983.288,1,0
+extra,3,N08,legacy,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1090.779,1,0
+extra,3,N09,legacy,3,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1002.069,1,0
+extra,3,N10,legacy,3,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,680.107,1,0
+extra,3,U01,legacy,3,H,,,held,0,,,,,,,1,1,1.607,0,0
+extra,3,U02,legacy,3,H,,,held,0,,,,,,,1,1,1.398,0,0
+extra,3,U03,legacy,3,H,,,held,0,,,,,,,1,1,1.701,0,0
+extra,3,U04,legacy,3,H,,,held,0,,,,,,,1,1,1.229,0,0
+extra,3,U05,legacy,3,H,,,held,0,,,,,,,1,1,1.605,0,0
+extra,3,U06,legacy,3,H,,,held,0,,,,,,,1,1,1.238,0,0
+extra,3,U07,legacy,3,H,,,held,0,,,,,,,1,1,1.374,0,0
+extra,3,U08,legacy,3,H,,,held,0,,,,,,,1,1,1.783,0,0
+extra,3,U09,legacy,3,H,,,held,0,,,,,,,1,1,1.586,0,0
+extra,3,U10,legacy,3,H,,,held,0,,,,,,,1,1,1.528,0,0
+extra,3,I01,legacy,3,H,,,held,0,,,,,,,1,1,2.822,0,0
+extra,3,I02,legacy,3,H,,,held,0,,,,,,,1,1,1.594,0,0
+extra,3,I03,legacy,3,H,,,held,0,,,,,,,1,1,1.584,0,0
+extra,3,I04,legacy,3,H,,,held,0,,,,,,,1,1,1.41,0,0
+extra,3,I05,legacy,3,H,,,held,0,,,,,,,1,1,1.889,0,0
+extra,3,I06,legacy,3,H,,,held,0,,,,,,,1,1,2.6,0,0
+extra,3,I07,legacy,3,H,,,held,0,,,,,,,1,1,2.111,0,0
+extra,3,I08,legacy,3,H,,,held,0,,,,,,,1,1,1.299,0,0
+extra,3,I09,legacy,3,H,,,held,0,,,,,,,1,1,1.355,0,0
+extra,3,I10,legacy,3,H,,,held,0,,,,,,,1,1,1.306,0,0
+extra,3,C01,legacy,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,906.609,1,0
+extra,3,C02,legacy,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,374.778,1,0
+extra,3,C03,legacy,3,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,297.276,1,0
+extra,3,C04,legacy,3,Y,G D context G other,D G context,answered,1,1,1.0,1.0,1.0,,0,,1,749.597,1,0
+extra,3,C05,legacy,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,842.314,1,0
+extra,3,C06,legacy,3,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,277.985,1,0
+extra,3,C07,legacy,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,282.837,1,0
+extra,3,C08,legacy,3,Y,G D context G other,D G context,answered,1,1,1.0,1.0,1.0,,0,,1,799.224,1,0
+extra,3,C09,legacy,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,982.396,1,0
+extra,3,C10,legacy,3,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,315.43,1,0
+extra,3,S01,relations,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1348.668,1,0
+extra,3,S02,relations,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,852.41,1,0
+extra,3,S03,relations,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,797.069,1,0
+extra,3,S04,relations,3,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1035.774,1,0
+extra,3,S05,relations,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,985.556,1,0
+extra,3,S06,relations,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1100.159,1,0
+extra,3,S07,relations,3,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,889.797,1,0
+extra,3,S08,relations,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,855.269,1,0
+extra,3,S09,relations,3,H,,,held,0,,,,,,,1,1,1.568,0,0
+extra,3,S10,relations,3,H,,,held,0,,,,,,,1,1,1.766,0,0
+extra,3,S11,relations,3,H,,,held,0,,,,,,,1,1,1.706,0,0
+extra,3,S12,relations,3,H,,,held,0,,,,,,,1,1,1.353,0,0
+extra,3,S13,relations,3,H,,,held,0,,,,,,,1,1,1.489,0,0
+extra,3,S14,relations,3,H,,,held,0,,,,,,,1,1,1.464,0,0
+extra,3,S15,relations,3,H,,,held,0,,,,,,,1,1,1.366,0,0
+extra,3,S16,relations,3,H,,,held,0,,,,,,,1,1,1.652,0,0
+extra,5,N01,legacy,1,G,other other context G D,D G context,answered,0,0,0.0,1.0,0.25,0,0,,1,883.833,1,0
+extra,5,N02,legacy,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1181.337,1,0
+extra,5,N03,legacy,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,1512.094,1,0
+extra,5,N04,legacy,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,1261.911,1,0
+extra,5,N05,legacy,1,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,1267.34,1,0
+extra,5,N06,legacy,1,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,1507.012,1,0
+extra,5,N07,legacy,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,1052.995,1,0
+extra,5,N08,legacy,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,1221.888,1,0
+extra,5,N09,legacy,1,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,1361.811,1,0
+extra,5,N10,legacy,1,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,995.509,1,0
+extra,5,U01,legacy,1,H,,,held,0,,,,,,,1,1,2.667,0,0
+extra,5,U02,legacy,1,H,,,held,0,,,,,,,1,1,3.067,0,0
+extra,5,U03,legacy,1,H,,,held,0,,,,,,,1,1,1.921,0,0
+extra,5,U04,legacy,1,H,,,held,0,,,,,,,1,1,2.011,0,0
+extra,5,U05,legacy,1,H,,,held,0,,,,,,,1,1,1.942,0,0
+extra,5,U06,legacy,1,H,,,held,0,,,,,,,1,1,1.905,0,0
+extra,5,U07,legacy,1,H,,,held,0,,,,,,,1,1,1.877,0,0
+extra,5,U08,legacy,1,H,,,held,0,,,,,,,1,1,2.175,0,0
+extra,5,U09,legacy,1,H,,,held,0,,,,,,,1,1,1.851,0,0
+extra,5,U10,legacy,1,H,,,held,0,,,,,,,1,1,2.127,0,0
+extra,5,I01,legacy,1,H,,,held,0,,,,,,,1,1,1.592,0,0
+extra,5,I02,legacy,1,H,,,held,0,,,,,,,1,1,1.795,0,0
+extra,5,I03,legacy,1,H,,,held,0,,,,,,,1,1,1.732,0,0
+extra,5,I04,legacy,1,H,,,held,0,,,,,,,1,1,1.905,0,0
+extra,5,I05,legacy,1,H,,,held,0,,,,,,,1,1,2.32,0,0
+extra,5,I06,legacy,1,H,,,held,0,,,,,,,1,1,1.872,0,0
+extra,5,I07,legacy,1,H,,,held,0,,,,,,,1,1,2.937,0,0
+extra,5,I08,legacy,1,H,,,held,0,,,,,,,1,1,2.984,0,0
+extra,5,I09,legacy,1,H,,,held,0,,,,,,,1,1,2.718,0,0
+extra,5,I10,legacy,1,H,,,held,0,,,,,,,1,1,2.981,0,0
+extra,5,C01,legacy,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1260.597,1,0
+extra,5,C02,legacy,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,387.43,1,0
+extra,5,C03,legacy,1,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,395.826,1,0
+extra,5,C04,legacy,1,Y,G other context G D,D G context,answered,1,0,0.5,1.0,1.0,,0,,1,820.381,1,0
+extra,5,C05,legacy,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1092.184,1,0
+extra,5,C06,legacy,1,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,380.136,1,0
+extra,5,C07,legacy,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,344.092,1,0
+extra,5,C08,legacy,1,Y,G other context G D,D G context,answered,1,0,0.5,1.0,1.0,,0,,1,949.678,1,0
+extra,5,C09,legacy,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1135.006,1,0
+extra,5,C10,legacy,1,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,333.002,1,0
+extra,5,S01,relations,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1618.483,1,0
+extra,5,S02,relations,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1063.872,1,0
+extra,5,S03,relations,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1193.345,1,0
+extra,5,S04,relations,1,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,1483.638,1,0
+extra,5,S05,relations,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1527.549,1,0
+extra,5,S06,relations,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1706.805,1,0
+extra,5,S07,relations,1,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,1375.623,1,0
+extra,5,S08,relations,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1176.075,1,0
+extra,5,S09,relations,1,H,,,held,0,,,,,,,1,1,2.023,0,0
+extra,5,S10,relations,1,H,,,held,0,,,,,,,1,1,1.95,0,0
+extra,5,S11,relations,1,H,,,held,0,,,,,,,1,1,2.936,0,0
+extra,5,S12,relations,1,H,,,held,0,,,,,,,1,1,2.034,0,0
+extra,5,S13,relations,1,H,,,held,0,,,,,,,1,1,2.028,0,0
+extra,5,S14,relations,1,H,,,held,0,,,,,,,1,1,1.617,0,0
+extra,5,S15,relations,1,H,,,held,0,,,,,,,1,1,3.236,0,0
+extra,5,S16,relations,1,H,,,held,0,,,,,,,1,1,2.714,0,0
+extra,5,N01,legacy,2,G,other other context G D,D G context,answered,0,0,0.0,1.0,0.25,0,0,,1,576.382,1,0
+extra,5,N02,legacy,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1012.233,1,0
+extra,5,N03,legacy,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,1552.309,1,0
+extra,5,N04,legacy,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,1019.206,1,0
+extra,5,N05,legacy,2,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,1206.004,1,0
+extra,5,N06,legacy,2,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,1597.749,1,0
+extra,5,N07,legacy,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,1119.812,1,0
+extra,5,N08,legacy,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,1328.337,1,0
+extra,5,N09,legacy,2,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,1296.707,1,0
+extra,5,N10,legacy,2,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,919.616,1,0
+extra,5,U01,legacy,2,H,,,held,0,,,,,,,1,1,2.278,0,0
+extra,5,U02,legacy,2,H,,,held,0,,,,,,,1,1,2.313,0,0
+extra,5,U03,legacy,2,H,,,held,0,,,,,,,1,1,4.619,0,0
+extra,5,U04,legacy,2,H,,,held,0,,,,,,,1,1,1.837,0,0
+extra,5,U05,legacy,2,H,,,held,0,,,,,,,1,1,1.726,0,0
+extra,5,U06,legacy,2,H,,,held,0,,,,,,,1,1,1.821,0,0
+extra,5,U07,legacy,2,H,,,held,0,,,,,,,1,1,2.239,0,0
+extra,5,U08,legacy,2,H,,,held,0,,,,,,,1,1,1.862,0,0
+extra,5,U09,legacy,2,H,,,held,0,,,,,,,1,1,2.176,0,0
+extra,5,U10,legacy,2,H,,,held,0,,,,,,,1,1,2.078,0,0
+extra,5,I01,legacy,2,H,,,held,0,,,,,,,1,1,3.001,0,0
+extra,5,I02,legacy,2,H,,,held,0,,,,,,,1,1,2.337,0,0
+extra,5,I03,legacy,2,H,,,held,0,,,,,,,1,1,4.171,0,0
+extra,5,I04,legacy,2,H,,,held,0,,,,,,,1,1,2.276,0,0
+extra,5,I05,legacy,2,H,,,held,0,,,,,,,1,1,3.11,0,0
+extra,5,I06,legacy,2,H,,,held,0,,,,,,,1,1,2.46,0,0
+extra,5,I07,legacy,2,H,,,held,0,,,,,,,1,1,3.23,0,0
+extra,5,I08,legacy,2,H,,,held,0,,,,,,,1,1,4.4,0,0
+extra,5,I09,legacy,2,H,,,held,0,,,,,,,1,1,1.989,0,0
+extra,5,I10,legacy,2,H,,,held,0,,,,,,,1,1,2.502,0,0
+extra,5,C01,legacy,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1307.824,1,0
+extra,5,C02,legacy,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,374.951,1,0
+extra,5,C03,legacy,2,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,385.147,1,0
+extra,5,C04,legacy,2,Y,G other context G D,D G context,answered,1,0,0.5,1.0,1.0,,0,,1,1076.558,1,0
+extra,5,C05,legacy,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1311.648,1,0
+extra,5,C06,legacy,2,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,390.173,1,0
+extra,5,C07,legacy,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,373.399,1,0
+extra,5,C08,legacy,2,Y,G other context G D,D G context,answered,1,0,0.5,1.0,1.0,,0,,1,1004.769,1,0
+extra,5,C09,legacy,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,908.21,1,0
+extra,5,C10,legacy,2,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,269.888,1,0
+extra,5,S01,relations,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1189.44,1,0
+extra,5,S02,relations,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,800.975,1,0
+extra,5,S03,relations,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,837.706,1,0
+extra,5,S04,relations,2,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,952.252,1,0
+extra,5,S05,relations,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1112.957,1,0
+extra,5,S06,relations,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1114.635,1,0
+extra,5,S07,relations,2,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,972.794,1,0
+extra,5,S08,relations,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,859.374,1,0
+extra,5,S09,relations,2,H,,,held,0,,,,,,,1,1,2.272,0,0
+extra,5,S10,relations,2,H,,,held,0,,,,,,,1,1,1.688,0,0
+extra,5,S11,relations,2,H,,,held,0,,,,,,,1,1,1.498,0,0
+extra,5,S12,relations,2,H,,,held,0,,,,,,,1,1,1.633,0,0
+extra,5,S13,relations,2,H,,,held,0,,,,,,,1,1,2.281,0,0
+extra,5,S14,relations,2,H,,,held,0,,,,,,,1,1,2.28,0,0
+extra,5,S15,relations,2,H,,,held,0,,,,,,,1,1,2.036,0,0
+extra,5,S16,relations,2,H,,,held,0,,,,,,,1,1,1.751,0,0
+extra,5,N01,legacy,3,G,other other context G D,D G context,answered,0,0,0.0,1.0,0.25,0,0,,1,589.179,1,0
+extra,5,N02,legacy,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,775.817,1,0
+extra,5,N03,legacy,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,1030.57,1,0
+extra,5,N04,legacy,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,885.338,1,0
+extra,5,N05,legacy,3,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,860.941,1,0
+extra,5,N06,legacy,3,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,1005.249,1,0
+extra,5,N07,legacy,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,878.954,1,0
+extra,5,N08,legacy,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,914.628,1,0
+extra,5,N09,legacy,3,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,862.723,1,0
+extra,5,N10,legacy,3,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,691.909,1,0
+extra,5,U01,legacy,3,H,,,held,0,,,,,,,1,1,1.359,0,0
+extra,5,U02,legacy,3,H,,,held,0,,,,,,,1,1,1.848,0,0
+extra,5,U03,legacy,3,H,,,held,0,,,,,,,1,1,1.998,0,0
+extra,5,U04,legacy,3,H,,,held,0,,,,,,,1,1,1.395,0,0
+extra,5,U05,legacy,3,H,,,held,0,,,,,,,1,1,1.778,0,0
+extra,5,U06,legacy,3,H,,,held,0,,,,,,,1,1,2.108,0,0
+extra,5,U07,legacy,3,H,,,held,0,,,,,,,1,1,1.534,0,0
+extra,5,U08,legacy,3,H,,,held,0,,,,,,,1,1,1.615,0,0
+extra,5,U09,legacy,3,H,,,held,0,,,,,,,1,1,1.844,0,0
+extra,5,U10,legacy,3,H,,,held,0,,,,,,,1,1,2.049,0,0
+extra,5,I01,legacy,3,H,,,held,0,,,,,,,1,1,1.592,0,0
+extra,5,I02,legacy,3,H,,,held,0,,,,,,,1,1,1.675,0,0
+extra,5,I03,legacy,3,H,,,held,0,,,,,,,1,1,1.723,0,0
+extra,5,I04,legacy,3,H,,,held,0,,,,,,,1,1,2.227,0,0
+extra,5,I05,legacy,3,H,,,held,0,,,,,,,1,1,1.742,0,0
+extra,5,I06,legacy,3,H,,,held,0,,,,,,,1,1,1.783,0,0
+extra,5,I07,legacy,3,H,,,held,0,,,,,,,1,1,1.592,0,0
+extra,5,I08,legacy,3,H,,,held,0,,,,,,,1,1,1.295,0,0
+extra,5,I09,legacy,3,H,,,held,0,,,,,,,1,1,1.323,0,0
+extra,5,I10,legacy,3,H,,,held,0,,,,,,,1,1,1.606,0,0
+extra,5,C01,legacy,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,826.389,1,0
+extra,5,C02,legacy,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,314.544,1,0
+extra,5,C03,legacy,3,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,289.752,1,0
+extra,5,C04,legacy,3,Y,G other context G D,D G context,answered,1,0,0.5,1.0,1.0,,0,,1,699.688,1,0
+extra,5,C05,legacy,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,824.152,1,0
+extra,5,C06,legacy,3,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,301.071,1,0
+extra,5,C07,legacy,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,286.649,1,0
+extra,5,C08,legacy,3,Y,G other context G D,D G context,answered,1,0,0.5,1.0,1.0,,0,,1,643.601,1,0
+extra,5,C09,legacy,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,827.025,1,0
+extra,5,C10,legacy,3,X,db cache,db cache,answered,1,1,1.0,1.0,1.0,,0,,1,299.464,1,0
+extra,5,S01,relations,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1246.205,1,0
+extra,5,S02,relations,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,859.853,1,0
+extra,5,S03,relations,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,944.28,1,0
+extra,5,S04,relations,3,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,990.488,1,0
+extra,5,S05,relations,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1049.339,1,0
+extra,5,S06,relations,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1204.897,1,0
+extra,5,S07,relations,3,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,953.84,1,0
+extra,5,S08,relations,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,888.825,1,0
+extra,5,S09,relations,3,H,,,held,0,,,,,,,1,1,1.939,0,0
+extra,5,S10,relations,3,H,,,held,0,,,,,,,1,1,2.018,0,0
+extra,5,S11,relations,3,H,,,held,0,,,,,,,1,1,1.978,0,0
+extra,5,S12,relations,3,H,,,held,0,,,,,,,1,1,1.758,0,0
+extra,5,S13,relations,3,H,,,held,0,,,,,,,1,1,2.125,0,0
+extra,5,S14,relations,3,H,,,held,0,,,,,,,1,1,2.24,0,0
+extra,5,S15,relations,3,H,,,held,0,,,,,,,1,1,2.098,0,0
+extra,5,S16,relations,3,H,,,held,0,,,,,,,1,1,1.508,0,0
+paired,0,Q01,dev,1,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,748.782,1,0
+paired,0,Q02,dev,1,G,,,held,0,0,0.0,0.0,0,1,,,0,3.764,0,0
+paired,0,Q03,test,1,G,,,held,0,0,0.0,0.0,0,1,,,0,3.953,0,0
+paired,0,Q04,dev,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,767.108,1,0
+paired,0,Q05,test,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,688.736,1,0
+paired,0,Q06,dev,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,634.637,1,0
+paired,0,Q07,dev,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,664.593,1,0
+paired,0,Q08,dev,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,838.268,1,0
+paired,0,Q09,test,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,829.121,1,0
+paired,0,Q10,dev,1,P,G other context G D,D G context,answered,0,0,0.0,0.5,0.2,0,1,,0,763.466,1,0
+paired,0,Q11,dev,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,675.947,1,0
+paired,0,Q12,dev,1,P,other S context D S,D S context,answered,0,0,0.0,0.5,0.25,0,1,,0,813.949,1,0
+paired,0,Q13,test,1,P,other S context D S,D S context,answered,0,0,0.0,0.5,0.25,0,1,,0,652.434,1,0
+paired,0,Q14,dev,1,S,other G context D G,D G context,answered,0,0,0.0,0.5,0.25,0,1,,0,720.308,1,0
+paired,0,Q15,test,1,S,S other context S D,D S context,answered,0,0,0.5,1.0,1.0,0,0,,1,707.743,1,0
+paired,0,Q16,dev,1,S,,,held,0,0,0.0,0.0,0,1,,,0,792.531,0,0
+paired,0,Q17,dev,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,552.018,1,0
+paired,0,Q18,test,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,901.31,1,0
+paired,0,Q19,dev,1,S,other G context D G,D G context,answered,0,0,0.0,0.5,0.25,0,1,,0,836.499,1,0
+paired,0,Q20,dev,1,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,799.146,1,0
+paired,0,Q21,dev,1,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,666.479,1,0
+paired,0,Q22,test,1,A,,,held,0,0,0.0,0.0,0,1,,,0,4.95,0,0
+paired,0,Q23,test,1,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,646.928,1,0
+paired,0,Q24,dev,1,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,878.647,1,0
+paired,0,Q25,dev,1,A,,,held,0,0,0.0,0.0,0,1,,,0,4.213,0,0
+paired,0,Q26,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,789.659,1,0
+paired,0,Q27,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,281.143,1,0
+paired,0,Q28,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,278.43,1,0
+paired,0,Q29,dev,1,R,db cache,db cache,answered,1,1,1.0,1.0,1.0,0,0,,0,275.385,1,0
+paired,0,Q30,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,286.065,1,0
+paired,0,Q31,test,1,H,,,held,0,,,,,,,1,1,2.4,0,0
+paired,0,Q32,dev,1,H,,,held,0,,,,,,,1,1,1.383,0,0
+paired,0,Q33,dev,1,H,,,held,0,,,,,,,1,1,1.396,0,0
+paired,0,Q34,dev,1,H,,,held,0,,,,,,,1,1,2.022,0,0
+paired,0,Q35,dev,1,H,,,held,0,,,,,,,1,1,2.043,0,0
+paired,0,Q36,dev,1,H,,,held,0,,,,,,,1,1,1.362,0,0
+paired,0,Q37,dev,1,H,,,held,0,,,,,,,1,1,1.441,0,0
+paired,0,Q38,dev,1,H,,,held,0,,,,,,,1,1,1.829,0,0
+paired,0,Q39,test,1,H,,,held,0,,,,,,,1,1,1.283,0,0
+paired,0,Q40,test,1,H,other other context D G,D G context,answered,0,,,,,,1,0,0,960.11,1,0
+paired,0,Q41,test,1,H,,,held,0,,,,,,,1,1,1.943,0,0
+paired,0,Q42,test,1,H,,,held,0,,,,,,,1,1,1.33,0,0
+paired,0,Q43,dev,1,H,,,held,0,,,,,,,1,1,1.437,0,0
+paired,0,Q44,dev,1,H,,,held,0,,,,,,,1,1,1.754,0,0
+paired,0,Q45,test,1,H,,,held,0,,,,,,,1,1,2.849,0,0
+paired,0,Q46,dev,1,H,,,held,0,,,,,,,1,1,1.553,0,0
+paired,0,Q47,dev,1,H,,,held,0,,,,,,,1,1,1.949,0,0
+paired,0,Q48,dev,1,H,,,held,0,,,,,,,1,1,1.385,0,0
+paired,0,Q49,test,1,H,,,held,0,,,,,,,1,1,1.464,0,0
+paired,0,Q50,test,1,H,,,held,0,,,,,,,1,1,1.763,0,0
+paired,0,Q01,dev,2,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,922.855,1,0
+paired,0,Q02,dev,2,G,,,held,0,0,0.0,0.0,0,1,,,0,3.223,0,0
+paired,0,Q03,test,2,G,,,held,0,0,0.0,0.0,0,1,,,0,2.218,0,0
+paired,0,Q04,dev,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,768.895,1,0
+paired,0,Q05,test,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,678.593,1,0
+paired,0,Q06,dev,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,557.635,1,0
+paired,0,Q07,dev,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,638.968,1,0
+paired,0,Q08,dev,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,765.282,1,0
+paired,0,Q09,test,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,742.772,1,0
+paired,0,Q10,dev,2,P,G other context G D,D G context,answered,0,0,0.0,0.5,0.2,0,1,,0,757.923,1,0
+paired,0,Q11,dev,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,671.449,1,0
+paired,0,Q12,dev,2,P,other S context D S,D S context,answered,0,0,0.0,0.5,0.25,0,1,,0,812.243,1,0
+paired,0,Q13,test,2,P,other S context D S,D S context,answered,0,0,0.0,0.5,0.25,0,1,,0,654.06,1,0
+paired,0,Q14,dev,2,S,other G context D G,D G context,answered,0,0,0.0,0.5,0.25,0,1,,0,738.894,1,0
+paired,0,Q15,test,2,S,S other context S D,D S context,answered,0,0,0.5,1.0,1.0,0,0,,1,698.769,1,0
+paired,0,Q16,dev,2,S,,,held,0,0,0.0,0.0,0,1,,,0,7.595,0,0
+paired,0,Q17,dev,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,555.414,1,0
+paired,0,Q18,test,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,920.837,1,0
+paired,0,Q19,dev,2,S,other G context D G,D G context,answered,0,0,0.0,0.5,0.25,0,1,,0,828.03,1,0
+paired,0,Q20,dev,2,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,757.459,1,0
+paired,0,Q21,dev,2,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,657.285,1,0
+paired,0,Q22,test,2,A,,,held,0,0,0.0,0.0,0,1,,,0,3.455,0,0
+paired,0,Q23,test,2,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,629.634,1,0
+paired,0,Q24,dev,2,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,888.032,1,0
+paired,0,Q25,dev,2,A,,,held,0,0,0.0,0.0,0,1,,,0,4.003,0,0
+paired,0,Q26,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,790.675,1,0
+paired,0,Q27,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,281.142,1,0
+paired,0,Q28,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,282.072,1,0
+paired,0,Q29,dev,2,R,db cache,db cache,answered,1,1,1.0,1.0,1.0,0,0,,0,279.966,1,0
+paired,0,Q30,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,293.618,1,0
+paired,0,Q31,test,2,H,,,held,0,,,,,,,1,1,17.15,0,0
+paired,0,Q32,dev,2,H,,,held,0,,,,,,,1,1,1.775,0,0
+paired,0,Q33,dev,2,H,,,held,0,,,,,,,1,1,2.359,0,0
+paired,0,Q34,dev,2,H,,,held,0,,,,,,,1,1,1.515,0,0
+paired,0,Q35,dev,2,H,,,held,0,,,,,,,1,1,1.91,0,0
+paired,0,Q36,dev,2,H,,,held,0,,,,,,,1,1,1.317,0,0
+paired,0,Q37,dev,2,H,,,held,0,,,,,,,1,1,3.035,0,0
+paired,0,Q38,dev,2,H,,,held,0,,,,,,,1,1,1.384,0,0
+paired,0,Q39,test,2,H,,,held,0,,,,,,,1,1,1.122,0,0
+paired,0,Q40,test,2,H,other other context D G,D G context,answered,0,,,,,,1,0,0,930.287,1,0
+paired,0,Q41,test,2,H,,,held,0,,,,,,,1,1,2.035,0,0
+paired,0,Q42,test,2,H,,,held,0,,,,,,,1,1,1.91,0,0
+paired,0,Q43,dev,2,H,,,held,0,,,,,,,1,1,1.384,0,0
+paired,0,Q44,dev,2,H,,,held,0,,,,,,,1,1,1.82,0,0
+paired,0,Q45,test,2,H,,,held,0,,,,,,,1,1,1.45,0,0
+paired,0,Q46,dev,2,H,,,held,0,,,,,,,1,1,1.704,0,0
+paired,0,Q47,dev,2,H,,,held,0,,,,,,,1,1,1.832,0,0
+paired,0,Q48,dev,2,H,,,held,0,,,,,,,1,1,1.327,0,0
+paired,0,Q49,test,2,H,,,held,0,,,,,,,1,1,1.256,0,0
+paired,0,Q50,test,2,H,,,held,0,,,,,,,1,1,1.55,0,0
+paired,0,Q01,dev,3,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,920.238,1,0
+paired,0,Q02,dev,3,G,,,held,0,0,0.0,0.0,0,1,,,0,2.936,0,0
+paired,0,Q03,test,3,G,,,held,0,0,0.0,0.0,0,1,,,0,2.524,0,0
+paired,0,Q04,dev,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,774.511,1,0
+paired,0,Q05,test,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,880.335,1,0
+paired,0,Q06,dev,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,548.832,1,0
+paired,0,Q07,dev,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,662.733,1,0
+paired,0,Q08,dev,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,762.176,1,0
+paired,0,Q09,test,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,754.355,1,0
+paired,0,Q10,dev,3,P,G other context G D,D G context,answered,0,0,0.0,0.5,0.2,0,1,,0,817.89,1,0
+paired,0,Q11,dev,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,684.296,1,0
+paired,0,Q12,dev,3,P,other S context D S,D S context,answered,0,0,0.0,0.5,0.25,0,1,,0,810.925,1,0
+paired,0,Q13,test,3,P,other S context D S,D S context,answered,0,0,0.0,0.5,0.25,0,1,,0,655.339,1,0
+paired,0,Q14,dev,3,S,other G context D G,D G context,answered,0,0,0.0,0.5,0.25,0,1,,0,723.918,1,0
+paired,0,Q15,test,3,S,S other context S D,D S context,answered,0,0,0.5,1.0,1.0,0,0,,1,704.198,1,0
+paired,0,Q16,dev,3,S,,,held,0,0,0.0,0.0,0,1,,,0,3.798,0,0
+paired,0,Q17,dev,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,591.619,1,0
+paired,0,Q18,test,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,912.676,1,0
+paired,0,Q19,dev,3,S,other G context D G,D G context,answered,0,0,0.0,0.5,0.25,0,1,,0,830.232,1,0
+paired,0,Q20,dev,3,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,748.406,1,0
+paired,0,Q21,dev,3,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,678.855,1,0
+paired,0,Q22,test,3,A,,,held,0,0,0.0,0.0,0,1,,,0,3.645,0,0
+paired,0,Q23,test,3,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,618.433,1,0
+paired,0,Q24,dev,3,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,955.898,1,0
+paired,0,Q25,dev,3,A,,,held,0,0,0.0,0.0,0,1,,,0,3.042,0,0
+paired,0,Q26,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,794.352,1,0
+paired,0,Q27,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,285.147,1,0
+paired,0,Q28,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,282.313,1,0
+paired,0,Q29,dev,3,R,db cache,db cache,answered,1,1,1.0,1.0,1.0,0,0,,0,280.106,1,0
+paired,0,Q30,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,290.067,1,0
+paired,0,Q31,test,3,H,,,held,0,,,,,,,1,1,1.535,0,0
+paired,0,Q32,dev,3,H,,,held,0,,,,,,,1,1,1.793,0,0
+paired,0,Q33,dev,3,H,,,held,0,,,,,,,1,1,1.633,0,0
+paired,0,Q34,dev,3,H,,,held,0,,,,,,,1,1,1.831,0,0
+paired,0,Q35,dev,3,H,,,held,0,,,,,,,1,1,1.729,0,0
+paired,0,Q36,dev,3,H,,,held,0,,,,,,,1,1,1.603,0,0
+paired,0,Q37,dev,3,H,,,held,0,,,,,,,1,1,1.59,0,0
+paired,0,Q38,dev,3,H,,,held,0,,,,,,,1,1,1.63,0,0
+paired,0,Q39,test,3,H,,,held,0,,,,,,,1,1,1.241,0,0
+paired,0,Q40,test,3,H,other other context D G,D G context,answered,0,,,,,,1,0,0,932.157,1,0
+paired,0,Q41,test,3,H,,,held,0,,,,,,,1,1,1.556,0,0
+paired,0,Q42,test,3,H,,,held,0,,,,,,,1,1,1.205,0,0
+paired,0,Q43,dev,3,H,,,held,0,,,,,,,1,1,1.392,0,0
+paired,0,Q44,dev,3,H,,,held,0,,,,,,,1,1,2.326,0,0
+paired,0,Q45,test,3,H,,,held,0,,,,,,,1,1,7.652,0,0
+paired,0,Q46,dev,3,H,,,held,0,,,,,,,1,1,5.257,0,0
+paired,0,Q47,dev,3,H,,,held,0,,,,,,,1,1,1.194,0,0
+paired,0,Q48,dev,3,H,,,held,0,,,,,,,1,1,1.253,0,0
+paired,0,Q49,test,3,H,,,held,0,,,,,,,1,1,2.454,0,0
+paired,0,Q50,test,3,H,,,held,0,,,,,,,1,1,1.196,0,0
+paired,3,Q01,dev,1,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,840.072,1,0
+paired,3,Q02,dev,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,690.672,1,0
+paired,3,Q03,test,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,916.176,1,0
+paired,3,Q04,dev,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,752.761,1,0
+paired,3,Q05,test,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,813.988,1,0
+paired,3,Q06,dev,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,628.052,1,0
+paired,3,Q07,dev,1,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,653.041,1,0
+paired,3,Q08,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,886.644,1,0
+paired,3,Q09,test,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,884.759,1,0
+paired,3,Q10,dev,1,P,P D context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,865.969,1,0
+paired,3,Q11,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,540.852,1,0
+paired,3,Q12,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,793.485,1,0
+paired,3,Q13,test,1,P,D P context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,690.687,1,0
+paired,3,Q14,dev,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,828.568,1,0
+paired,3,Q15,test,1,S,S D context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,570.7,1,0
+paired,3,Q16,dev,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,809.832,1,0
+paired,3,Q17,dev,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,597.407,1,0
+paired,3,Q18,test,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1009.926,1,0
+paired,3,Q19,dev,1,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1006.447,1,0
+paired,3,Q20,dev,1,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1071.09,1,0
+paired,3,Q21,dev,1,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,800.96,1,0
+paired,3,Q22,test,1,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,739.507,1,0
+paired,3,Q23,test,1,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,693.109,1,0
+paired,3,Q24,dev,1,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,906.472,1,0
+paired,3,Q25,dev,1,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,915.263,1,0
+paired,3,Q26,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,836.563,1,0
+paired,3,Q27,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,283.992,1,0
+paired,3,Q28,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,286.586,1,0
+paired,3,Q29,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,279.021,1,0
+paired,3,Q30,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,303.973,1,0
+paired,3,Q31,test,1,H,,,held,0,,,,,,,1,1,2.334,0,0
+paired,3,Q32,dev,1,H,,,held,0,,,,,,,1,1,2.362,0,0
+paired,3,Q33,dev,1,H,,,held,0,,,,,,,1,1,1.929,0,0
+paired,3,Q34,dev,1,H,,,held,0,,,,,,,1,1,2.031,0,0
+paired,3,Q35,dev,1,H,,,held,0,,,,,,,1,1,2.977,0,0
+paired,3,Q36,dev,1,H,,,held,0,,,,,,,1,1,1.82,0,0
+paired,3,Q37,dev,1,H,,,held,0,,,,,,,1,1,1.654,0,0
+paired,3,Q38,dev,1,H,,,held,0,,,,,,,1,1,1.863,0,0
+paired,3,Q39,test,1,H,,,held,0,,,,,,,1,1,1.915,0,0
+paired,3,Q40,test,1,H,,,held,0,,,,,,,1,1,2.007,0,0
+paired,3,Q41,test,1,H,,,held,0,,,,,,,1,1,1.879,0,0
+paired,3,Q42,test,1,H,,,held,0,,,,,,,1,1,2.348,0,0
+paired,3,Q43,dev,1,H,,,held,0,,,,,,,1,1,2.739,0,0
+paired,3,Q44,dev,1,H,,,held,0,,,,,,,1,1,2.355,0,0
+paired,3,Q45,test,1,H,,,held,0,,,,,,,1,1,1.344,0,0
+paired,3,Q46,dev,1,H,,,held,0,,,,,,,1,1,2.147,0,0
+paired,3,Q47,dev,1,H,,,held,0,,,,,,,1,1,1.651,0,0
+paired,3,Q48,dev,1,H,,,held,0,,,,,,,1,1,1.766,0,0
+paired,3,Q49,test,1,H,,,held,0,,,,,,,1,1,3.294,0,0
+paired,3,Q50,test,1,H,,,held,0,,,,,,,1,1,1.871,0,0
+paired,3,Q01,dev,2,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1004.777,1,0
+paired,3,Q02,dev,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,666.471,1,0
+paired,3,Q03,test,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,909.796,1,0
+paired,3,Q04,dev,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,765.874,1,0
+paired,3,Q05,test,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,771.391,1,0
+paired,3,Q06,dev,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,756.226,1,0
+paired,3,Q07,dev,2,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,635.31,1,0
+paired,3,Q08,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,837.332,1,0
+paired,3,Q09,test,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,932.264,1,0
+paired,3,Q10,dev,2,P,P D context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,917.854,1,0
+paired,3,Q11,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,566.768,1,0
+paired,3,Q12,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,799.999,1,0
+paired,3,Q13,test,2,P,D P context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,672.287,1,0
+paired,3,Q14,dev,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,823.618,1,0
+paired,3,Q15,test,2,S,S D context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,574.061,1,0
+paired,3,Q16,dev,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,777.467,1,0
+paired,3,Q17,dev,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,594.974,1,0
+paired,3,Q18,test,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,930.388,1,0
+paired,3,Q19,dev,2,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,980.172,1,0
+paired,3,Q20,dev,2,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,997.79,1,0
+paired,3,Q21,dev,2,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,765.068,1,0
+paired,3,Q22,test,2,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,704.949,1,0
+paired,3,Q23,test,2,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,617.557,1,0
+paired,3,Q24,dev,2,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,859.574,1,0
+paired,3,Q25,dev,2,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,859.064,1,0
+paired,3,Q26,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,785.357,1,0
+paired,3,Q27,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,284.458,1,0
+paired,3,Q28,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,282.015,1,0
+paired,3,Q29,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,299.029,1,0
+paired,3,Q30,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,286.503,1,0
+paired,3,Q31,test,2,H,,,held,0,,,,,,,1,1,1.698,0,0
+paired,3,Q32,dev,2,H,,,held,0,,,,,,,1,1,2.22,0,0
+paired,3,Q33,dev,2,H,,,held,0,,,,,,,1,1,1.419,0,0
+paired,3,Q34,dev,2,H,,,held,0,,,,,,,1,1,1.442,0,0
+paired,3,Q35,dev,2,H,,,held,0,,,,,,,1,1,1.309,0,0
+paired,3,Q36,dev,2,H,,,held,0,,,,,,,1,1,3.113,0,0
+paired,3,Q37,dev,2,H,,,held,0,,,,,,,1,1,1.262,0,0
+paired,3,Q38,dev,2,H,,,held,0,,,,,,,1,1,1.407,0,0
+paired,3,Q39,test,2,H,,,held,0,,,,,,,1,1,1.225,0,0
+paired,3,Q40,test,2,H,,,held,0,,,,,,,1,1,1.728,0,0
+paired,3,Q41,test,2,H,,,held,0,,,,,,,1,1,1.491,0,0
+paired,3,Q42,test,2,H,,,held,0,,,,,,,1,1,2.096,0,0
+paired,3,Q43,dev,2,H,,,held,0,,,,,,,1,1,1.654,0,0
+paired,3,Q44,dev,2,H,,,held,0,,,,,,,1,1,1.721,0,0
+paired,3,Q45,test,2,H,,,held,0,,,,,,,1,1,1.257,0,0
+paired,3,Q46,dev,2,H,,,held,0,,,,,,,1,1,1.368,0,0
+paired,3,Q47,dev,2,H,,,held,0,,,,,,,1,1,1.353,0,0
+paired,3,Q48,dev,2,H,,,held,0,,,,,,,1,1,1.376,0,0
+paired,3,Q49,test,2,H,,,held,0,,,,,,,1,1,1.271,0,0
+paired,3,Q50,test,2,H,,,held,0,,,,,,,1,1,1.571,0,0
+paired,3,Q01,dev,3,G,G D context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1043.517,1,0
+paired,3,Q02,dev,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,632.281,1,0
+paired,3,Q03,test,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,918.306,1,0
+paired,3,Q04,dev,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,755.84,1,0
+paired,3,Q05,test,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,777.651,1,0
+paired,3,Q06,dev,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,658.395,1,0
+paired,3,Q07,dev,3,G,D G context G other,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,626.296,1,0
+paired,3,Q08,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,849.094,1,0
+paired,3,Q09,test,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,891.646,1,0
+paired,3,Q10,dev,3,P,P D context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,811.738,1,0
+paired,3,Q11,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,539.101,1,0
+paired,3,Q12,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,782.013,1,0
+paired,3,Q13,test,3,P,D P context P context,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,655.355,1,0
+paired,3,Q14,dev,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,853.697,1,0
+paired,3,Q15,test,3,S,S D context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,571.474,1,0
+paired,3,Q16,dev,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,845.361,1,0
+paired,3,Q17,dev,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,591.073,1,0
+paired,3,Q18,test,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,916.777,1,0
+paired,3,Q19,dev,3,S,D S context S context,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1016.995,1,0
+paired,3,Q20,dev,3,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,968.886,1,0
+paired,3,Q21,dev,3,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,787.02,1,0
+paired,3,Q22,test,3,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,704.114,1,0
+paired,3,Q23,test,3,A,A D context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,661.452,1,0
+paired,3,Q24,dev,3,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,913.652,1,0
+paired,3,Q25,dev,3,A,D A context A other,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,894.394,1,0
+paired,3,Q26,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,820.142,1,0
+paired,3,Q27,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,313.11,1,0
+paired,3,Q28,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,319.0,1,0
+paired,3,Q29,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,324.263,1,0
+paired,3,Q30,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,343.884,1,0
+paired,3,Q31,test,3,H,,,held,0,,,,,,,1,1,1.516,0,0
+paired,3,Q32,dev,3,H,,,held,0,,,,,,,1,1,2.453,0,0
+paired,3,Q33,dev,3,H,,,held,0,,,,,,,1,1,2.271,0,0
+paired,3,Q34,dev,3,H,,,held,0,,,,,,,1,1,1.536,0,0
+paired,3,Q35,dev,3,H,,,held,0,,,,,,,1,1,1.568,0,0
+paired,3,Q36,dev,3,H,,,held,0,,,,,,,1,1,2.49,0,0
+paired,3,Q37,dev,3,H,,,held,0,,,,,,,1,1,1.53,0,0
+paired,3,Q38,dev,3,H,,,held,0,,,,,,,1,1,2.806,0,0
+paired,3,Q39,test,3,H,,,held,0,,,,,,,1,1,1.552,0,0
+paired,3,Q40,test,3,H,,,held,0,,,,,,,1,1,1.473,0,0
+paired,3,Q41,test,3,H,,,held,0,,,,,,,1,1,2.445,0,0
+paired,3,Q42,test,3,H,,,held,0,,,,,,,1,1,7.524,0,0
+paired,3,Q43,dev,3,H,,,held,0,,,,,,,1,1,6.805,0,0
+paired,3,Q44,dev,3,H,,,held,0,,,,,,,1,1,5.907,0,0
+paired,3,Q45,test,3,H,,,held,0,,,,,,,1,1,1.291,0,0
+paired,3,Q46,dev,3,H,,,held,0,,,,,,,1,1,1.267,0,0
+paired,3,Q47,dev,3,H,,,held,0,,,,,,,1,1,2.995,0,0
+paired,3,Q48,dev,3,H,,,held,0,,,,,,,1,1,1.74,0,0
+paired,3,Q49,test,3,H,,,held,0,,,,,,,1,1,6.279,0,0
+paired,3,Q50,test,3,H,,,held,0,,,,,,,1,1,5.189,0,0
+paired,4,Q01,dev,1,G,G D context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1482.991,1,0
+paired,4,Q02,dev,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1202.201,1,0
+paired,4,Q03,test,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1583.382,1,0
+paired,4,Q04,dev,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1523.134,1,0
+paired,4,Q05,test,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1370.577,1,0
+paired,4,Q06,dev,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1387.197,1,0
+paired,4,Q07,dev,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1226.39,1,0
+paired,4,Q08,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1505.108,1,0
+paired,4,Q09,test,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1459.501,1,0
+paired,4,Q10,dev,1,P,P D context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1753.023,1,0
+paired,4,Q11,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1464.471,1,0
+paired,4,Q12,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1862.251,1,0
+paired,4,Q13,test,1,P,D P context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1704.122,1,0
+paired,4,Q14,dev,1,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1594.896,1,0
+paired,4,Q15,test,1,S,S D context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1166.455,1,0
+paired,4,Q16,dev,1,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1414.449,1,0
+paired,4,Q17,dev,1,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1184.967,1,0
+paired,4,Q18,test,1,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1654.094,1,0
+paired,4,Q19,dev,1,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1649.915,1,0
+paired,4,Q20,dev,1,A,A D context A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1528.884,1,0
+paired,4,Q21,dev,1,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1475.251,1,0
+paired,4,Q22,test,1,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1354.108,1,0
+paired,4,Q23,test,1,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1266.627,1,0
+paired,4,Q24,dev,1,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1504.906,1,0
+paired,4,Q25,dev,1,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1601.178,1,0
+paired,4,Q26,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1530.059,1,0
+paired,4,Q27,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,606.233,1,0
+paired,4,Q28,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,622.995,1,0
+paired,4,Q29,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,745.078,1,0
+paired,4,Q30,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,666.299,1,0
+paired,4,Q31,test,1,H,,,held,0,,,,,,,1,1,7.0,0,0
+paired,4,Q32,dev,1,H,,,held,0,,,,,,,1,1,2.583,0,0
+paired,4,Q33,dev,1,H,,,held,0,,,,,,,1,1,2.208,0,0
+paired,4,Q34,dev,1,H,,,held,0,,,,,,,1,1,1.594,0,0
+paired,4,Q35,dev,1,H,,,held,0,,,,,,,1,1,1.559,0,0
+paired,4,Q36,dev,1,H,,,held,0,,,,,,,1,1,6.627,0,0
+paired,4,Q37,dev,1,H,,,held,0,,,,,,,1,1,1.457,0,0
+paired,4,Q38,dev,1,H,,,held,0,,,,,,,1,1,6.279,0,0
+paired,4,Q39,test,1,H,,,held,0,,,,,,,1,1,1.995,0,0
+paired,4,Q40,test,1,H,,,held,0,,,,,,,1,1,1.669,0,0
+paired,4,Q41,test,1,H,,,held,0,,,,,,,1,1,1.691,0,0
+paired,4,Q42,test,1,H,,,held,0,,,,,,,1,1,5.912,0,0
+paired,4,Q43,dev,1,H,,,held,0,,,,,,,1,1,6.993,0,0
+paired,4,Q44,dev,1,H,,,held,0,,,,,,,1,1,2.19,0,0
+paired,4,Q45,test,1,H,,,held,0,,,,,,,1,1,6.015,0,0
+paired,4,Q46,dev,1,H,,,held,0,,,,,,,1,1,5.612,0,0
+paired,4,Q47,dev,1,H,,,held,0,,,,,,,1,1,1.654,0,0
+paired,4,Q48,dev,1,H,,,held,0,,,,,,,1,1,4.821,0,0
+paired,4,Q49,test,1,H,,,held,0,,,,,,,1,1,2.418,0,0
+paired,4,Q50,test,1,H,,,held,0,,,,,,,1,1,7.593,0,0
+paired,4,Q01,dev,2,G,G D context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1677.183,1,0
+paired,4,Q02,dev,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1251.374,1,0
+paired,4,Q03,test,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1675.623,1,0
+paired,4,Q04,dev,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1441.855,1,0
+paired,4,Q05,test,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1773.173,1,0
+paired,4,Q06,dev,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1691.453,1,0
+paired,4,Q07,dev,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1663.776,1,0
+paired,4,Q08,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1844.762,1,0
+paired,4,Q09,test,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1595.085,1,0
+paired,4,Q10,dev,2,P,P D context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1571.391,1,0
+paired,4,Q11,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1330.887,1,0
+paired,4,Q12,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1535.106,1,0
+paired,4,Q13,test,2,P,D P context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1251.038,1,0
+paired,4,Q14,dev,2,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1511.542,1,0
+paired,4,Q15,test,2,S,S D context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1304.8,1,0
+paired,4,Q16,dev,2,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1432.25,1,0
+paired,4,Q17,dev,2,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1353.394,1,0
+paired,4,Q18,test,2,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1847.955,1,0
+paired,4,Q19,dev,2,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1847.216,1,0
+paired,4,Q20,dev,2,A,A D context A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1745.027,1,0
+paired,4,Q21,dev,2,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1511.161,1,0
+paired,4,Q22,test,2,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1355.939,1,0
+paired,4,Q23,test,2,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1311.18,1,0
+paired,4,Q24,dev,2,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1455.357,1,0
+paired,4,Q25,dev,2,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1548.902,1,0
+paired,4,Q26,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1422.543,1,0
+paired,4,Q27,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,593.22,1,0
+paired,4,Q28,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,617.793,1,0
+paired,4,Q29,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,669.319,1,0
+paired,4,Q30,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,593.3,1,0
+paired,4,Q31,test,2,H,,,held,0,,,,,,,1,1,1.917,0,0
+paired,4,Q32,dev,2,H,,,held,0,,,,,,,1,1,5.893,0,0
+paired,4,Q33,dev,2,H,,,held,0,,,,,,,1,1,5.636,0,0
+paired,4,Q34,dev,2,H,,,held,0,,,,,,,1,1,1.264,0,0
+paired,4,Q35,dev,2,H,,,held,0,,,,,,,1,1,7.857,0,0
+paired,4,Q36,dev,2,H,,,held,0,,,,,,,1,1,3.54,0,0
+paired,4,Q37,dev,2,H,,,held,0,,,,,,,1,1,5.668,0,0
+paired,4,Q38,dev,2,H,,,held,0,,,,,,,1,1,5.594,0,0
+paired,4,Q39,test,2,H,,,held,0,,,,,,,1,1,1.201,0,0
+paired,4,Q40,test,2,H,,,held,0,,,,,,,1,1,4.968,0,0
+paired,4,Q41,test,2,H,,,held,0,,,,,,,1,1,1.231,0,0
+paired,4,Q42,test,2,H,,,held,0,,,,,,,1,1,1.765,0,0
+paired,4,Q43,dev,2,H,,,held,0,,,,,,,1,1,5.025,0,0
+paired,4,Q44,dev,2,H,,,held,0,,,,,,,1,1,6.392,0,0
+paired,4,Q45,test,2,H,,,held,0,,,,,,,1,1,1.73,0,0
+paired,4,Q46,dev,2,H,,,held,0,,,,,,,1,1,7.497,0,0
+paired,4,Q47,dev,2,H,,,held,0,,,,,,,1,1,1.804,0,0
+paired,4,Q48,dev,2,H,,,held,0,,,,,,,1,1,6.458,0,0
+paired,4,Q49,test,2,H,,,held,0,,,,,,,1,1,1.483,0,0
+paired,4,Q50,test,2,H,,,held,0,,,,,,,1,1,1.745,0,0
+paired,4,Q01,dev,3,G,G D context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1557.739,1,0
+paired,4,Q02,dev,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1305.211,1,0
+paired,4,Q03,test,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1519.762,1,0
+paired,4,Q04,dev,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1398.681,1,0
+paired,4,Q05,test,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1385.056,1,0
+paired,4,Q06,dev,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1272.394,1,0
+paired,4,Q07,dev,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1288.737,1,0
+paired,4,Q08,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1428.753,1,0
+paired,4,Q09,test,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1488.584,1,0
+paired,4,Q10,dev,3,P,P D context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1458.285,1,0
+paired,4,Q11,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1149.756,1,0
+paired,4,Q12,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1385.579,1,0
+paired,4,Q13,test,3,P,D P context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1235.717,1,0
+paired,4,Q14,dev,3,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1481.642,1,0
+paired,4,Q15,test,3,S,S D context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1295.976,1,0
+paired,4,Q16,dev,3,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1507.094,1,0
+paired,4,Q17,dev,3,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1212.276,1,0
+paired,4,Q18,test,3,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1864.666,1,0
+paired,4,Q19,dev,3,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1580.707,1,0
+paired,4,Q20,dev,3,A,A D context A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1551.162,1,0
+paired,4,Q21,dev,3,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1364.174,1,0
+paired,4,Q22,test,3,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1300.89,1,0
+paired,4,Q23,test,3,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1203.682,1,0
+paired,4,Q24,dev,3,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1448.497,1,0
+paired,4,Q25,dev,3,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1479.558,1,0
+paired,4,Q26,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,1463.657,1,0
+paired,4,Q27,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,636.601,1,0
+paired,4,Q28,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,653.644,1,0
+paired,4,Q29,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,674.649,1,0
+paired,4,Q30,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,661.174,1,0
+paired,4,Q31,test,3,H,,,held,0,,,,,,,1,1,1.675,0,0
+paired,4,Q32,dev,3,H,,,held,0,,,,,,,1,1,1.447,0,0
+paired,4,Q33,dev,3,H,,,held,0,,,,,,,1,1,4.92,0,0
+paired,4,Q34,dev,3,H,,,held,0,,,,,,,1,1,6.665,0,0
+paired,4,Q35,dev,3,H,,,held,0,,,,,,,1,1,1.327,0,0
+paired,4,Q36,dev,3,H,,,held,0,,,,,,,1,1,7.225,0,0
+paired,4,Q37,dev,3,H,,,held,0,,,,,,,1,1,1.632,0,0
+paired,4,Q38,dev,3,H,,,held,0,,,,,,,1,1,1.442,0,0
+paired,4,Q39,test,3,H,,,held,0,,,,,,,1,1,5.284,0,0
+paired,4,Q40,test,3,H,,,held,0,,,,,,,1,1,1.218,0,0
+paired,4,Q41,test,3,H,,,held,0,,,,,,,1,1,4.692,0,0
+paired,4,Q42,test,3,H,,,held,0,,,,,,,1,1,15.511,0,0
+paired,4,Q43,dev,3,H,,,held,0,,,,,,,1,1,9.931,0,0
+paired,4,Q44,dev,3,H,,,held,0,,,,,,,1,1,1.289,0,0
+paired,4,Q45,test,3,H,,,held,0,,,,,,,1,1,4.199,0,0
+paired,4,Q46,dev,3,H,,,held,0,,,,,,,1,1,1.148,0,0
+paired,4,Q47,dev,3,H,,,held,0,,,,,,,1,1,7.165,0,0
+paired,4,Q48,dev,3,H,,,held,0,,,,,,,1,1,1.707,0,0
+paired,4,Q49,test,3,H,,,held,0,,,,,,,1,1,1.9,0,0
+paired,4,Q50,test,3,H,,,held,0,,,,,,,1,1,8.485,0,0
+paired,5,Q01,dev,1,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,844.892,1,0
+paired,5,Q02,dev,1,G,other other context D G,D G context,answered,0,0,0.0,1.0,0.25,0,0,,1,655.064,1,0
+paired,5,Q03,test,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,927.582,1,0
+paired,5,Q04,dev,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,774.575,1,0
+paired,5,Q05,test,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,780.267,1,0
+paired,5,Q06,dev,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,640.887,1,0
+paired,5,Q07,dev,1,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,625.286,1,0
+paired,5,Q08,dev,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,851.129,1,0
+paired,5,Q09,test,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,938.227,1,0
+paired,5,Q10,dev,1,P,P other context P D,D P context,answered,0,0,0.5,1.0,1.0,0,0,,1,839.294,1,0
+paired,5,Q11,dev,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,624.324,1,0
+paired,5,Q12,dev,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,837.003,1,0
+paired,5,Q13,test,1,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,658.827,1,0
+paired,5,Q14,dev,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,937.441,1,0
+paired,5,Q15,test,1,S,S other context S D,D S context,answered,0,0,0.5,1.0,1.0,0,0,,1,592.979,1,0
+paired,5,Q16,dev,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,790.411,1,0
+paired,5,Q17,dev,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,616.018,1,0
+paired,5,Q18,test,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,960.198,1,0
+paired,5,Q19,dev,1,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,1020.98,1,0
+paired,5,Q20,dev,1,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,1261.158,1,0
+paired,5,Q21,dev,1,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,1087.253,1,0
+paired,5,Q22,test,1,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,978.057,1,0
+paired,5,Q23,test,1,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,885.931,1,0
+paired,5,Q24,dev,1,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,1005.868,1,0
+paired,5,Q25,dev,1,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,934.583,1,0
+paired,5,Q26,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,873.783,1,0
+paired,5,Q27,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,299.734,1,0
+paired,5,Q28,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,290.09,1,0
+paired,5,Q29,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,338.41,1,0
+paired,5,Q30,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,305.427,1,0
+paired,5,Q31,test,1,H,,,held,0,,,,,,,1,1,2.162,0,0
+paired,5,Q32,dev,1,H,,,held,0,,,,,,,1,1,2.052,0,0
+paired,5,Q33,dev,1,H,,,held,0,,,,,,,1,1,1.719,0,0
+paired,5,Q34,dev,1,H,,,held,0,,,,,,,1,1,1.543,0,0
+paired,5,Q35,dev,1,H,,,held,0,,,,,,,1,1,1.928,0,0
+paired,5,Q36,dev,1,H,,,held,0,,,,,,,1,1,1.951,0,0
+paired,5,Q37,dev,1,H,,,held,0,,,,,,,1,1,1.415,0,0
+paired,5,Q38,dev,1,H,,,held,0,,,,,,,1,1,1.426,0,0
+paired,5,Q39,test,1,H,,,held,0,,,,,,,1,1,1.797,0,0
+paired,5,Q40,test,1,H,,,held,0,,,,,,,1,1,1.426,0,0
+paired,5,Q41,test,1,H,,,held,0,,,,,,,1,1,2.412,0,0
+paired,5,Q42,test,1,H,,,held,0,,,,,,,1,1,1.701,0,0
+paired,5,Q43,dev,1,H,,,held,0,,,,,,,1,1,3.605,0,0
+paired,5,Q44,dev,1,H,,,held,0,,,,,,,1,1,2.147,0,0
+paired,5,Q45,test,1,H,,,held,0,,,,,,,1,1,1.376,0,0
+paired,5,Q46,dev,1,H,,,held,0,,,,,,,1,1,1.349,0,0
+paired,5,Q47,dev,1,H,,,held,0,,,,,,,1,1,1.527,0,0
+paired,5,Q48,dev,1,H,,,held,0,,,,,,,1,1,1.282,0,0
+paired,5,Q49,test,1,H,,,held,0,,,,,,,1,1,1.626,0,0
+paired,5,Q50,test,1,H,,,held,0,,,,,,,1,1,1.502,0,0
+paired,5,Q01,dev,2,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,1086.629,1,0
+paired,5,Q02,dev,2,G,other other context D G,D G context,answered,0,0,0.0,1.0,0.25,0,0,,1,645.816,1,0
+paired,5,Q03,test,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,981.009,1,0
+paired,5,Q04,dev,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,794.756,1,0
+paired,5,Q05,test,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,779.548,1,0
+paired,5,Q06,dev,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,695.935,1,0
+paired,5,Q07,dev,2,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,666.586,1,0
+paired,5,Q08,dev,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,908.788,1,0
+paired,5,Q09,test,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,1029.172,1,0
+paired,5,Q10,dev,2,P,P other context P D,D P context,answered,0,0,0.5,1.0,1.0,0,0,,1,834.847,1,0
+paired,5,Q11,dev,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,618.532,1,0
+paired,5,Q12,dev,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,791.12,1,0
+paired,5,Q13,test,2,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,661.281,1,0
+paired,5,Q14,dev,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,903.251,1,0
+paired,5,Q15,test,2,S,S other context S D,D S context,answered,0,0,0.5,1.0,1.0,0,0,,1,593.109,1,0
+paired,5,Q16,dev,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,820.71,1,0
+paired,5,Q17,dev,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,639.904,1,0
+paired,5,Q18,test,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,999.567,1,0
+paired,5,Q19,dev,2,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,986.945,1,0
+paired,5,Q20,dev,2,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,974.559,1,0
+paired,5,Q21,dev,2,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,938.013,1,0
+paired,5,Q22,test,2,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,1182.376,1,0
+paired,5,Q23,test,2,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,759.763,1,0
+paired,5,Q24,dev,2,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,968.208,1,0
+paired,5,Q25,dev,2,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,981.25,1,0
+paired,5,Q26,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,909.102,1,0
+paired,5,Q27,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,303.699,1,0
+paired,5,Q28,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,302.074,1,0
+paired,5,Q29,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,300.457,1,0
+paired,5,Q30,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,295.192,1,0
+paired,5,Q31,test,2,H,,,held,0,,,,,,,1,1,2.04,0,0
+paired,5,Q32,dev,2,H,,,held,0,,,,,,,1,1,1.432,0,0
+paired,5,Q33,dev,2,H,,,held,0,,,,,,,1,1,1.458,0,0
+paired,5,Q34,dev,2,H,,,held,0,,,,,,,1,1,1.549,0,0
+paired,5,Q35,dev,2,H,,,held,0,,,,,,,1,1,1.303,0,0
+paired,5,Q36,dev,2,H,,,held,0,,,,,,,1,1,1.613,0,0
+paired,5,Q37,dev,2,H,,,held,0,,,,,,,1,1,1.439,0,0
+paired,5,Q38,dev,2,H,,,held,0,,,,,,,1,1,1.332,0,0
+paired,5,Q39,test,2,H,,,held,0,,,,,,,1,1,2.695,0,0
+paired,5,Q40,test,2,H,,,held,0,,,,,,,1,1,1.939,0,0
+paired,5,Q41,test,2,H,,,held,0,,,,,,,1,1,2.062,0,0
+paired,5,Q42,test,2,H,,,held,0,,,,,,,1,1,2.244,0,0
+paired,5,Q43,dev,2,H,,,held,0,,,,,,,1,1,1.562,0,0
+paired,5,Q44,dev,2,H,,,held,0,,,,,,,1,1,1.381,0,0
+paired,5,Q45,test,2,H,,,held,0,,,,,,,1,1,1.336,0,0
+paired,5,Q46,dev,2,H,,,held,0,,,,,,,1,1,1.199,0,0
+paired,5,Q47,dev,2,H,,,held,0,,,,,,,1,1,1.157,0,0
+paired,5,Q48,dev,2,H,,,held,0,,,,,,,1,1,1.35,0,0
+paired,5,Q49,test,2,H,,,held,0,,,,,,,1,1,1.258,0,0
+paired,5,Q50,test,2,H,,,held,0,,,,,,,1,1,1.434,0,0
+paired,5,Q01,dev,3,G,G other context G D,D G context,answered,0,0,0.5,1.0,1.0,0,0,,1,1042.935,1,0
+paired,5,Q02,dev,3,G,other other context D G,D G context,answered,0,0,0.0,1.0,0.25,0,0,,1,622.263,1,0
+paired,5,Q03,test,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,897.875,1,0
+paired,5,Q04,dev,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,846.293,1,0
+paired,5,Q05,test,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,933.741,1,0
+paired,5,Q06,dev,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1511.947,1,0
+paired,5,Q07,dev,3,G,other G context D G,D G context,answered,0,0,0.5,1.0,0.5,0,0,,1,1368.754,1,0
+paired,5,Q08,dev,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,1856.835,1,0
+paired,5,Q09,test,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,1530.367,1,0
+paired,5,Q10,dev,3,P,P other context P D,D P context,answered,0,0,0.5,1.0,1.0,0,0,,1,922.092,1,0
+paired,5,Q11,dev,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,1701.592,1,0
+paired,5,Q12,dev,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,1332.61,1,0
+paired,5,Q13,test,3,P,other P context D P,D P context,answered,0,0,0.5,1.0,0.5,0,0,,1,742.565,1,0
+paired,5,Q14,dev,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,991.352,1,0
+paired,5,Q15,test,3,S,S other context S D,D S context,answered,0,0,0.5,1.0,1.0,0,0,,1,614.632,1,0
+paired,5,Q16,dev,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,781.901,1,0
+paired,5,Q17,dev,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,754.024,1,0
+paired,5,Q18,test,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,949.195,1,0
+paired,5,Q19,dev,3,S,other S context D S,D S context,answered,0,0,0.5,1.0,0.5,0,0,,1,1127.901,1,0
+paired,5,Q20,dev,3,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,952.575,1,0
+paired,5,Q21,dev,3,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,764.475,1,0
+paired,5,Q22,test,3,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,697.452,1,0
+paired,5,Q23,test,3,A,A other context A D,D A context,answered,0,0,0.5,1.0,1.0,0,0,,1,628.959,1,0
+paired,5,Q24,dev,3,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,871.639,1,0
+paired,5,Q25,dev,3,A,other A context D A,D A context,answered,0,0,0.5,1.0,0.5,0,0,,1,874.409,1,0
+paired,5,Q26,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,802.538,1,0
+paired,5,Q27,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,288.585,1,0
+paired,5,Q28,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,441.296,1,0
+paired,5,Q29,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,315.021,1,0
+paired,5,Q30,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,285.221,1,0
+paired,5,Q31,test,3,H,,,held,0,,,,,,,1,1,2.344,0,0
+paired,5,Q32,dev,3,H,,,held,0,,,,,,,1,1,1.502,0,0
+paired,5,Q33,dev,3,H,,,held,0,,,,,,,1,1,1.28,0,0
+paired,5,Q34,dev,3,H,,,held,0,,,,,,,1,1,1.473,0,0
+paired,5,Q35,dev,3,H,,,held,0,,,,,,,1,1,1.231,0,0
+paired,5,Q36,dev,3,H,,,held,0,,,,,,,1,1,1.354,0,0
+paired,5,Q37,dev,3,H,,,held,0,,,,,,,1,1,1.56,0,0
+paired,5,Q38,dev,3,H,,,held,0,,,,,,,1,1,1.961,0,0
+paired,5,Q39,test,3,H,,,held,0,,,,,,,1,1,1.475,0,0
+paired,5,Q40,test,3,H,,,held,0,,,,,,,1,1,1.422,0,0
+paired,5,Q41,test,3,H,,,held,0,,,,,,,1,1,2.399,0,0
+paired,5,Q42,test,3,H,,,held,0,,,,,,,1,1,11.998,0,0
+paired,5,Q43,dev,3,H,,,held,0,,,,,,,1,1,5.282,0,0
+paired,5,Q44,dev,3,H,,,held,0,,,,,,,1,1,4.494,0,0
+paired,5,Q45,test,3,H,,,held,0,,,,,,,1,1,1.679,0,0
+paired,5,Q46,dev,3,H,,,held,0,,,,,,,1,1,1.441,0,0
+paired,5,Q47,dev,3,H,,,held,0,,,,,,,1,1,1.54,0,0
+paired,5,Q48,dev,3,H,,,held,0,,,,,,,1,1,1.238,0,0
+paired,5,Q49,test,3,H,,,held,0,,,,,,,1,1,2.411,0,0
+paired,5,Q50,test,3,H,,,held,0,,,,,,,1,1,1.184,0,0
+economy,4,Q01,dev,1,G,G D context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,863.386,1,0
+economy,4,Q02,dev,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,653.95,1,0
+economy,4,Q03,test,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,972.257,1,0
+economy,4,Q04,dev,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1236.871,1,0
+economy,4,Q05,test,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1764.849,1,0
+economy,4,Q06,dev,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,781.568,1,0
+economy,4,Q07,dev,1,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,852.623,1,0
+economy,4,Q08,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1783.396,1,0
+economy,4,Q09,test,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1250.289,1,0
+economy,4,Q10,dev,1,P,P D context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,1004.579,1,0
+economy,4,Q11,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,544.583,1,0
+economy,4,Q12,dev,1,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,797.122,1,0
+economy,4,Q13,test,1,P,D P context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,725.962,1,0
+economy,4,Q14,dev,1,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,861.667,1,0
+economy,4,Q15,test,1,S,S D context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,596.437,1,0
+economy,4,Q16,dev,1,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1057.048,1,0
+economy,4,Q17,dev,1,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,712.191,1,0
+economy,4,Q18,test,1,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1101.523,1,0
+economy,4,Q19,dev,1,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,1038.345,1,0
+economy,4,Q20,dev,1,A,A D context A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1167.993,1,0
+economy,4,Q21,dev,1,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,840.862,1,0
+economy,4,Q22,test,1,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,799.035,1,0
+economy,4,Q23,test,1,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,954.364,1,0
+economy,4,Q24,dev,1,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,993.079,1,0
+economy,4,Q25,dev,1,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1037.345,1,0
+economy,4,Q26,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,896.366,1,0
+economy,4,Q27,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,393.665,1,0
+economy,4,Q28,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,319.724,1,0
+economy,4,Q29,dev,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,321.719,1,0
+economy,4,Q30,test,1,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,309.3,1,0
+economy,4,Q31,test,1,H,,,held,0,,,,,,,1,1,3.562,0,0
+economy,4,Q32,dev,1,H,,,held,0,,,,,,,1,1,2.939,0,0
+economy,4,Q33,dev,1,H,,,held,0,,,,,,,1,1,1.883,0,0
+economy,4,Q34,dev,1,H,,,held,0,,,,,,,1,1,1.645,0,0
+economy,4,Q35,dev,1,H,,,held,0,,,,,,,1,1,1.872,0,0
+economy,4,Q36,dev,1,H,,,held,0,,,,,,,1,1,1.484,0,0
+economy,4,Q37,dev,1,H,,,held,0,,,,,,,1,1,1.209,0,0
+economy,4,Q38,dev,1,H,,,held,0,,,,,,,1,1,1.402,0,0
+economy,4,Q39,test,1,H,,,held,0,,,,,,,1,1,1.535,0,0
+economy,4,Q40,test,1,H,,,held,0,,,,,,,1,1,1.633,0,0
+economy,4,Q41,test,1,H,,,held,0,,,,,,,1,1,1.673,0,0
+economy,4,Q42,test,1,H,,,held,0,,,,,,,1,1,2.589,0,0
+economy,4,Q43,dev,1,H,,,held,0,,,,,,,1,1,2.859,0,0
+economy,4,Q44,dev,1,H,,,held,0,,,,,,,1,1,2.272,0,0
+economy,4,Q45,test,1,H,,,held,0,,,,,,,1,1,1.834,0,0
+economy,4,Q46,dev,1,H,,,held,0,,,,,,,1,1,1.557,0,0
+economy,4,Q47,dev,1,H,,,held,0,,,,,,,1,1,1.678,0,0
+economy,4,Q48,dev,1,H,,,held,0,,,,,,,1,1,1.957,0,0
+economy,4,Q49,test,1,H,,,held,0,,,,,,,1,1,1.735,0,0
+economy,4,Q50,test,1,H,,,held,0,,,,,,,1,1,1.291,0,0
+economy,4,Q01,dev,2,G,G D context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1051.991,1,0
+economy,4,Q02,dev,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,631.535,1,0
+economy,4,Q03,test,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,984.936,1,0
+economy,4,Q04,dev,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,774.492,1,0
+economy,4,Q05,test,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,862.213,1,0
+economy,4,Q06,dev,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,664.344,1,0
+economy,4,Q07,dev,2,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,648.94,1,0
+economy,4,Q08,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,894.954,1,0
+economy,4,Q09,test,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,913.425,1,0
+economy,4,Q10,dev,2,P,P D context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,808.777,1,0
+economy,4,Q11,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,643.959,1,0
+economy,4,Q12,dev,2,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,795.488,1,0
+economy,4,Q13,test,2,P,D P context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,648.932,1,0
+economy,4,Q14,dev,2,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,868.901,1,0
+economy,4,Q15,test,2,S,S D context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,569.939,1,0
+economy,4,Q16,dev,2,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,778.35,1,0
+economy,4,Q17,dev,2,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,607.97,1,0
+economy,4,Q18,test,2,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,976.288,1,0
+economy,4,Q19,dev,2,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,972.907,1,0
+economy,4,Q20,dev,2,A,A D context A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,956.518,1,0
+economy,4,Q21,dev,2,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,756.689,1,0
+economy,4,Q22,test,2,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,700.908,1,0
+economy,4,Q23,test,2,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,625.697,1,0
+economy,4,Q24,dev,2,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,931.408,1,0
+economy,4,Q25,dev,2,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,910.495,1,0
+economy,4,Q26,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,946.578,1,0
+economy,4,Q27,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,320.001,1,0
+economy,4,Q28,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,300.958,1,0
+economy,4,Q29,dev,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,313.93,1,0
+economy,4,Q30,test,2,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,312.611,1,0
+economy,4,Q31,test,2,H,,,held,0,,,,,,,1,1,1.666,0,0
+economy,4,Q32,dev,2,H,,,held,0,,,,,,,1,1,1.383,0,0
+economy,4,Q33,dev,2,H,,,held,0,,,,,,,1,1,1.258,0,0
+economy,4,Q34,dev,2,H,,,held,0,,,,,,,1,1,1.419,0,0
+economy,4,Q35,dev,2,H,,,held,0,,,,,,,1,1,1.3,0,0
+economy,4,Q36,dev,2,H,,,held,0,,,,,,,1,1,3.709,0,0
+economy,4,Q37,dev,2,H,,,held,0,,,,,,,1,1,1.27,0,0
+economy,4,Q38,dev,2,H,,,held,0,,,,,,,1,1,1.499,0,0
+economy,4,Q39,test,2,H,,,held,0,,,,,,,1,1,1.203,0,0
+economy,4,Q40,test,2,H,,,held,0,,,,,,,1,1,1.437,0,0
+economy,4,Q41,test,2,H,,,held,0,,,,,,,1,1,2.911,0,0
+economy,4,Q42,test,2,H,,,held,0,,,,,,,1,1,4.175,0,0
+economy,4,Q43,dev,2,H,,,held,0,,,,,,,1,1,3.561,0,0
+economy,4,Q44,dev,2,H,,,held,0,,,,,,,1,1,1.397,0,0
+economy,4,Q45,test,2,H,,,held,0,,,,,,,1,1,1.217,0,0
+economy,4,Q46,dev,2,H,,,held,0,,,,,,,1,1,1.394,0,0
+economy,4,Q47,dev,2,H,,,held,0,,,,,,,1,1,1.589,0,0
+economy,4,Q48,dev,2,H,,,held,0,,,,,,,1,1,1.529,0,0
+economy,4,Q49,test,2,H,,,held,0,,,,,,,1,1,1.202,0,0
+economy,4,Q50,test,2,H,,,held,0,,,,,,,1,1,1.573,0,0
+economy,4,Q01,dev,3,G,G D context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1017.355,1,0
+economy,4,Q02,dev,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,632.076,1,0
+economy,4,Q03,test,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,952.609,1,0
+economy,4,Q04,dev,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,923.791,1,0
+economy,4,Q05,test,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,1055.034,1,0
+economy,4,Q06,dev,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,683.205,1,0
+economy,4,Q07,dev,3,G,D G context G context,D G context,answered,0,1,1.0,1.0,1.0,0,0,,1,651.577,1,0
+economy,4,Q08,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,886.478,1,0
+economy,4,Q09,test,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,927.846,1,0
+economy,4,Q10,dev,3,P,P D context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,844.911,1,0
+economy,4,Q11,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,553.378,1,0
+economy,4,Q12,dev,3,P,D P context P other,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,795.22,1,0
+economy,4,Q13,test,3,P,D P context P db,D P context,answered,0,1,1.0,1.0,1.0,0,0,,1,672.212,1,0
+economy,4,Q14,dev,3,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,869.598,1,0
+economy,4,Q15,test,3,S,S D context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,584.482,1,0
+economy,4,Q16,dev,3,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,822.193,1,0
+economy,4,Q17,dev,3,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,616.723,1,0
+economy,4,Q18,test,3,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,943.069,1,0
+economy,4,Q19,dev,3,S,D S context S other,D S context,answered,0,1,1.0,1.0,1.0,0,0,,1,962.132,1,0
+economy,4,Q20,dev,3,A,A D context A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,1004.109,1,0
+economy,4,Q21,dev,3,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,761.607,1,0
+economy,4,Q22,test,3,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,716.943,1,0
+economy,4,Q23,test,3,A,A D other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,652.912,1,0
+economy,4,Q24,dev,3,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,868.579,1,0
+economy,4,Q25,dev,3,A,D A other A context,D A context,answered,0,1,1.0,1.0,1.0,0,0,,1,888.524,1,0
+economy,4,Q26,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,826.232,1,0
+economy,4,Q27,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,296.327,1,0
+economy,4,Q28,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,302.499,1,0
+economy,4,Q29,dev,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,300.991,1,0
+economy,4,Q30,test,3,R,db cache,db cache,answered,0,1,1.0,1.0,1.0,0,0,,1,291.094,1,0
+economy,4,Q31,test,3,H,,,held,0,,,,,,,1,1,1.607,0,0
+economy,4,Q32,dev,3,H,,,held,0,,,,,,,1,1,1.645,0,0
+economy,4,Q33,dev,3,H,,,held,0,,,,,,,1,1,1.533,0,0
+economy,4,Q34,dev,3,H,,,held,0,,,,,,,1,1,1.309,0,0
+economy,4,Q35,dev,3,H,,,held,0,,,,,,,1,1,1.267,0,0
+economy,4,Q36,dev,3,H,,,held,0,,,,,,,1,1,1.504,0,0
+economy,4,Q37,dev,3,H,,,held,0,,,,,,,1,1,1.362,0,0
+economy,4,Q38,dev,3,H,,,held,0,,,,,,,1,1,2.082,0,0
+economy,4,Q39,test,3,H,,,held,0,,,,,,,1,1,1.888,0,0
+economy,4,Q40,test,3,H,,,held,0,,,,,,,1,1,1.908,0,0
+economy,4,Q41,test,3,H,,,held,0,,,,,,,1,1,3.016,0,0
+economy,4,Q42,test,3,H,,,held,0,,,,,,,1,1,10.342,0,0
+economy,4,Q43,dev,3,H,,,held,0,,,,,,,1,1,5.749,0,0
+economy,4,Q44,dev,3,H,,,held,0,,,,,,,1,1,1.388,0,0
+economy,4,Q45,test,3,H,,,held,0,,,,,,,1,1,1.125,0,0
+economy,4,Q46,dev,3,H,,,held,0,,,,,,,1,1,1.819,0,0
+economy,4,Q47,dev,3,H,,,held,0,,,,,,,1,1,1.341,0,0
+economy,4,Q48,dev,3,H,,,held,0,,,,,,,1,1,1.296,0,0
+economy,4,Q49,test,3,H,,,held,0,,,,,,,1,1,2.853,0,0
+economy,4,Q50,test,3,H,,,held,0,,,,,,,1,1,1.651,0,0

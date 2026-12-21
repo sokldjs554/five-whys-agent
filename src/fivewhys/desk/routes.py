@@ -7,16 +7,23 @@ from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from fastapi import APIRouter, Header, HTTPException
+from pydantic import BaseModel, ConfigDict, StringConstraints, field_validator
 
-from .jobs import MAX_RUNTIME, JobStore
+from .jobs import MAX_RUNTIME, IdempotencyConflict, JobStore
 
 
 class Inquiry(BaseModel):
     model_config = ConfigDict(extra="forbid")
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=700)]
     engine: Literal["rules", "local"] = "rules"
+
+    @field_validator("question")
+    @classmethod
+    def reject_nul(cls, value: str) -> str:
+        if "\x00" in value:
+            raise ValueError("질문에는 NUL 문자를 포함할 수 없습니다.")
+        return value
 
 
 class Followup(BaseModel):
@@ -97,13 +104,22 @@ class Desk:
     def config(self):
         return {"mode":"live", "engines":["rules","local"], "max_question_length":700}
 
-    async def submit(self, req: Inquiry):
+    async def submit(
+        self,
+        req: Inquiry,
+        idempotency_key: Annotated[
+            str | None, Header(alias="Idempotency-Key", min_length=1, max_length=256)
+        ] = None,
+    ):
         try:
-            job_id = self.store.enqueue(req.question, req.engine)
+            job_id = self.store.enqueue(req.question, req.engine, idempotency_key=idempotency_key)
+        except IdempotencyConflict:
+            raise HTTPException(409, "같은 Idempotency-Key가 다른 질문 또는 엔진에 사용되었습니다.")
         except OverflowError:
             raise HTTPException(429, "대기열이 가득 찼습니다.", headers={"Retry-After":"5"})
+        status = self.store.read(job_id)["status"] if idempotency_key is not None else "queued"
         self.wake.set()
-        return {"id": job_id, "status": "queued", "status_url": f"/desk/jobs/{job_id}",
+        return {"id": job_id, "status": status, "status_url": f"/desk/jobs/{job_id}",
                 "result_url": f"/desk/jobs/{job_id}/result"}
 
     def job(self, job_id: str):

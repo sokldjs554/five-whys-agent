@@ -1,0 +1,191 @@
+LAST SEEN   TYPE      REASON                  OBJECT                                   MESSAGE
+103s        Normal    ScalingReplicaSet       deployment/api                           Scaled up replica set api-55fdc68db6 from 0 to 2
+103s        Normal    WaitForFirstConsumer    persistentvolumeclaim/store-broker-2     waiting for first consumer to be created before binding
+103s        Normal    SuccessfulCreate        statefulset/sentinel                     Create Claim store-sentinel-0 Pod sentinel-0 in StatefulSet sentinel success
+103s        Normal    SuccessfulCreate        replicaset/worker-57c66b8fbf             Created pod: worker-57c66b8fbf-rrs2h
+103s        Normal    SuccessfulCreate        replicaset/worker-57c66b8fbf             Created pod: worker-57c66b8fbf-pw8zl
+103s        Normal    Scheduled               pod/api-55fdc68db6-mp54x                 Successfully assigned fw-proof/api-55fdc68db6-mp54x to proof-worker3
+103s        Normal    WaitForPodScheduled     persistentvolumeclaim/store-sentinel-2   waiting for pod sentinel-2 to be scheduled
+103s        Normal    SuccessfulCreate        statefulset/broker                       Create Claim store-broker-2 Pod broker-2 in StatefulSet broker success
+103s        Normal    Provisioning            persistentvolumeclaim/store-broker-2     External provisioner is provisioning volume for claim "fw-proof/store-broker-2"
+103s        Normal    ScalingReplicaSet       deployment/model                         Scaled up replica set model-c7f8fc5c7 from 0 to 2
+103s        Normal    SuccessfulCreate        statefulset/sentinel                     Create Pod sentinel-0 in StatefulSet sentinel successful
+103s        Normal    SuccessfulCreate        statefulset/sentinel                     Create Claim store-sentinel-2 Pod sentinel-2 in StatefulSet sentinel success
+103s        Normal    SuccessfulCreate        replicaset/model-c7f8fc5c7               Created pod: model-c7f8fc5c7-bg4p5
+103s        Normal    Scheduled               pod/model-c7f8fc5c7-5wdnq                Successfully assigned fw-proof/model-c7f8fc5c7-5wdnq to proof-worker3
+103s        Normal    SuccessfulCreate        statefulset/broker                       Create Pod broker-0 in StatefulSet broker successful
+103s        Normal    Scheduled               pod/api-55fdc68db6-xhhdh                 Successfully assigned fw-proof/api-55fdc68db6-xhhdh to proof-worker2
+103s        Normal    ScalingReplicaSet       deployment/worker                        Scaled up replica set worker-57c66b8fbf from 0 to 2
+103s        Normal    Provisioning            persistentvolumeclaim/store-broker-1     External provisioner is provisioning volume for claim "fw-proof/store-broker-1"
+103s        Normal    Scheduled               pod/model-c7f8fc5c7-bg4p5                Successfully assigned fw-proof/model-c7f8fc5c7-bg4p5 to proof-worker
+103s        Normal    SuccessfulCreate        replicaset/model-c7f8fc5c7               Created pod: model-c7f8fc5c7-5wdnq
+103s        Normal    SuccessfulCreate        replicaset/api-55fdc68db6                Created pod: api-55fdc68db6-mp54x
+103s        Normal    SuccessfulCreate        replicaset/api-55fdc68db6                Created pod: api-55fdc68db6-xhhdh
+103s        Normal    Scheduled               pod/worker-57c66b8fbf-rrs2h              Successfully assigned fw-proof/worker-57c66b8fbf-rrs2h to proof-worker
+103s        Normal    SuccessfulCreate        statefulset/broker                       Create Claim store-broker-1 Pod broker-1 in StatefulSet broker success
+103s        Normal    SuccessfulCreate        statefulset/broker                       Create Claim store-broker-0 Pod broker-0 in StatefulSet broker success
+103s        Normal    SuccessfulCreate        statefulset/sentinel                     Create Claim store-sentinel-1 Pod sentinel-1 in StatefulSet sentinel success
+103s        Normal    WaitForFirstConsumer    persistentvolumeclaim/store-broker-0     waiting for first consumer to be created before binding
+103s        Normal    Provisioning            persistentvolumeclaim/store-sentinel-0   External provisioner is provisioning volume for claim "fw-proof/store-sentinel-0"
+103s        Normal    Provisioning            persistentvolumeclaim/store-broker-0     External provisioner is provisioning volume for claim "fw-proof/store-broker-0"
+103s        Normal    WaitForFirstConsumer    persistentvolumeclaim/store-sentinel-0   waiting for first consumer to be created before binding
+103s        Normal    WaitForPodScheduled     persistentvolumeclaim/store-sentinel-1   waiting for pod sentinel-1 to be scheduled
+103s        Normal    WaitForFirstConsumer    persistentvolumeclaim/store-broker-1     waiting for first consumer to be created before binding
+103s        Normal    Scheduled               pod/worker-57c66b8fbf-pw8zl              Successfully assigned fw-proof/worker-57c66b8fbf-pw8zl to proof-worker2
+101s        Normal    Started                 pod/worker-57c66b8fbf-rrs2h              Container started
+101s        Normal    Started                 pod/worker-57c66b8fbf-pw8zl              Container started
+101s        Normal    Created                 pod/worker-57c66b8fbf-pw8zl              Container created
+101s        Normal    Pulled                  pod/worker-57c66b8fbf-pw8zl              Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+101s        Normal    Pulled                  pod/model-c7f8fc5c7-bg4p5                Container image "fw-model:proof" already present on machine and can be accessed by the pod
+101s        Normal    Created                 pod/model-c7f8fc5c7-bg4p5                Container created
+101s        Normal    Started                 pod/model-c7f8fc5c7-bg4p5                Container started
+101s        Normal    Started                 pod/api-55fdc68db6-xhhdh                 Container started
+101s        Normal    Created                 pod/api-55fdc68db6-xhhdh                 Container created
+101s        Normal    Pulled                  pod/api-55fdc68db6-xhhdh                 Container image "fw-api:proof" already present on machine and can be accessed by the pod
+101s        Normal    Pulled                  pod/worker-57c66b8fbf-rrs2h              Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+101s        Normal    Started                 pod/model-c7f8fc5c7-5wdnq                Container started
+101s        Normal    Created                 pod/model-c7f8fc5c7-5wdnq                Container created
+101s        Normal    Pulled                  pod/model-c7f8fc5c7-5wdnq                Container image "fw-model:proof" already present on machine and can be accessed by the pod
+101s        Normal    Created                 pod/worker-57c66b8fbf-rrs2h              Container created
+101s        Normal    Started                 pod/api-55fdc68db6-mp54x                 Container started
+101s        Normal    Created                 pod/api-55fdc68db6-mp54x                 Container created
+101s        Normal    Pulled                  pod/api-55fdc68db6-mp54x                 Container image "fw-api:proof" already present on machine and can be accessed by the pod
+96s         Normal    ExternalProvisioning    persistentvolumeclaim/store-broker-0     Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+96s         Normal    ExternalProvisioning    persistentvolumeclaim/store-broker-2     Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+96s         Normal    ExternalProvisioning    persistentvolumeclaim/store-broker-1     Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+96s         Normal    ExternalProvisioning    persistentvolumeclaim/store-sentinel-0   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+91s         Warning   Unhealthy               pod/model-c7f8fc5c7-5wdnq                Startup probe failed: HTTP probe failed with statuscode: 503
+91s         Warning   Unhealthy               pod/model-c7f8fc5c7-bg4p5                Startup probe failed: HTTP probe failed with statuscode: 503
+84s         Normal    ProvisioningSucceeded   persistentvolumeclaim/store-broker-0     Successfully provisioned volume pvc-a3b39a2b-ee36-4b1e-affa-2ff38e5b8821
+84s         Normal    Scheduled               pod/broker-0                             Successfully assigned fw-proof/broker-0 to proof-worker2
+84s         Normal    Scheduled               pod/broker-1                             Successfully assigned fw-proof/broker-1 to proof-worker3
+84s         Normal    ProvisioningSucceeded   persistentvolumeclaim/store-sentinel-0   Successfully provisioned volume pvc-94bb2c1f-94a1-4a26-ac48-74f00ba0489a
+84s         Normal    ProvisioningSucceeded   persistentvolumeclaim/store-broker-1     Successfully provisioned volume pvc-b7bf8a6a-c474-4858-920c-56281b00eb03
+84s         Normal    ProvisioningSucceeded   persistentvolumeclaim/store-broker-2     Successfully provisioned volume pvc-c6794eef-461f-4b6f-b1ac-bb09f333c63a
+83s         Normal    Scheduled               pod/broker-2                             Successfully assigned fw-proof/broker-2 to proof-worker
+83s         Normal    Started                 pod/broker-0                             Container started
+83s         Normal    Pulled                  pod/broker-1                             Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+83s         Normal    Created                 pod/broker-1                             Container created
+83s         Normal    Scheduled               pod/sentinel-0                           Successfully assigned fw-proof/sentinel-0 to proof-worker2
+83s         Normal    Started                 pod/broker-1                             Container started
+83s         Normal    Created                 pod/broker-0                             Container created
+83s         Normal    Pulled                  pod/broker-0                             Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+83s         Normal    Provisioning            persistentvolumeclaim/store-sentinel-2   External provisioner is provisioning volume for claim "fw-proof/store-sentinel-2"
+83s         Normal    Provisioning            persistentvolumeclaim/store-sentinel-1   External provisioner is provisioning volume for claim "fw-proof/store-sentinel-1"
+82s         Normal    Started                 pod/sentinel-0                           Container started
+82s         Normal    Pulled                  pod/broker-2                             Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+82s         Normal    Created                 pod/broker-2                             Container created
+82s         Normal    Started                 pod/broker-2                             Container started
+82s         Normal    Pulled                  pod/sentinel-0                           Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+82s         Normal    Created                 pod/sentinel-0                           Container created
+81s         Normal    ExternalProvisioning    persistentvolumeclaim/store-sentinel-2   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+81s         Normal    ExternalProvisioning    persistentvolumeclaim/store-sentinel-1   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+80s         Normal    Scheduled               pod/sentinel-2                           Successfully assigned fw-proof/sentinel-2 to proof-worker3
+80s         Normal    ProvisioningSucceeded   persistentvolumeclaim/store-sentinel-2   Successfully provisioned volume pvc-bfe13349-c0d5-45bd-a964-5d60a586b7a5
+80s         Warning   Unhealthy               pod/worker-57c66b8fbf-rrs2h              Readiness probe failed: HTTP probe failed with statuscode: 503
+79s         Warning   Unhealthy               pod/api-55fdc68db6-xhhdh                 Startup probe failed: Get "http://10.244.2.2:9090/live": dial tcp 10.244.2.2:9090: connect: connection refused
+79s         Normal    Created                 pod/sentinel-2                           Container created
+79s         Normal    Started                 pod/sentinel-2                           Container started
+79s         Normal    Pulled                  pod/sentinel-2                           Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+79s         Normal    Scheduled               pod/sentinel-1                           Successfully assigned fw-proof/sentinel-1 to proof-worker
+79s         Normal    ProvisioningSucceeded   persistentvolumeclaim/store-sentinel-1   Successfully provisioned volume pvc-d64c2912-8ca4-4f9d-ada0-2fa34f5fd3a0
+79s         Warning   Unhealthy               pod/api-55fdc68db6-mp54x                 Startup probe failed: Get "http://10.244.1.3:9090/live": dial tcp 10.244.1.3:9090: connect: connection refused
+78s         Normal    Started                 pod/sentinel-1                           Container started
+78s         Normal    Created                 pod/sentinel-1                           Container created
+78s         Normal    Pulled                  pod/sentinel-1                           Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+77s         Warning   Unhealthy               pod/worker-57c66b8fbf-pw8zl              Readiness probe failed: HTTP probe failed with statuscode: 503
+77s         Warning   Unhealthy               pod/broker-2                             Startup probe failed: dial tcp 10.244.3.5:6379: connect: connection refused
+75s         Warning   Unhealthy               pod/broker-1                             Startup probe failed: dial tcp 10.244.1.5:6379: connect: connection refused
+63s         Normal    Created                 pod/model-c7f8fc5c7-sc6jm                Container created
+63s         Normal    Killing                 pod/broker-2                             Stopping container broker
+63s         Normal    Killing                 pod/worker-57c66b8fbf-rrs2h              Stopping container worker
+63s         Normal    SuccessfulCreate        replicaset/model-c7f8fc5c7               Created pod: model-c7f8fc5c7-sc6jm
+63s         Normal    Scheduled               pod/worker-57c66b8fbf-4jxrh              Successfully assigned fw-proof/worker-57c66b8fbf-4jxrh to proof-worker3
+63s         Normal    Killing                 pod/model-c7f8fc5c7-bg4p5                Stopping container model
+63s         Normal    Pulled                  pod/model-c7f8fc5c7-sc6jm                Container image "fw-model:proof" already present on machine and can be accessed by the pod
+63s         Normal    Killing                 pod/sentinel-1                           Stopping container sentinel
+63s         Normal    SuccessfulCreate        replicaset/worker-57c66b8fbf             Created pod: worker-57c66b8fbf-4jxrh
+63s         Normal    Scheduled               pod/model-c7f8fc5c7-sc6jm                Successfully assigned fw-proof/model-c7f8fc5c7-sc6jm to proof-worker2
+63s         Normal    Pulled                  pod/worker-57c66b8fbf-4jxrh              Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+63s         Normal    Created                 pod/worker-57c66b8fbf-4jxrh              Container created
+62s         Warning   FailedScheduling        pod/broker-2                             0/4 nodes are available: 1 node(s) had untolerated taint(s), 1 node(s) were unschedulable, 2 node(s) didn't match PersistentVolume's node affinity. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+62s         Warning   FailedScheduling        pod/sentinel-1                           0/4 nodes are available: 1 node(s) had untolerated taint(s), 1 node(s) were unschedulable, 2 node(s) didn't match PersistentVolume's node affinity. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+62s         Normal    Started                 pod/worker-57c66b8fbf-4jxrh              Container started
+62s         Normal    Started                 pod/model-c7f8fc5c7-sc6jm                Container started
+56s         Normal    Scheduled               pod/sentinel-1                           Successfully assigned fw-proof/sentinel-1 to proof-worker
+56s         Warning   FailedScheduling        pod/broker-2                             0/4 nodes are available: 2 node(s) didn't match PersistentVolume's node affinity, 2 node(s) had untolerated taint(s). preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+56s         Normal    Scheduled               pod/broker-2                             Successfully assigned fw-proof/broker-2 to proof-worker
+56s         Warning   FailedScheduling        pod/sentinel-1                           0/4 nodes are available: 2 node(s) didn't match PersistentVolume's node affinity, 2 node(s) had untolerated taint(s). preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+55s         Normal    Started                 pod/sentinel-1                           Container started
+55s         Normal    Pulled                  pod/broker-2                             Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+55s         Normal    Created                 pod/broker-2                             Container created
+55s         Normal    Started                 pod/broker-2                             Container started
+55s         Normal    Created                 pod/sentinel-1                           Container created
+55s         Normal    Pulled                  pod/sentinel-1                           Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+49s         Normal    Killing                 pod/model-c7f8fc5c7-5wdnq                Stopping container model
+49s         Normal    SuccessfulCreate        replicaset/worker-57c66b8fbf             Created pod: worker-57c66b8fbf-rvb8q
+49s         Normal    Scheduled               pod/api-55fdc68db6-g5cbz                 Successfully assigned fw-proof/api-55fdc68db6-g5cbz to proof-worker
+49s         Normal    Killing                 pod/worker-57c66b8fbf-4jxrh              Stopping container worker
+49s         Normal    Killing                 pod/sentinel-2                           Stopping container sentinel
+49s         Normal    Killing                 pod/broker-1                             Stopping container broker
+49s         Normal    Killing                 pod/api-55fdc68db6-mp54x                 Stopping container api
+49s         Normal    SuccessfulCreate        replicaset/api-55fdc68db6                Created pod: api-55fdc68db6-g5cbz
+49s         Normal    SuccessfulCreate        replicaset/model-c7f8fc5c7               Created pod: model-c7f8fc5c7-9md4s
+48s         Normal    Started                 pod/model-c7f8fc5c7-9md4s                Container started
+48s         Normal    Created                 pod/worker-57c66b8fbf-rvb8q              Container created
+48s         Normal    Scheduled               pod/worker-57c66b8fbf-rvb8q              Successfully assigned fw-proof/worker-57c66b8fbf-rvb8q to proof-worker
+48s         Normal    Created                 pod/api-55fdc68db6-g5cbz                 Container created
+48s         Normal    Started                 pod/worker-57c66b8fbf-rvb8q              Container started
+48s         Normal    Pulled                  pod/worker-57c66b8fbf-rvb8q              Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+48s         Normal    Started                 pod/api-55fdc68db6-g5cbz                 Container started
+48s         Normal    Pulled                  pod/api-55fdc68db6-g5cbz                 Container image "fw-api:proof" already present on machine and can be accessed by the pod
+48s         Normal    Scheduled               pod/model-c7f8fc5c7-9md4s                Successfully assigned fw-proof/model-c7f8fc5c7-9md4s to proof-worker
+48s         Normal    Created                 pod/model-c7f8fc5c7-9md4s                Container created
+48s         Normal    Pulled                  pod/model-c7f8fc5c7-9md4s                Container image "fw-model:proof" already present on machine and can be accessed by the pod
+47s         Warning   FailedScheduling        pod/sentinel-2                           0/4 nodes are available: 1 node(s) had untolerated taint(s), 1 node(s) were unschedulable, 2 node(s) didn't match PersistentVolume's node affinity. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+47s         Warning   FailedScheduling        pod/broker-1                             0/4 nodes are available: 1 node(s) had untolerated taint(s), 1 node(s) were unschedulable, 2 node(s) didn't match PersistentVolume's node affinity. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+47s         Normal    SuccessfulCreate        statefulset/sentinel                     Create Pod sentinel-2 in StatefulSet sentinel successful
+47s         Normal    SuccessfulCreate        statefulset/broker                       Create Pod broker-1 in StatefulSet broker successful
+39s         Warning   FailedScheduling        pod/broker-1                             0/4 nodes are available: 2 node(s) didn't match PersistentVolume's node affinity, 2 node(s) had untolerated taint(s). preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+39s         Normal    Pulled                  pod/broker-1                             Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+39s         Normal    Created                 pod/broker-1                             Container created
+39s         Normal    Started                 pod/broker-1                             Container started
+39s         Normal    Scheduled               pod/sentinel-2                           Successfully assigned fw-proof/sentinel-2 to proof-worker3
+39s         Normal    Pulled                  pod/sentinel-2                           Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+39s         Normal    Created                 pod/sentinel-2                           Container created
+39s         Normal    Scheduled               pod/broker-1                             Successfully assigned fw-proof/broker-1 to proof-worker3
+39s         Normal    Started                 pod/sentinel-2                           Container started
+31s         Normal    Started                 pod/api-55fdc68db6-tngmm                 Container started
+31s         Normal    Scheduled               pod/api-55fdc68db6-tngmm                 Successfully assigned fw-proof/api-55fdc68db6-tngmm to proof-worker3
+31s         Normal    Killing                 pod/sentinel-1                           Stopping container sentinel
+31s         Normal    SuccessfulCreate        replicaset/worker-57c66b8fbf             Created pod: worker-57c66b8fbf-z77zc
+31s         Warning   Unhealthy               pod/sentinel-1                           Readiness probe failed: dial tcp 10.244.3.8:26379: connect: connection refused
+31s         Normal    Killing                 pod/api-55fdc68db6-g5cbz                 Stopping container api
+31s         Normal    Started                 pod/worker-57c66b8fbf-z77zc              Container started
+31s         Normal    Created                 pod/worker-57c66b8fbf-z77zc              Container created
+31s         Normal    Killing                 pod/model-c7f8fc5c7-9md4s                Stopping container model
+31s         Normal    Scheduled               pod/model-c7f8fc5c7-d296t                Successfully assigned fw-proof/model-c7f8fc5c7-d296t to proof-worker3
+31s         Normal    Pulled                  pod/model-c7f8fc5c7-d296t                Container image "fw-model:proof" already present on machine and can be accessed by the pod
+31s         Normal    Created                 pod/model-c7f8fc5c7-d296t                Container created
+31s         Normal    SuccessfulCreate        replicaset/api-55fdc68db6                Created pod: api-55fdc68db6-tngmm
+31s         Normal    Started                 pod/model-c7f8fc5c7-d296t                Container started
+31s         Normal    Pulled                  pod/worker-57c66b8fbf-z77zc              Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+31s         Normal    Created                 pod/api-55fdc68db6-tngmm                 Container created
+31s         Normal    Pulled                  pod/api-55fdc68db6-tngmm                 Container image "fw-api:proof" already present on machine and can be accessed by the pod
+31s         Normal    Killing                 pod/broker-2                             Stopping container broker
+31s         Normal    SuccessfulCreate        replicaset/model-c7f8fc5c7               Created pod: model-c7f8fc5c7-d296t
+31s         Normal    Scheduled               pod/worker-57c66b8fbf-z77zc              Successfully assigned fw-proof/worker-57c66b8fbf-z77zc to proof-worker3
+31s         Normal    Killing                 pod/worker-57c66b8fbf-rvb8q              Stopping container worker
+30s         Normal    SuccessfulCreate        statefulset/sentinel                     Create Pod sentinel-1 in StatefulSet sentinel successful
+30s         Warning   FailedScheduling        pod/sentinel-1                           0/4 nodes are available: 1 node(s) had untolerated taint(s), 1 node(s) were unschedulable, 2 node(s) didn't match PersistentVolume's node affinity. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+29s         Warning   FailedScheduling        pod/broker-2                             0/4 nodes are available: 1 node(s) had untolerated taint(s), 1 node(s) were unschedulable, 2 node(s) didn't match PersistentVolume's node affinity. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+29s         Normal    SuccessfulCreate        statefulset/broker                       Create Pod broker-2 in StatefulSet broker successful
+23s         Warning   FailedScheduling        pod/sentinel-1                           0/4 nodes are available: 2 node(s) didn't match PersistentVolume's node affinity, 2 node(s) had untolerated taint(s). preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+23s         Normal    Scheduled               pod/sentinel-1                           Successfully assigned fw-proof/sentinel-1 to proof-worker
+23s         Normal    Scheduled               pod/broker-2                             Successfully assigned fw-proof/broker-2 to proof-worker
+22s         Normal    Started                 pod/sentinel-1                           Container started
+22s         Normal    Created                 pod/broker-2                             Container created
+22s         Normal    Started                 pod/broker-2                             Container started
+22s         Normal    Pulled                  pod/broker-2                             Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+22s         Normal    Pulled                  pod/sentinel-1                           Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+22s         Normal    Created                 pod/sentinel-1                           Container created

@@ -1,0 +1,46 @@
+NAME                    ENDPOINTS                                            AGE
+endpoints/api           10.244.1.2:9090,10.244.2.2:9090                      33s
+endpoints/api-peers     10.244.1.2:9090,10.244.2.2:9090                      32s
+endpoints/broker        10.244.1.6:6379,10.244.2.8:6379,10.244.3.6:6379      33s
+endpoints/model         10.244.1.3:9091,10.244.3.2:9091                      33s
+endpoints/model-peers   10.244.1.3:9091,10.244.3.2:9091                      32s
+endpoints/sentinel      10.244.1.7:26379,10.244.2.9:26379,10.244.3.7:26379   32s
+endpoints/worker        10.244.2.3:9092,10.244.3.3:9092                      33s
+
+NAME                          READY   STATUS    RESTARTS      AGE   IP           NODE            NOMINATED NODE   READINESS GATES
+pod/api-55fdc68db6-9x68p      1/1     Running   2 (17s ago)   33s   10.244.1.2   proof-worker2   <none>           <none>
+pod/api-55fdc68db6-x7jd6      1/1     Running   2 (17s ago)   33s   10.244.2.2   proof-worker    <none>           <none>
+pod/broker-0                  1/1     Running   0             33s   10.244.3.6   proof-worker3   <none>           <none>
+pod/broker-1                  1/1     Running   0             33s   10.244.2.8   proof-worker    <none>           <none>
+pod/broker-2                  1/1     Running   0             33s   10.244.1.6   proof-worker2   <none>           <none>
+pod/model-c7f8fc5c7-cjn7t     1/1     Running   0             33s   10.244.1.3   proof-worker2   <none>           <none>
+pod/model-c7f8fc5c7-vrkcx     1/1     Running   0             33s   10.244.3.2   proof-worker3   <none>           <none>
+pod/sentinel-0                1/1     Running   0             32s   10.244.2.9   proof-worker    <none>           <none>
+pod/sentinel-1                1/1     Running   0             32s   10.244.1.7   proof-worker2   <none>           <none>
+pod/sentinel-2                1/1     Running   0             32s   10.244.3.7   proof-worker3   <none>           <none>
+pod/worker-57c66b8fbf-88gxk   1/1     Running   0             33s   10.244.2.3   proof-worker    <none>           <none>
+pod/worker-57c66b8fbf-q9rl4   1/1     Running   0             33s   10.244.3.3   proof-worker3   <none>           <none>
+
+NAME                        READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/broker     3/3     33s   broker       redis:7.4-alpine
+statefulset.apps/sentinel   3/3     33s   sentinel     redis:7.4-alpine
+
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES            SELECTOR
+deployment.apps/api      2/2     2            2           33s   api          fw-api:proof      app=api
+deployment.apps/model    2/2     2            2           33s   model        fw-model:proof    app=model
+deployment.apps/worker   2/2     2            2           33s   worker       fw-worker:proof   app=worker
+
+NAME                                     STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/store-broker-0     Bound    pvc-c66410a1-f4e7-4890-9ba7-146829901e6b   300Mi      RWO            standard       <unset>                 33s   Filesystem
+persistentvolumeclaim/store-broker-1     Bound    pvc-ec4b6e5c-4f65-4fb0-836b-43e171b79a1d   300Mi      RWO            standard       <unset>                 33s   Filesystem
+persistentvolumeclaim/store-broker-2     Bound    pvc-71ee04e2-93c7-41dd-8f9f-dd9d76f8c38a   300Mi      RWO            standard       <unset>                 33s   Filesystem
+persistentvolumeclaim/store-sentinel-0   Bound    pvc-9331da96-f370-473d-99fa-6303c494319d   300Mi      RWO            standard       <unset>                 33s   Filesystem
+persistentvolumeclaim/store-sentinel-1   Bound    pvc-4235fbc1-9f39-47c5-85ee-b529be8f5cc3   300Mi      RWO            standard       <unset>                 32s   Filesystem
+persistentvolumeclaim/store-sentinel-2   Bound    pvc-c3df5cb2-7ec9-48f3-873b-c8a307996911   300Mi      RWO            standard       <unset>                 32s   Filesystem
+
+NAME                                  MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/api        1               N/A               1                     32s
+poddisruptionbudget.policy/broker     2               N/A               1                     32s
+poddisruptionbudget.policy/model      1               N/A               1                     32s
+poddisruptionbudget.policy/sentinel   2               N/A               1                     31s
+poddisruptionbudget.policy/worker     1               N/A               1                     31s

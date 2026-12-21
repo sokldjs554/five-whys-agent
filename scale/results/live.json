@@ -1,0 +1,38 @@
+{
+  "utc": "2026-12-15T04:33:35.508919+00:00",
+  "pages": {
+    "/": 200,
+    "/participate": 200,
+    "/participate?group=1": 200,
+    "/recheck": 200,
+    "/api/session": 200,
+    "/api/study": 200,
+    "/api/admin/field": 401
+  },
+  "release": "V19",
+  "chunkHashes": {
+    "/_next/static/chunks/09fgmve8s2by4.js": "bbc1bcca101c5e16000ffa7bfd5321a332a1c55ec270221e872c6126f9b9b9a3",
+    "/_next/static/chunks/444mn_apgz7d6.css": "384ba04f17292d1fd885d0ec937a2fefa34ddad05c6783f2f2fd6f31f343d156",
+    "/_next/static/chunks/2eo7eklgc86zl.js": "8a3d63ae8635080f2c5715f10c153b77e08d2c4fe69d62387f478a495f8d0c34"
+  },
+  "developerDbRow": {
+    "created": 1797309061.781,
+    "claimed": 1797309124.048,
+    "finished": 1797309158.328,
+    "category": "dev",
+    "engine": "local",
+    "status": "answered",
+    "release": "V19",
+    "calls": 1,
+    "model": "qwen2.5-0.5b-instruct",
+    "failure": null,
+    "contains504": true,
+    "hasChange": true
+  },
+  "render": {
+    "commit": "77d2a25c4d12b8cb2cd997f44533663b84a5e38a",
+    "plan": "free",
+    "status": "live"
+  },
+  "siteSource": "b93ab4e6f767be1529cceec7ddb9e38d10c4b472"
+}

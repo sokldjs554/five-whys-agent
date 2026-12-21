@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
+from collections.abc import Callable, Hashable
 from contextlib import asynccontextmanager
+from datetime import datetime
 from typing import Annotated, Literal
 
 from mcp import ClientSession, StdioServerParameters
@@ -138,6 +141,47 @@ def validate_plan(raw: list[dict]) -> list[dict]:
     return calls
 
 
+def _validate_timestamp(value: str) -> None:
+    try:
+        timestamp = datetime.fromisoformat(value)
+        if timestamp.utcoffset() is None:
+            raise ValueError("timezone required")
+    except ValueError as error:
+        raise DeskError("invalid_result") from error
+
+
+def validate_log_results(rows: list[dict], args: dict) -> None:
+    """Check typed log records against explicit filters, preserving source text."""
+    for row in rows:
+        _validate_timestamp(row["ts"])
+        for field in ("service", "level"):
+            if args.get(field) is not None and row[field] != args[field]:
+                raise DeskError("invalid_result")
+
+
+def validate_document_results(rows: list[dict], args: dict) -> None:
+    """Reject out-of-scope chunks and unusable bodies or ranking scores."""
+    for row in rows:
+        for field in ("doc", "section"):
+            if args.get(field) is not None and row[field] != args[field]:
+                raise DeskError("invalid_result")
+        if not row["text"].strip() or not math.isfinite(row["score"]) or row["score"] < 0:
+            raise DeskError("invalid_result")
+
+
+def validate_duplicate_records(rows: list[dict], key: Callable[[dict], Hashable]) -> list[dict]:
+    """Keep the first identical record in order; conflicting copies invalidate the batch."""
+    records = {}
+    for row in rows:
+        identity = key(row)
+        if identity in records:
+            if records[identity] != row:
+                raise DeskError("conflict")
+        else:
+            records[identity] = row
+    return list(records.values())
+
+
 async def read_rows(session, call, result_hook=None) -> list[dict]:
     name, args = call["tool"], call["input"]
     response = await session.call_tool(name, args)
@@ -158,6 +202,22 @@ async def read_rows(session, call, result_hook=None) -> list[dict]:
     if type(rows) is not list or len(rows) > limit:
         raise DeskError("invalid_result")
     try:
-        return [row.model_dump() for row in OUTPUTS[name].validate_python(rows)]
+        validated = [row.model_dump() for row in OUTPUTS[name].validate_python(rows)]
     except ValidationError as error:
         raise DeskError("invalid_result") from error
+    if name == "search_past_incidents":
+        validate_document_results(validated, args)
+        # Scoped comparisons require one raw result. Do not let deduplication
+        # hide extra rows; an empty result remains a normal evidence gap.
+        if (args.get("doc") is not None and args.get("section") is not None
+                and len(rows) > 1):
+            raise DeskError("conflict")
+        # A long section can yield several chunks. The wire schema has no chunk
+        # ID, so use the same (document, section, body) identity as evidence.py.
+        return validate_duplicate_records(validated, lambda row: (row["doc"], row["section"], row["text"]))
+    if name == "search_logs":
+        validate_log_results(validated, args)
+    else:
+        for row in validated:
+            _validate_timestamp(row["ts"])
+    return validate_duplicate_records(validated, lambda row: row["id"])

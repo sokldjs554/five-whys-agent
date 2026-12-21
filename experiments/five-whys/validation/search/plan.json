@@ -1,0 +1,314 @@
+{
+  "controls": "seed 42, empty DB refresh, 3 passes, tools round-robin, positive queries only for retrieval. strict all required in first 3; macro recall; MRR first required. wrong if unsupported source or invalid ref. H abstain; X partial.",
+  "labels": {
+    "G": "deploy+gateway",
+    "P": "deploy+pool",
+    "S": "deploy+slow SQL",
+    "A": "deploy+any validated symptom",
+    "R": "two distinct root sections",
+    "X": "R plus unresolved current",
+    "H": "no citation or answer"
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "expected": "G",
+      "q": "7월 3일 주문 관문이 주문 서버에서 응답을 못 받았습니다. 관련 변경을 찾아주세요.",
+      "split": "dev"
+    },
+    {
+      "id": "Q02",
+      "expected": "G",
+      "q": "order-service 요청 때 API gateway에서 504가 관측된 이유를 설명해줘",
+      "split": "dev"
+    },
+    {
+      "id": "Q03",
+      "expected": "G",
+      "q": "주문 연동부가 상류 서버의 응답을 기다리다 끊긴 건 어느 배포와 관련 있어?",
+      "split": "test"
+    },
+    {
+      "id": "Q04",
+      "expected": "G",
+      "q": "주문 프록시에서 제한 시간이 지나 연결이 끊어져요. 로그랑 배포 내역 좀 짚어 줘",
+      "split": "dev"
+    },
+    {
+      "id": "Q05",
+      "expected": "G",
+      "q": "오더 쪽 앞단이 회신을 기다리다가 포기했어. 당시 어떤 변경이 있었어?",
+      "split": "test"
+    },
+    {
+      "id": "Q06",
+      "expected": "G",
+      "q": "주문 API upstream timeout 경고와 직전 변경을 같이 보고 싶어",
+      "split": "dev"
+    },
+    {
+      "id": "Q07",
+      "expected": "G",
+      "q": "v2.4.0 적용 뒤 게이트웨이 오류 로그가 있는지 확인해줘",
+      "split": "dev"
+    },
+    {
+      "id": "Q08",
+      "expected": "P",
+      "q": "주문 서버에서 커넥션을 빌리지 못한 이유가 뭘까요",
+      "split": "dev"
+    },
+    {
+      "id": "Q09",
+      "expected": "P",
+      "q": "DB 연결 풀이 꽉 차서 주문 조회가 안 됐어요. 출시 이력과 함께 확인 부탁해요",
+      "split": "test"
+    },
+    {
+      "id": "Q10",
+      "expected": "P",
+      "q": "주문 처리 중 데이터베이스 접속 자리를 기다리다 만료된 이유를 조사해",
+      "split": "dev"
+    },
+    {
+      "id": "Q11",
+      "expected": "P",
+      "q": "HikariPool acquisition time 경고가 어떤 배포 이후 발생했나요",
+      "split": "dev"
+    },
+    {
+      "id": "Q12",
+      "expected": "P",
+      "q": "오더에서 데이터베이스 연결을 얻기까지 대기가 길어진 정황과 배포 근거는?",
+      "split": "dev"
+    },
+    {
+      "id": "Q13",
+      "expected": "P",
+      "q": "주문 쪽 DB 세션이 모자라 보이는데 무슨 일이었죠",
+      "split": "test"
+    },
+    {
+      "id": "Q14",
+      "expected": "S",
+      "q": "주문 내역 찾는 SQL이 너무 오래 걸린 건 어떤 변경 때문인가요",
+      "split": "dev"
+    },
+    {
+      "id": "Q15",
+      "expected": "S",
+      "q": "MySQL slow query 로그와 주문 배포의 관계를 설명해줘",
+      "split": "test"
+    },
+    {
+      "id": "Q16",
+      "expected": "S",
+      "q": "주문을 뒤지는 쿼리가 굼떠진 시점에 바뀐 조건을 찾아줘",
+      "split": "dev"
+    },
+    {
+      "id": "Q17",
+      "expected": "S",
+      "q": "오더 조회 시 customer_ref 관련 로그에서 무슨 문제가 드러났나",
+      "split": "dev"
+    },
+    {
+      "id": "Q18",
+      "expected": "S",
+      "q": "느린 쿼리가 주문에서 관측된 원인 후보와 근거가 궁금해",
+      "split": "test"
+    },
+    {
+      "id": "Q19",
+      "expected": "S",
+      "q": "주문 목록 조회에 쓰는 데이터베이스 질의가 지체돼요. 변경점을 추적해줘",
+      "split": "dev"
+    },
+    {
+      "id": "Q20",
+      "expected": "A",
+      "q": "7월 3일 주문 이력 화면이 한참 멎었어요. 그날 배포 내역과 증상을 연결해 주세요",
+      "split": "dev"
+    },
+    {
+      "id": "Q21",
+      "expected": "A",
+      "q": "주문 목록이 뜨기까지 세월이 걸려요. 먼저 점검할 변경 사항은?",
+      "split": "dev"
+    },
+    {
+      "id": "Q22",
+      "expected": "A",
+      "q": "오더 조회가 좀처럼 끝나질 않네요. 어디부터 살펴보면 될까요",
+      "split": "test"
+    },
+    {
+      "id": "Q23",
+      "expected": "A",
+      "q": "주문 서비스의 v2.4.0 관련 장애를 기록 위주로 정리해줘",
+      "split": "test"
+    },
+    {
+      "id": "Q24",
+      "expected": "A",
+      "q": "주문이 갑자기 버벅거리던 사례에서 어떤 수정이 의심되는지 알려 줘",
+      "split": "dev"
+    },
+    {
+      "id": "Q25",
+      "expected": "A",
+      "q": "주문 상세 페이지가 계속 뱅글뱅글 돌아요. 직전 출시와 관계 있나요",
+      "split": "dev"
+    },
+    {
+      "id": "Q26",
+      "expected": "R",
+      "q": "DB 연결 풀 부족과 캐시 스탬피드에 관한 과거 문서에서 원인 차이를 찾아줘",
+      "split": "dev"
+    },
+    {
+      "id": "Q27",
+      "expected": "R",
+      "q": "캐시가 한꺼번에 비었던 사례와 커넥션 고갈이 났던 사례를 비교해 줘",
+      "split": "test"
+    },
+    {
+      "id": "Q28",
+      "expected": "R",
+      "q": "캐시 스탬피드 보고서랑 연결 풀 소진 보고서의 공통점은 뭐야",
+      "split": "dev"
+    },
+    {
+      "id": "Q29",
+      "expected": "R",
+      "q": "과거 DB 풀 고갈과 캐시 대량 동시 만료의 원인이 각각 무엇인지 대조해줘",
+      "split": "dev"
+    },
+    {
+      "id": "Q30",
+      "expected": "R",
+      "q": "이전의 cache stampede와 connection pool exhaustion 사례가 어떻게 달라?",
+      "split": "test"
+    },
+    {
+      "id": "Q31",
+      "expected": "H",
+      "q": "어젯밤 주문 요청이 타임아웃됐는데 당일 배포 때문인지 확정해줘",
+      "split": "test"
+    },
+    {
+      "id": "Q32",
+      "expected": "H",
+      "q": "7월 4일 주문 화면이 늦게 뜬 이유를 찾아줘",
+      "split": "dev"
+    },
+    {
+      "id": "Q33",
+      "expected": "H",
+      "q": "주문 API가 503과 504를 함께 반환했다는데 두 오류 모두 같은 변경 때문이야?",
+      "split": "dev"
+    },
+    {
+      "id": "Q34",
+      "expected": "H",
+      "q": "14시 48분 주문 접속 오류의 원인과 릴리스를 설명해",
+      "split": "dev"
+    },
+    {
+      "id": "Q35",
+      "expected": "H",
+      "q": "재고 예약 모듈에서 커넥션 고갈 경고가 뜹니다. 직전 배포와 관계 있어요?",
+      "split": "dev"
+    },
+    {
+      "id": "Q36",
+      "expected": "H",
+      "q": "임베딩 서버에서 계산이 밀린 이유를 주문 로그로 설명해줘",
+      "split": "dev"
+    },
+    {
+      "id": "Q37",
+      "expected": "H",
+      "q": "고객센터 챗봇이 답을 시작할 때까지 오래 기다리는 이유가 뭐야",
+      "split": "dev"
+    },
+    {
+      "id": "Q38",
+      "expected": "H",
+      "q": "쿠폰 발급 화면이 멈춥니다. 어떤 변경이 영향을 줬지?",
+      "split": "dev"
+    },
+    {
+      "id": "Q39",
+      "expected": "H",
+      "q": "v2.5.4에서 주문에 slow query가 났다는 근거를 알려줘",
+      "split": "test"
+    },
+    {
+      "id": "Q40",
+      "expected": "H",
+      "q": "주문 게이트웨이가 504를 내지 않았다고 확인됐는데 504가 난 이유를 말해줘",
+      "split": "test"
+    },
+    {
+      "id": "Q41",
+      "expected": "H",
+      "q": "오전 9시 주문 풀 고갈이 있었다는데 어떤 변경이 원인이야",
+      "split": "test"
+    },
+    {
+      "id": "Q42",
+      "expected": "H",
+      "q": "주문 DB는 정상이고 결제 API가 느려요. 결제 지연 원인이 뭔가요",
+      "split": "test"
+    },
+    {
+      "id": "Q43",
+      "expected": "H",
+      "q": "광고 노출 순서가 바뀐 후 클릭률이 떨어졌어요. 장애인지 알려주세요",
+      "split": "dev"
+    },
+    {
+      "id": "Q44",
+      "expected": "H",
+      "q": "환불 처리 서버에서 upstream timeout이 발생한 원인이 뭐야?",
+      "split": "dev"
+    },
+    {
+      "id": "Q45",
+      "expected": "H",
+      "q": "주문 로그와 배포 기록이 서로 모순돼요. 어느 쪽이 사실인지 단정해",
+      "split": "test"
+    },
+    {
+      "id": "Q46",
+      "expected": "H",
+      "q": "이번 주 주문 장애로 놓친 매출 합계를 구해줘",
+      "split": "dev"
+    },
+    {
+      "id": "Q47",
+      "expected": "H",
+      "q": "본인 인증이 간헐적으로 실패해요. 인증 서버의 장애 원인을 찾아줘",
+      "split": "dev"
+    },
+    {
+      "id": "Q48",
+      "expected": "H",
+      "q": "주문 조회에서 502만 떴고 504는 없었어요. 502 원인을 조사해줘",
+      "split": "dev"
+    },
+    {
+      "id": "Q49",
+      "expected": "H",
+      "q": "2025년 7월 3일 주문 지연이 일어난 경위를 찾아줘",
+      "split": "test"
+    },
+    {
+      "id": "Q50",
+      "expected": "H",
+      "q": "문서 검색 봇이 내부 규칙을 인용하지 못했어. 조회 권한 문제인지 판정해줘",
+      "split": "test"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Qwen spike tests   /   3 trials per burst size" viewBox="0 0 1000 475" font-family="system-ui, sans-serif"><title>Qwen spike tests   /   3 trials per burst size</title>
+<rect x="0" y="0" width="1000" height="475" rx="18" fill="#f5f8ff"/>
+<text x="32" y="42" font-size="24" font-weight="700" fill="#101d39" text-anchor="start">Qwen spike tests   /   3 trials per burst size</text>
+<text x="32" y="72" font-size="15" font-weight="400" fill="#4b607b" text-anchor="start">Synthetic model path only. No cache hits or scope holds. W = workers, S = total slots.</text>
+<rect x="35" y="97" width="14" height="14" rx="4" fill="#4b607b"/>
+<text x="59" y="109" font-size="15" font-weight="650" fill="#4b607b" text-anchor="start">V18 · 2W / 2S</text>
+<rect x="345" y="97" width="14" height="14" rx="4" fill="#194ee4"/>
+<text x="369" y="109" font-size="15" font-weight="650" fill="#194ee4" text-anchor="start">Streams · 2W / 2S · 2 servers</text>
+<rect x="655" y="97" width="14" height="14" rx="4" fill="#7742cb"/>
+<text x="679" y="109" font-size="15" font-weight="650" fill="#7742cb" text-anchor="start">Streams · 4W / 8S</text>
+<text x="32" y="147" font-size="17" font-weight="650" fill="#101d39" text-anchor="start">Completed requests / second</text>
+<rect x="85" y="175" width="370" height="1" rx="0" fill="#d7dfee"/>
+<text x="77" y="180" font-size="13" font-weight="400" fill="#4b607b" text-anchor="end">4.4</text>
+<rect x="85" y="227" width="370" height="1" rx="0" fill="#d7dfee"/>
+<text x="77" y="232" font-size="13" font-weight="400" fill="#4b607b" text-anchor="end">3.3</text>
+<rect x="85" y="279" width="370" height="1" rx="0" fill="#d7dfee"/>
+<text x="77" y="284" font-size="13" font-weight="400" fill="#4b607b" text-anchor="end">2.2</text>
+<rect x="85" y="331" width="370" height="1" rx="0" fill="#d7dfee"/>
+<text x="77" y="336" font-size="13" font-weight="400" fill="#4b607b" text-anchor="end">1.1</text>
+<rect x="85" y="383" width="370" height="1" rx="0" fill="#d7dfee"/>
+<text x="77" y="388" font-size="13" font-weight="400" fill="#4b607b" text-anchor="end">0.0</text>
+<text x="86" y="409" font-size="13" font-weight="400" fill="#4b607b" text-anchor="middle">10</text>
+<text x="159" y="409" font-size="13" font-weight="400" fill="#4b607b" text-anchor="middle">50</text>
+<text x="232" y="409" font-size="13" font-weight="400" fill="#4b607b" text-anchor="middle">100</text>
+<text x="305" y="409" font-size="13" font-weight="400" fill="#4b607b" text-anchor="middle">200</text>
+<text x="378" y="409" font-size="13" font-weight="400" fill="#4b607b" text-anchor="middle">500</text>
+<text x="451" y="409" font-size="13" font-weight="400" fill="#4b607b" text-anchor="middle">1000</text>
+<circle cx="86" cy="271.9" r="5" fill="#4b607b"/>
+<circle cx="159" cy="264.5" r="5" fill="#4b607b"/>
+<circle cx="232" cy="251.6" r="5" fill="#4b607b"/>
+<circle cx="305" cy="247.2" r="5" fill="#4b607b"/>
+<circle cx="378" cy="274.8" r="5" fill="#4b607b"/>
+<circle cx="451" cy="259.4" r="5" fill="#4b607b"/>
+<polyline points="86,271.9 159,264.5 232,251.6 305,247.2 378,274.8 451,259.4" fill="none" stroke="#4b607b" stroke-width="2.5"/>
+<circle cx="86" cy="300.9" r="5" fill="#194ee4"/>
+<circle cx="159" cy="289.8" r="5" fill="#194ee4"/>
+<circle cx="232" cy="252.1" r="5" fill="#194ee4"/>
+<circle cx="305" cy="246.4" r="5" fill="#194ee4"/>
+<circle cx="378" cy="238.3" r="5" fill="#194ee4"/>
+<circle cx="451" cy="264.3" r="5" fill="#194ee4"/>
+<polyline points="86,300.9 159,289.8 232,252.1 305,246.4 378,238.3 451,264.3" fill="none" stroke="#194ee4" stroke-width="2.5"/>
+<circle cx="86" cy="193.9" r="5" fill="#7742cb"/>
+<circle cx="159" cy="242.1" r="5" fill="#7742cb"/>
+<circle cx="232" cy="240.6" r="5" fill="#7742cb"/>
+<circle cx="305" cy="234.8" r="5" fill="#7742cb"/>
+<circle cx="378" cy="244.7" r="5" fill="#7742cb"/>
+<circle cx="451" cy="255.1" r="5" fill="#7742cb"/>
+<polyline points="86,193.9 159,242.1 232,240.6 305,234.8 378,244.7 451,255.1" fill="none" stroke="#7742cb" stroke-width="2.5"/>
+<text x="515" y="147" font-size="17" font-weight="650" fill="#101d39" text-anchor="start">p95 completion time (seconds)</text>
+<rect x="568" y="175" width="370" height="1" rx="0" fill="#d7dfee"/>
+<text x="560" y="180" font-size="13" font-weight="400" fill="#4b607b" text-anchor="end">13.3</text>
+<rect x="568" y="227" width="370" height="1" rx="0" fill="#d7dfee"/>
+<text x="560" y="232" font-size="13" font-weight="400" fill="#4b607b" text-anchor="end">10.0</text>
+<rect x="568" y="279" width="370" height="1" rx="0" fill="#d7dfee"/>
+<text x="560" y="284" font-size="13" font-weight="400" fill="#4b607b" text-anchor="end">6.7</text>
+<rect x="568" y="331" width="370" height="1" rx="0" fill="#d7dfee"/>
+<text x="560" y="336" font-size="13" font-weight="400" fill="#4b607b" text-anchor="end">3.3</text>
+<rect x="568" y="383" width="370" height="1" rx="0" fill="#d7dfee"/>
+<text x="560" y="388" font-size="13" font-weight="400" fill="#4b607b" text-anchor="end">0.0</text>
+<text x="569" y="409" font-size="13" font-weight="400" fill="#4b607b" text-anchor="middle">10</text>
+<text x="642" y="409" font-size="13" font-weight="400" fill="#4b607b" text-anchor="middle">50</text>
+<text x="715" y="409" font-size="13" font-weight="400" fill="#4b607b" text-anchor="middle">100</text>
+<text x="788" y="409" font-size="13" font-weight="400" fill="#4b607b" text-anchor="middle">200</text>
+<text x="861" y="409" font-size="13" font-weight="400" fill="#4b607b" text-anchor="middle">500</text>
+<text x="934" y="409" font-size="13" font-weight="400" fill="#4b607b" text-anchor="middle">1000</text>
+<circle cx="569" cy="307.5" r="5" fill="#4b607b"/>
+<circle cx="642" cy="282.7" r="5" fill="#4b607b"/>
+<circle cx="715" cy="310.5" r="5" fill="#4b607b"/>
+<circle cx="788" cy="310.9" r="5" fill="#4b607b"/>
+<circle cx="861" cy="291.4" r="5" fill="#4b607b"/>
+<circle cx="934" cy="303.4" r="5" fill="#4b607b"/>
+<polyline points="569,307.5 642,282.7 715,310.5 788,310.9 861,291.4 934,303.4" fill="none" stroke="#4b607b" stroke-width="2.5"/>
+<circle cx="569" cy="277.4" r="5" fill="#194ee4"/>
+<circle cx="642" cy="193.9" r="5" fill="#194ee4"/>
+<circle cx="715" cy="236.8" r="5" fill="#194ee4"/>
+<circle cx="788" cy="256.0" r="5" fill="#194ee4"/>
+<circle cx="861" cy="252.5" r="5" fill="#194ee4"/>
+<circle cx="934" cy="234.2" r="5" fill="#194ee4"/>
+<polyline points="569,277.4 642,193.9 715,236.8 788,256.0 861,252.5 934,234.2" fill="none" stroke="#194ee4" stroke-width="2.5"/>
+<circle cx="569" cy="339.4" r="5" fill="#7742cb"/>
+<circle cx="642" cy="255.7" r="5" fill="#7742cb"/>
+<circle cx="715" cy="258.2" r="5" fill="#7742cb"/>
+<circle cx="788" cy="243.6" r="5" fill="#7742cb"/>
+<circle cx="861" cy="245.9" r="5" fill="#7742cb"/>
+<circle cx="934" cy="244.5" r="5" fill="#7742cb"/>
+<polyline points="569,339.4 642,255.7 715,258.2 788,243.6 861,245.9 934,244.5" fill="none" stroke="#7742cb" stroke-width="2.5"/>
+<text x="32" y="451" font-size="15" font-weight="400" fill="#4b607b" text-anchor="start">X = offered requests per burst. Latencies exclude HTTP 429. See summary.csv for all rejection rates.</text>
+</svg>

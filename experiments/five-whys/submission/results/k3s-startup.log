@@ -1,0 +1,3 @@
+time="2026-12-15T01:11:55Z" level=error msg="kubelet exited: failed to run Kubelet: failed to create kubelet: open /dev/kmsg: no such file or directory"
+E1215 01:12:18.844768      52 kubelet.go:1643] "Failed to start ContainerManager" err="mkdir /sys/fs/cgroup/kubepods: permission denied"
+time="2026-12-15T01:19:10Z" level=error msg="flannel exited: failed to register flannel network: operation not supported"

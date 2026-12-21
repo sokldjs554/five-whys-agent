@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 452" role="img" aria-label="검색 품질과 전체 응답 시간" font-family="Pretendard,Noto Sans KR,sans-serif">
+<title>검색 품질과 전체 응답 시간</title><rect width="1120" height="452" rx="18" fill="#f7f9ff"/>
+<text x="32" y="49" fill="#102556" font-size="29" font-weight="750">검색 품질과 전체 응답 시간</text>
+<text x="32" y="83" fill="#475980" font-size="17" font-weight="500">60문항 × 3회  ·  검색 평가는 근거가 있는 31문항  ·  모델 준비 요청 제외</text>
+<text x="32" y="134" fill="#102556" font-size="17" font-weight="650">누적 변경</text>
+<text x="265" y="134" fill="#102556" font-size="17" font-weight="650">필수 근거 전부 @3</text>
+<text x="549" y="134" fill="#102556" font-size="17" font-weight="650">Recall@3</text>
+<text x="833" y="134" fill="#102556" font-size="17" font-weight="650">평균 응답 시간</text>
+<text x="32" y="175" fill="#102556" font-size="18" font-weight="650">V16 기준</text>
+<rect x="265" y="161" width="161" height="14" rx="6" fill="#dfe7fe"/><rect x="265" y="161" width="31.16155" height="14" rx="6" fill="#2554dd"/>
+<text x="439" y="175" fill="#102556" font-size="17" font-weight="500">19.4%</text>
+<rect x="549" y="161" width="161" height="14" rx="6" fill="#dfe7fe"/><rect x="549" y="161" width="70.11228" height="14" rx="6" fill="#7443d7"/>
+<text x="723" y="175" fill="#102556" font-size="17" font-weight="500">43.5%</text>
+<rect x="833" y="161" width="161" height="14" rx="6" fill="#dfe7fe"/><rect x="833" y="161" width="63.853407334328054" height="14" rx="6" fill="#3457a8"/>
+<text x="1007" y="175" fill="#102556" font-size="17" font-weight="500">0.32초</text>
+<text x="32" y="229" fill="#102556" font-size="18" font-weight="650">MiniLM 결합</text>
+<rect x="265" y="215" width="161" height="14" rx="6" fill="#dfe7fe"/><rect x="265" y="215" width="31.16155" height="14" rx="6" fill="#2554dd"/>
+<text x="439" y="229" fill="#102556" font-size="17" font-weight="500">19.4%</text>
+<rect x="549" y="215" width="161" height="14" rx="6" fill="#dfe7fe"/><rect x="549" y="215" width="70.11228" height="14" rx="6" fill="#7443d7"/>
+<text x="723" y="229" fill="#102556" font-size="17" font-weight="500">43.5%</text>
+<rect x="833" y="215" width="161" height="14" rx="6" fill="#dfe7fe"/><rect x="833" y="215" width="136.1699330611993" height="14" rx="6" fill="#3457a8"/>
+<text x="1007" y="229" fill="#102556" font-size="17" font-weight="500">0.68초</text>
+<text x="32" y="283" fill="#102556" font-size="18" font-weight="650">+ 검색어 재작성</text>
+<rect x="265" y="269" width="161" height="14" rx="6" fill="#dfe7fe"/><rect x="265" y="269" width="31.16155" height="14" rx="6" fill="#2554dd"/>
+<text x="439" y="283" fill="#102556" font-size="17" font-weight="500">19.4%</text>
+<rect x="549" y="269" width="161" height="14" rx="6" fill="#dfe7fe"/><rect x="549" y="269" width="93.48465" height="14" rx="6" fill="#7443d7"/>
+<text x="723" y="283" fill="#102556" font-size="17" font-weight="500">58.1%</text>
+<rect x="833" y="269" width="161" height="14" rx="6" fill="#dfe7fe"/><rect x="833" y="269" width="148.09153637850707" height="14" rx="6" fill="#3457a8"/>
+<text x="1007" y="283" fill="#102556" font-size="17" font-weight="500">0.74초</text>
+<text x="32" y="337" fill="#102556" font-size="18" font-weight="650">+ 재정렬</text>
+<rect x="265" y="323" width="161" height="14" rx="6" fill="#dfe7fe"/><rect x="265" y="323" width="155.80614" height="14" rx="6" fill="#2554dd"/>
+<text x="439" y="337" fill="#102556" font-size="17" font-weight="500">96.8%</text>
+<rect x="549" y="323" width="161" height="14" rx="6" fill="#dfe7fe"/><rect x="549" y="323" width="155.80614" height="14" rx="6" fill="#7443d7"/>
+<text x="723" y="337" fill="#102556" font-size="17" font-weight="500">96.8%</text>
+<rect x="833" y="323" width="161" height="14" rx="6" fill="#dfe7fe"/><rect x="833" y="323" width="149.07407407407405" height="14" rx="6" fill="#3457a8"/>
+<text x="1007" y="337" fill="#102556" font-size="17" font-weight="500">0.75초</text>
+<text x="32" y="391" fill="#102556" font-size="18" font-weight="650">+ 범위 검증</text>
+<rect x="265" y="377" width="161" height="14" rx="6" fill="#dfe7fe"/><rect x="265" y="377" width="155.80614" height="14" rx="6" fill="#2554dd"/>
+<text x="439" y="391" fill="#102556" font-size="17" font-weight="500">96.8%</text>
+<rect x="549" y="377" width="161" height="14" rx="6" fill="#dfe7fe"/><rect x="549" y="377" width="155.80614" height="14" rx="6" fill="#7443d7"/>
+<text x="723" y="391" fill="#102556" font-size="17" font-weight="500">96.8%</text>
+<rect x="833" y="377" width="161" height="14" rx="6" fill="#dfe7fe"/><rect x="833" y="377" width="146.67992206320292" height="14" rx="6" fill="#3457a8"/>
+<text x="1007" y="391" fill="#102556" font-size="17" font-weight="500">0.74초</text>
+</svg>

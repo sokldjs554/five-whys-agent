@@ -1,0 +1,20 @@
+NAME                          READY   STATUS        RESTARTS   AGE   IP            NODE                  NOMINATED NODE   READINESS GATES
+pod/api-74dc544cfc-nxs5x      1/1     Running       0          56s   10.244.0.6    proof-control-plane   <none>           <none>
+pod/broker-566b55cd57-fsb74   1/1     Running       0          56s   10.244.0.5    proof-control-plane   <none>           <none>
+pod/model-7f4844fcb-7fdsz     1/1     Running       0          56s   10.244.0.7    proof-control-plane   <none>           <none>
+pod/worker-5ff988649b-k68hz   1/1     Terminating   0          32s   10.244.0.11   proof-control-plane   <none>           <none>
+pod/worker-5ff988649b-kghzc   0/1     Running       0          56s   10.244.0.8    proof-control-plane   <none>           <none>
+pod/worker-5ff988649b-kppt8   1/1     Terminating   0          18s   10.244.0.12   proof-control-plane   <none>           <none>
+pod/worker-5ff988649b-zmswc   1/1     Terminating   0          18s   10.244.0.13   proof-control-plane   <none>           <none>
+
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES             SELECTOR
+deployment.apps/api      1/1     1            1           56s   api          fw-api:proof       app=api
+deployment.apps/broker   1/1     1            1           56s   broker       redis:7.4-alpine   app=broker
+deployment.apps/model    1/1     1            1           56s   model        fw-model:proof     app=model
+deployment.apps/worker   0/1     1            0           56s   worker       fw-worker:proof    app=worker
+
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/api      ClusterIP   10.96.109.18    <none>        9090/TCP   56s   app=api
+service/broker   ClusterIP   10.96.195.115   <none>        6379/TCP   56s   app=broker
+service/model    ClusterIP   10.96.84.181    <none>        9091/TCP   56s   app=model
+service/worker   ClusterIP   10.96.66.65     <none>        9092/TCP   56s   app=worker

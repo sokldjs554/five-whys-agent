@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580" role="img"><title>모델을 제외한 인프라 · 동시 제출 실험</title><rect width="1100" height="580" rx="24" fill="#0b142e"/><g font-family="Pretendard, Noto Sans KR, sans-serif">
+<text x="36" y="48" fill="#f6f8ff" font-size="27" font-weight="700" text-anchor="start">모델을 제외한 인프라 · 동시 제출 실험</text>
+<text x="36" y="82" fill="#bac9e6" font-size="17" font-weight="400" text-anchor="start">같은 Kind 러너, 단계별 3회 합산    /    첫째 줄 V19 단일 Redis    ·    둘째 줄 V20 Sentinel</text>
+<text x="36" y="130" fill="#bac9e6" font-size="17" font-weight="400" text-anchor="start">제출 수</text>
+<text x="145" y="130" fill="#f6f8ff" font-size="18" font-weight="600" text-anchor="start">완료 TPS ↑</text>
+<text x="36" y="189" fill="#f6f8ff" font-size="20" font-weight="600" text-anchor="start">10</text>
+<rect x="145" y="169" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="145" y="169" width="52.01" height="13" rx="3" fill="#79b7ff"/>
+<text x="430" y="181" fill="#79b7ff" font-size="16" font-weight="500" text-anchor="end">213.98</text>
+<rect x="145" y="192" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="145" y="192" width="49.47" height="13" rx="3" fill="#b69cff"/>
+<text x="430" y="204" fill="#b69cff" font-size="16" font-weight="500" text-anchor="end">203.53</text>
+<text x="36" y="266" fill="#f6f8ff" font-size="20" font-weight="600" text-anchor="start">50</text>
+<rect x="145" y="246" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="145" y="246" width="208.00" height="13" rx="3" fill="#79b7ff"/>
+<text x="430" y="258" fill="#79b7ff" font-size="16" font-weight="500" text-anchor="end">855.68</text>
+<rect x="145" y="269" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="145" y="269" width="111.81" height="13" rx="3" fill="#b69cff"/>
+<text x="430" y="281" fill="#b69cff" font-size="16" font-weight="500" text-anchor="end">459.98</text>
+<text x="36" y="343" fill="#f6f8ff" font-size="20" font-weight="600" text-anchor="start">100</text>
+<rect x="145" y="323" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="145" y="323" width="203.76" height="13" rx="3" fill="#79b7ff"/>
+<text x="430" y="335" fill="#79b7ff" font-size="16" font-weight="500" text-anchor="end">838.22</text>
+<rect x="145" y="346" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="145" y="346" width="115.86" height="13" rx="3" fill="#b69cff"/>
+<text x="430" y="358" fill="#b69cff" font-size="16" font-weight="500" text-anchor="end">476.64</text>
+<text x="36" y="420" fill="#f6f8ff" font-size="20" font-weight="600" text-anchor="start">500</text>
+<rect x="145" y="400" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="145" y="400" width="189.71" height="13" rx="3" fill="#79b7ff"/>
+<text x="430" y="412" fill="#79b7ff" font-size="16" font-weight="500" text-anchor="end">780.42</text>
+<rect x="145" y="423" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="145" y="423" width="126.30" height="13" rx="3" fill="#b69cff"/>
+<text x="430" y="435" fill="#b69cff" font-size="16" font-weight="500" text-anchor="end">519.57</text>
+<text x="36" y="497" fill="#f6f8ff" font-size="20" font-weight="600" text-anchor="start">1,000</text>
+<rect x="145" y="477" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="145" y="477" width="174.97" height="13" rx="3" fill="#79b7ff"/>
+<text x="430" y="489" fill="#79b7ff" font-size="16" font-weight="500" text-anchor="end">719.81</text>
+<rect x="145" y="500" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="145" y="500" width="110.60" height="13" rx="3" fill="#b69cff"/>
+<text x="430" y="512" fill="#b69cff" font-size="16" font-weight="500" text-anchor="end">454.99</text>
+<text x="457" y="130" fill="#f6f8ff" font-size="18" font-weight="600" text-anchor="start">완료 p95 (초) ↓</text>
+<rect x="457" y="169" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="457" y="169" width="16.87" height="13" rx="3" fill="#79b7ff"/>
+<text x="742" y="181" fill="#79b7ff" font-size="16" font-weight="500" text-anchor="end">0.05</text>
+<rect x="457" y="192" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="457" y="192" width="17.51" height="13" rx="3" fill="#b69cff"/>
+<text x="742" y="204" fill="#b69cff" font-size="16" font-weight="500" text-anchor="end">0.05</text>
+<rect x="457" y="246" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="457" y="246" width="20.58" height="13" rx="3" fill="#79b7ff"/>
+<text x="742" y="258" fill="#79b7ff" font-size="16" font-weight="500" text-anchor="end">0.06</text>
+<rect x="457" y="269" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="457" y="269" width="36.92" height="13" rx="3" fill="#b69cff"/>
+<text x="742" y="281" fill="#b69cff" font-size="16" font-weight="500" text-anchor="end">0.10</text>
+<rect x="457" y="323" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="457" y="323" width="38.43" height="13" rx="3" fill="#79b7ff"/>
+<text x="742" y="335" fill="#79b7ff" font-size="16" font-weight="500" text-anchor="end">0.11</text>
+<rect x="457" y="346" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="457" y="346" width="70.86" height="13" rx="3" fill="#b69cff"/>
+<text x="742" y="358" fill="#b69cff" font-size="16" font-weight="500" text-anchor="end">0.20</text>
+<rect x="457" y="400" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="457" y="400" width="122.91" height="13" rx="3" fill="#79b7ff"/>
+<text x="742" y="412" fill="#79b7ff" font-size="16" font-weight="500" text-anchor="end">0.34</text>
+<rect x="457" y="423" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="457" y="423" width="176.35" height="13" rx="3" fill="#b69cff"/>
+<text x="742" y="435" fill="#b69cff" font-size="16" font-weight="500" text-anchor="end">0.49</text>
+<rect x="457" y="477" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="457" y="477" width="187.07" height="13" rx="3" fill="#79b7ff"/>
+<text x="742" y="489" fill="#79b7ff" font-size="16" font-weight="500" text-anchor="end">0.52</text>
+<rect x="457" y="500" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="457" y="500" width="208.00" height="13" rx="3" fill="#b69cff"/>
+<text x="742" y="512" fill="#b69cff" font-size="16" font-weight="500" text-anchor="end">0.58</text>
+<text x="769" y="130" fill="#f6f8ff" font-size="18" font-weight="600" text-anchor="start">HTTP 429 (%) ↓</text>
+<rect x="769" y="169" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="769" y="169" width="0.00" height="13" rx="3" fill="#79b7ff"/>
+<text x="1054" y="181" fill="#79b7ff" font-size="16" font-weight="500" text-anchor="end">0.00</text>
+<rect x="769" y="192" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="769" y="192" width="0.00" height="13" rx="3" fill="#b69cff"/>
+<text x="1054" y="204" fill="#b69cff" font-size="16" font-weight="500" text-anchor="end">0.00</text>
+<rect x="769" y="246" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="769" y="246" width="0.00" height="13" rx="3" fill="#79b7ff"/>
+<text x="1054" y="258" fill="#79b7ff" font-size="16" font-weight="500" text-anchor="end">0.00</text>
+<rect x="769" y="269" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="769" y="269" width="0.00" height="13" rx="3" fill="#b69cff"/>
+<text x="1054" y="281" fill="#b69cff" font-size="16" font-weight="500" text-anchor="end">0.00</text>
+<rect x="769" y="323" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="769" y="323" width="0.00" height="13" rx="3" fill="#79b7ff"/>
+<text x="1054" y="335" fill="#79b7ff" font-size="16" font-weight="500" text-anchor="end">0.00</text>
+<rect x="769" y="346" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="769" y="346" width="0.00" height="13" rx="3" fill="#b69cff"/>
+<text x="1054" y="358" fill="#b69cff" font-size="16" font-weight="500" text-anchor="end">0.00</text>
+<rect x="769" y="400" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="769" y="400" width="82.23" height="13" rx="3" fill="#79b7ff"/>
+<text x="1054" y="412" fill="#79b7ff" font-size="16" font-weight="500" text-anchor="end">39.53</text>
+<rect x="769" y="423" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="769" y="423" width="88.19" height="13" rx="3" fill="#b69cff"/>
+<text x="1054" y="435" fill="#b69cff" font-size="16" font-weight="500" text-anchor="end">42.40</text>
+<rect x="769" y="477" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="769" y="477" width="128.68" height="13" rx="3" fill="#79b7ff"/>
+<text x="1054" y="489" fill="#79b7ff" font-size="16" font-weight="500" text-anchor="end">61.87</text>
+<rect x="769" y="500" width="208.00" height="13" rx="3" fill="#1d2d51"/>
+<rect x="769" y="500" width="146.15" height="13" rx="3" fill="#b69cff"/>
+<text x="1054" y="512" fill="#b69cff" font-size="16" font-weight="500" text-anchor="end">70.27</text>
+<text x="36" y="557" fill="#bac9e6" font-size="16" font-weight="400" text-anchor="start">한 번에 보낸 요청 수와 동시 추론 수는 다릅니다. 지연은 완료된 요청만 집계합니다.</text>
+</g></svg>

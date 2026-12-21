@@ -1,0 +1,20 @@
+NAME                          READY   STATUS    RESTARTS   AGE     IP            NODE                  NOMINATED NODE   READINESS GATES
+pod/api-74dc544cfc-9k54r      1/1     Running   0          5m49s   10.244.0.6    proof-control-plane   <none>           <none>
+pod/broker-566b55cd57-2qv8r   1/1     Running   0          5m49s   10.244.0.5    proof-control-plane   <none>           <none>
+pod/model-7f4844fcb-49m4w     1/1     Running   0          3m51s   10.244.0.15   proof-control-plane   <none>           <none>
+pod/worker-5ff988649b-txddx   1/1     Running   0          3m7s    10.244.0.21   proof-control-plane   <none>           <none>
+
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES             SELECTOR
+deployment.apps/api      1/1     1            1           5m49s   api          fw-api:proof       app=api
+deployment.apps/broker   1/1     1            1           5m49s   broker       redis:7.4-alpine   app=broker
+deployment.apps/model    1/1     1            1           5m49s   model        fw-model:proof     app=model
+deployment.apps/worker   1/1     1            1           5m49s   worker       fw-worker:proof    app=worker
+
+NAME             TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE     SELECTOR
+service/api      ClusterIP   10.96.32.23    <none>        9090/TCP   5m49s   app=api
+service/broker   ClusterIP   10.96.120.94   <none>        6379/TCP   5m49s   app=broker
+service/model    ClusterIP   10.96.9.111    <none>        9091/TCP   5m49s   app=model
+service/worker   ClusterIP   10.96.41.189   <none>        9092/TCP   5m49s   app=worker
+
+NAME                                         REFERENCE           TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/worker   Deployment/worker   cpu: 10%/75%   1         4         1          3m3s
