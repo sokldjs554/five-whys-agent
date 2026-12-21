@@ -1,0 +1,29 @@
+--- a/worker/quality.mjs
++++ b/worker/quality.mjs
+@@ -509,6 +509,14 @@
+     adviceText += " " + next;
+     followUp = ask;
+   }
++  // Preserve draft diagnostics when replacing the worker's answer with
++  // the independent final evidence check. Never use a self-rating as proof.
++  const validation = r.steps.find(s => s.tool === "verify")?.data?.validation;
++  const draft = validation?.draftReview;
++  const extra = validation
++    ? " · MCP 검증 " + validation.validatedCalls + "건 · 재검색 " + validation.retrievalRetries + "회" +
++      (draft ? " · AI 초안 검토 " + (draft.unavailable ? "판단 보류" : draft.reason) : "")
++    : "";
+   const partial = plan.pending.length > 0;
+   const steps = [
+     ...r.steps.filter((s) => s.tool !== "verify"),
+@@ -525,9 +533,9 @@
+     {
+       tool: "verify",
+       title: "질문과 근거 대조",
+-      detail: partial ? "일부 확인 · 미확인 항목 보류" : "원문과 인용 확인",
++      detail: (partial ? "일부 확인 · 미확인 항목 보류" : "원문과 인용 확인") + extra,
+       ms: r.timings?.verifyMs ?? null,
+-      data: { query: plan.query, answer: points, unresolved: plan.pending },
++      data: { query: plan.query, answer: points, unresolved: plan.pending, ...(validation ? {validation} : {}) },
+     },
+   ];
+   return {
