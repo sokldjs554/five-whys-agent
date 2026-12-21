@@ -4,6 +4,8 @@
 
 [**공개 서비스**](https://five-whys-ai.ykh13571.chatgpt.site/) · [**저장된 조사 바로 열기**](https://five-whys-ai.ykh13571.chatgpt.site/#examples/qwen-after-reply-0) · [**실습**](https://five-whys-ai.ykh13571.chatgpt.site/practice) · [**3분 시연**](../scale/ha/REPRODUCE.md)
 
+[**신규 외부 평가 참여**](https://five-whys-ai.ykh13571.chatgpt.site/participate?wave=21b) · [**공개 로그 8종 검증**](../experiments/v22/README.md) · [Qwen·MiniLM CPU 실측 및 GPU 실험 노트북](../experiments/v22/FiveWhys_GPU.ipynb)
+
 ## 통합 코드와 검증 결과
 
 [**전체 회귀 검사 · 620건**](https://github.com/sokldjs554/five-whys-agent/actions/workflows/incident-desk.yml)　[여섯 기능의 커밋과 재현 방법](../docs/desk/integration.md) · [V21 배포 PR](https://github.com/sokldjs554/five-whys-agent/pull/6)
