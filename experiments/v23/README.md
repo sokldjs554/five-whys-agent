@@ -86,19 +86,21 @@ python smoke.py
 python experiments/v23/verify.py --gpu /path/to/fivewhys-routing-gpu.json
 ```
 
-GPU판은 두 평가의 기본 방식을 FP16으로 재실행한다. 릿지와 기존 4문항은 제외한다. 검산은 파일의 입력 해시·순서·반복·예측·집계 일관성을 확인한다. 장치 실재를 인증하지는 않는다. 새 노트북은 형식 및 구문 검사, CPU 대체 경로에서 두 표본씩 확인했다. GPU 결과는 아직 없다.
+GPU판은 두 평가의 기본 방식을 FP16으로 재실행한다. 릿지와 기존 4문항은 제외한다. 검산은 파일의 입력 해시·순서·반복·예측·집계 일관성을 확인한다. 장치 실재를 인증하지는 않는다. 새 노트북은 형식 및 구문 검사, CPU 대체 경로에서 두 표본씩 확인했다. 이 노트북의 GPU 결과는 아직 없다.
 
 ### Hugging Face ZeroGPU 공개 시연
+
+[데모 실행](https://huggingface.co/spaces/ghqrh/five-whys-router) · [실행 환경과 응답, 오류 및 단건 재현](ZEROGPU.md)
 
 1. [계정을 생성](https://huggingface.co/join)하고 이메일을 인증한다. [공식 조건](https://huggingface.co/docs/hub/spaces-zerogpu)에 따라 정상 상태의 개인 계정이 가입 후 30일을 넘기면 무료 ZeroGPU Space를 2개까지 호스팅할 수 있다. 생성 화면에서 무료 여부를 다시 확인한다.
 2. [새 Space](https://huggingface.co/new-space)에서 five-whys-router, Gradio, Blank, Public, 무료 ZeroGPU를 선택한다. 무료 선택이 없으면 중단한다.
 3. [배포 ZIP](https://codeload.github.com/sokldjs554/five-whys-agent/zip/refs/heads/space-v23)을 풀고 Files → Add file → Upload files에서 내부의 파일 6개만 루트에 올린다. 초기 README는 패키지의 README로 교체한다. 운영 키나 질문 원문은 필요 없다.
-4. Running 상태에서 예시를 골라 실행한다. 응답의 device에 GPU 이름이 표시되는지 확인한다. 로컬에서 아래 명령으로 네 번의 공개 응답을 확인할 수 있다.
+4. Running 상태에서 예시를 골라 실행한다. 응답의 device에 GPU 이름이 표시되는지 확인한다. 로컬에서 아래 명령으로 예시 한 건을 확인할 수 있다.
 
 ```bash
 cd experiments/v23
 python -m pip install 'gradio_client==1.13.3'
-python smoke.py USERNAME/five-whys-router
+python smoke.py USERNAME/five-whys-router --case 2
 ```
 
-[Gradio 앱](space/app.py)은 합성 예시 7종으로 제한되며 실제 서비스 DB에 접근하지 않는다. [로컬 CPU HTTP 검사 4건](results/gradio-cpu.json)을 통과했다. ZeroGPU 전용 PyTorch 2.8.0 조합과 공개 엔드포인트는 미검증이다. [기존 T4 실측](../v22/GPU.md)과 구분한다.
+[Gradio 앱](space/app.py)은 합성 예시 7종으로 제한되며 실제 서비스 DB에 접근하지 않는다. [로컬 CPU HTTP 검사 4건](results/gradio-cpu.json)을 통과했다. ZeroGPU 공개 경로에서 GPU 응답 3건과 비로그인 호출 한도 오류 1건을 확인했다. [기존 T4 실측](../v22/GPU.md)과 구분한다.

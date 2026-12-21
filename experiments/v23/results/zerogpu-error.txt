@@ -1,0 +1,2 @@
+Case 4, /route, gradio_client 1.13.3
+gradio_client.exceptions.AppError: You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens

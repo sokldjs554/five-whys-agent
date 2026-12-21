@@ -33,10 +33,12 @@
 | MCP 서버 개발 및 운영 | [서버 구현](../../src/fivewhys/mcp_server/server.py), [stdio 연동과 임베딩 중단 실험](../../docs/desk/verification/README.md). 공개 서버는 프로세스 내부 MCP를 쓴다. 별도 상용 MCP 서비스 장기 운영은 확인하지 않았다. |
 | Redis·Kubernetes 실무 활용 | [공개 Redis Streams](../../deploy/v21/backend/dispatch.py), [Kind 다중 노드](RUNS.md), [Sentinel 복제 유실](REDIS.md). 운영 DB는 D1이다. [K3s에서 Linux VM 3대로 Qwen 조사](../../experiments/v23/K3S.md)도 실행했다. VM은 같은 러너를 공유하며 독립 클라우드 인스턴스 간 운영은 미검증이다. |
 | 벡터 검색·RAG 구축 | [검색기](../../src/fivewhys/rag/retriever.py), [과거 검색 실험](../../experiments/five-whys/submission/SEARCH.md), [임베딩 계약 테스트](../../tests/test_index_contracts.py). 공개판은 해시 벡터를 쓴다. |
-| LLM·임베딩 서빙 및 대규모 처리·최적화 | [Qwen + MiniLM 분리 실행, 10만 합성 벡터](../../docs/desk/verification/README.md), [1시간 Kind와 동시 제출](LOAD.md). 1,000건 동시 제출은 합성 요청이다. 별도로 [Colab T4에서 Qwen 도구 선택과 MiniLM 임베딩을 HTTP로 측정](../../experiments/v22/GPU.md)했다. [도구 선택 비교](../../experiments/v23/README.md)는 CPU에서 합성 90개와 추가 45개로 검증했다. 상시 GPU 운영과 대규모 실사용자 처리는 미검증이다. |
+| LLM·임베딩 서빙 및 대규모 처리·최적화 | [Qwen + MiniLM 분리 실행, 10만 합성 벡터](../../docs/desk/verification/README.md), [1시간 Kind와 동시 제출](LOAD.md). 1,000건 동시 제출은 합성 요청이다. 별도로 [Colab T4에서 Qwen 도구 선택과 MiniLM 임베딩을 HTTP로 측정](../../experiments/v22/GPU.md)했다. [도구 선택 비교](../../experiments/v23/README.md)는 CPU에서 합성 90개와 추가 45개로 검증했다. [공개 ZeroGPU](../../experiments/v23/ZEROGPU.md)에서 실제 GPU 응답 3건과 한도 오류 1건을 확인했다. 상시 GPU 운영과 대규모 실사용자 처리는 미검증이다. |
 | 직접 실험한 사이드 프로젝트·기술 공유 | [기능 단위 원본 커밋](../../docs/desk/integration.md), [공개 코드와 재현 절차](../../docs/desk/verification/README.md). 외부 오픈소스 프로젝트에 병합된 기여 이력은 별도 사항이다. |
 
 ## 수행 범위
+
+- 지원자가 Hugging Face Space를 만들고 배포 파일을 업로드했다. Codex가 배포 파일 대조와 공개 API 검증을 수행했다.
 
 - 지원자가 [노트북](../../experiments/v22/FiveWhys_GPU.ipynb)을 직접 실행해 CPU와 Tesla T4 결과를 수집했다. [원본과 검산 방법](../../experiments/v22/GPU.md)
 - 지원자는 외부 참여자를 모집하고 피드백을 수집했다. AI 도움을 받아 검색 재정렬, 조건부 재검색, MCP 반환 검증, 요청 멱등성, Redis 작업 회수, 인용 집계·채점 검증 코드를 작성하고 테스트 및 수정한 뒤 기능별로 푸시했다. [원본 변경 목록](../../docs/desk/integration.md#변경-이력과-검증-기준)

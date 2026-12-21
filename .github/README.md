@@ -4,6 +4,10 @@
 
 [**공개 서비스**](https://five-whys-ai.ykh13571.chatgpt.site/) · [**저장된 조사 바로 열기**](https://five-whys-ai.ykh13571.chatgpt.site/#examples/qwen-after-reply-0) · [**실습**](https://five-whys-ai.ykh13571.chatgpt.site/practice) · [**3분 시연**](../scale/ha/REPRODUCE.md)
 
+[**ZeroGPU 공개 시연**](https://huggingface.co/spaces/ghqrh/five-whys-router) · [**실측 응답과 한도 오류**](../experiments/v23/ZEROGPU.md)
+
+공개 Gradio API에서 Qwen과 MiniLM으로 첫 조사 도구를 선택합니다. GPU 응답 3건을 확인했고 네 번째 호출은 비로그인 한도에 걸렸습니다. 실제 사고 조사와 피드백은 위 공개 서비스에서 이용할 수 있습니다.
+
 [**신규 외부 평가 참여**](https://five-whys-ai.ykh13571.chatgpt.site/participate?wave=21b) · [**공개 로그 8종 검증**](../experiments/v22/README.md) · [**Colab T4 실측과 원본**](../experiments/v22/GPU.md) · [실행 노트북](../experiments/v22/FiveWhys_GPU.ipynb)
 
 Colab에서 Qwen의 첫 도구 선택을 측정했습니다. 예열 후 단건 HTTP 중앙값은 CPU FP32 808.5ms, T4 FP16 40.7ms였습니다. 첫 T4 요청은 6.99초였고, 두 환경 모두 합성 질문 4개 중 2개에서 올바른 도구를 골랐습니다.

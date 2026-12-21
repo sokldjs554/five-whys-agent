@@ -1,0 +1,54 @@
+{
+  "space": "ghqrh/five-whys-router",
+  "sha": "26c95c356b68606778538732fb5dcbb490aae848",
+  "hardware": {
+    "current": "zero-a10g",
+    "requested": "zero-a10g"
+  },
+  "client": "1.13.3",
+  "endpoint": "/route",
+  "requests": [
+    {
+      "case": 1,
+      "utc": "2026-12-21T06:55:44.310231+00:00",
+      "elapsed_ms": 2350.31,
+      "result": {
+        "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+        "qwen": "로그 조회",
+        "qwen_ko": "로그 조회",
+        "retrieved": "로그 조회",
+        "selected": "로그 조회",
+        "basis": "자료 종류 명시",
+        "model_pair_ms": 650.49
+      }
+    },
+    {
+      "case": 2,
+      "utc": "2026-12-21T06:55:46.661422+00:00",
+      "elapsed_ms": 503.58,
+      "result": {
+        "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+        "qwen": "로그 조회",
+        "qwen_ko": "로그 조회",
+        "retrieved": "변경 이력",
+        "selected": "변경 이력",
+        "basis": "자료 종류 명시",
+        "model_pair_ms": 34.21
+      }
+    },
+    {
+      "case": 3,
+      "utc": "2026-12-21T06:55:47.166219+00:00",
+      "elapsed_ms": 516.8,
+      "result": {
+        "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+        "qwen": "로그 조회",
+        "qwen_ko": "변경 이력",
+        "retrieved": "과거 보고서",
+        "selected": "과거 보고서",
+        "basis": "자료 종류 명시",
+        "model_pair_ms": 35.31
+      }
+    }
+  ]
+}
