@@ -182,6 +182,27 @@ def validate_duplicate_records(rows: list[dict], key: Callable[[dict], Hashable]
     return list(records.values())
 
 
+def decode_rows(payload: str) -> list:
+    """Reject ambiguous fields before any adapter can filter and reserialize rows."""
+    def unique_fields(pairs):
+        row = {}
+        for key, value in pairs:
+            if key in row:
+                raise DeskError("invalid_result")
+            row[key] = value
+        return row
+
+    if not isinstance(payload, str) or len(payload) > 64_000:
+        raise DeskError("invalid_result")
+    try:
+        rows = json.loads(payload, object_pairs_hook=unique_fields)
+    except (ValueError, RecursionError) as error:
+        raise DeskError("invalid_result") from error
+    if not isinstance(rows, list):
+        raise DeskError("invalid_result")
+    return rows
+
+
 async def read_rows(session, call, result_hook=None) -> list[dict]:
     name, args = call["tool"], call["input"]
     response = await session.call_tool(name, args)
@@ -189,13 +210,7 @@ async def read_rows(session, call, result_hook=None) -> list[dict]:
         raise DeskError("tool_error")
     if len(response.content) != 1 or response.content[0].type != "text":
         raise DeskError("invalid_result")
-    payload = response.content[0].text
-    if len(payload) > 64_000:
-        raise DeskError("invalid_result")
-    try:
-        rows = json.loads(payload)
-    except ValueError as error:
-        raise DeskError("invalid_result") from error
+    rows = decode_rows(response.content[0].text)
     if result_hook:
         rows = result_hook(name, rows)
     limit = args.get("limit", args.get("k", 32))

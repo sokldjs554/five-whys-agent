@@ -299,7 +299,7 @@ class ObservedSession:
             or response.content[0].type != "text"
         ):
             return response
-        rows = json.loads(response.content[0].text)
+        rows = mcp_tools.decode_rows(response.content[0].text)
         if self.minutes and name != "search_past_incidents":
             start = WINDOW_END - timedelta(minutes=self.minutes)
             validated = mcp_tools.OUTPUTS[name].validate_python(rows)

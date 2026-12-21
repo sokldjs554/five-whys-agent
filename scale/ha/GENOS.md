@@ -1,27 +1,42 @@
-# 제논 공고 대조와 직접 검산 범위
+# 제논 GenOS AI Engineer 전환형 인턴 공고 대조
 
-[GenOS AI Engineer 전환형 인턴 원문](https://genon.ninehire.site/job_posting/uIRXtx5v)을 2026-12-16 다시 읽어 주요 업무·자격 요건·우대 사항을 대조했다. 이 표의 목적은 코드나 원자료로 확인할 수 있는 부분을 구분하는 것이다.
+[제논 공고 원문](https://genon.ninehire.site/job_posting/uIRXtx5v) · [공개 서비스](https://five-whys-ai.ykh13571.chatgpt.site/) · [V21 운영 경로](../../deploy/v21/README.md) · [직접 구현한 여섯 기능의 커밋](../../docs/desk/integration.md) · [추가 격리 검증](../../docs/desk/verification/README.md)
 
-| 구분 | 공고 항목 | 구현·검증 자료 | 증거의 경계 |
-|---|---|---|---|
-| 업무 | GenOS 구축·운영 프로젝트 | [공개 서비스와 격리 환경의 구조](DEPLOYMENT.md), [참여 화면](results/live/intro-390.png) | 제논 내부 플랫폼 운영 이력은 없다. |
-| 업무 | LLM 에이전트와 생성형 AI PoC | [Qwen 계획기](adapter/backend/phase.py), [워커](adapter/backend/hosted.py), [실제 웹](https://five-whys-ai.ykh13571.chatgpt.site/) | Qwen은 도구 순서와 검색어를 고른다. 근거 검증·답변 조립에도 Python 및 JS 규칙이 관여한다. |
-| 필수 | 학사 이상, 전공 또는 준하는 개발 경험 | 코드·실험만 확인 가능 | 학위, 졸업 시기와 개인 요건은 본인 확인 사항이다. |
-| 필수 | LLM과 RAG | [자동 평가·검색 비용](../../experiments/five-whys/submission/SEARCH.md), [현재 정책](../../experiments/five-whys/submission/site/worker/policy.mjs) | 예제 자료와 소규모 검색 실험이다. |
-| 필수 | Python 작성과 디버깅 | [소비자](consumer.py), [연결 실패 수정](connect.py), [중단한 원실험](results/aborted-node/events.jsonl) | 코드 실행과 수정은 Codex가 수행했다. |
-| 필수 | LangChain·LangGraph | [원본 그래프](../../src/fivewhys/desk/engine.py), [이전 검증](../../experiments/five-whys/validation/) | 공개 경량 워커와 V20 부하 실험은 자체 실행 루프를 쓴다. |
-| 필수 | AI 생성 코드 검토 및 검증 | [재시도·통계 테스트](site/scripts/field-test.mjs), [모바일 회귀](browser.mjs), [분위수 재계산](verify.py) | 지원자가 직접 검토·재현한 범위는 별도 기록이 필요하다. |
-| 필수 | Tool Calling·MCP | [인자 제약](../../src/fivewhys/desk/mcp_tools.py), [사용량·도구 기록](adapter/backend/phase.py) | 허용한 도구와 합성 자료로 제한한다. |
-| 필수 | HTTP·REST API | [소유권·요청 ID·상태](site/worker/main.js), [격리 API](gateway.mjs) | 조사 실행·완료 등 일부 경로는 RPC 형태다. |
-| 우대 | 컨텍스트·가드레일·검증 및 평가 | [재평가 10쌍](../../experiments/five-whys/validation/PAIRED.md), [일치성 판정](test.py), [화면 폭별 시험](https://github.com/sokldjs554/five-whys-agent/actions/runs/49762450161) | 브라우저 뷰포트 시험이며 실기기나 새로운 외부 참여자 평가는 아니다. |
-| 우대 | MCP 서버 개발과 운영 | [stdio 구현](../../src/fivewhys/mcp_server/server.py), [세션 수명과 읽기 전용 인덱스](adapter/backend/phase.py) | 공개 서버는 프로세스 내부 전송이다. 독립된 상용 MCP 서비스 운영은 검증하지 않았다. |
-| 우대 | Redis·Kubernetes | [실제 배치](results/drain/before.txt), [PVC 및 재배치](results/drain/events.jsonl), [복제 손실 재현](results/durability.jsonl) | 단일 물리 호스트의 일회용 다중 노드 Kind다. 운영 DB는 Redis가 아니다. |
-| 우대 | 벡터 검색과 RAG 구축 | [BM25·벡터·재정렬](../../experiments/five-whys/submission/search/), [비교표](../../experiments/five-whys/submission/SEARCH.md) | 소규모 합성 문서 기반이다. |
-| 우대 | LLM·임베딩 서빙, 대규모 처리·최적화 | [Qwen 서버](Dockerfile), [부하 원자료](results/stable/), [이전 임베딩 실험](../../experiments/five-whys/submission/search/) | CPU 추론과 격리 ONNX 실험이다. 1,000건은 HTTP 시도 수이고 수천 명의 실제 사용자, GPU 서빙이나 대용량 데이터 운영을 증명하지 않는다. |
-| 우대 | AI·에이전트 기술 직접 실험 | [실험 코드와 근거 자료](README.md), [재현 절차](REPRODUCE.md) | 프로젝트 기여와 지원자의 직접 재현을 구분해야 한다. |
+2026-12-21 원문을 기준으로 주요 업무 3개, 자격 요건 8개, 우대사항 6개를 대조했다. 모집은 채용 시 마감이며 6개월 인턴 후 정규직 전환이 가능한 공고다. 아래는 기술 근거와 확인 범위다. 채용 판단이나 개인 자격을 대신하지 않는다.
 
-## 수행 주체
+## 주요 업무
 
-- 사용자가 서비스 요구사항·검증 조건을 정하고 외부 모집과 재평가 완료, V19 단일 지연 사례를 전달했다.
-- Codex가 V20 변경, 배포, 격리된 합성 실험·실패 분석·회귀 검증, 공개 화면 확인과 통계 검산을 수행했다. CI 실행은 GitHub 호스팅 러너에서 이루어졌다.
-- 지원자가 이번 실험을 직접 재현했다는 별도 기록은 아직 없다. 재현 시 브랜치·SHA·실행 링크·조건·차이를 남기면 서로 구분할 수 있다.
+| 업무 | 확인할 수 있는 구현 | 범위 |
+|---|---|---|
+| GenOS 구축·운영 프로젝트 | [조사 접수와 실행, 결과 저장](../../deploy/v21/README.md), [상태 확인](https://five-whys-ai.ykh13571.chatgpt.site/api/availability) | 별도 소규모 서비스의 운영 사례다. 제논 내부 플랫폼과 기업 고객사 운영 경력은 없다. |
+| LLM 기반 에이전트 개발 | [Qwen 계획기](../../deploy/v20.1/backend/phase.py), [V21 어댑터](../../deploy/v21/backend/agent.py), [LangGraph](../../src/fivewhys/desk/engine.py) | Qwen이 도구 우선순위·검색어를 고른다. Python과 웹의 규칙이 인용을 검증하고 답변을 조립한다. |
+| 생성형 AI 기술 구현과 PoC | [실제 배포 점검](../../deploy/v21/smoke.json), [모델과 임베딩 연동](../../docs/desk/verification/served.json) | 공개 조사와 실험용 별도 모델 서버의 실행 기록을 구분한다. |
+
+## 자격 요건
+
+| 요건 | 판단 및 근거 |
+|---|---|
+| 학사 이상, 2027년 2월 졸업예정자 가능 | 지원자가 학위와 졸업 시기를 직접 확인해야 한다. |
+| 관련 전공 또는 준하는 개발 경험 | 프로젝트 경험으로 대조할 수 있다. [기능별 커밋·테스트](../../docs/desk/integration.md)가 작성 범위를 보여 준다. |
+| LLM·RAG 기본 지식 | [BM25·벡터 후보 결합과 재정렬](../../src/fivewhys/rag/retriever.py), [범위·부정 표현 시험](../../tests/test_rag.py). 과거 보고서와 현재 로그의 역할을 분리한다. |
+| 직접 코딩·디버깅 | [워커 재할당 수정](https://github.com/sokldjs554/five-whys-agent/commit/1e5a253), [실패와 중복 저장 테스트](../../tests/test_redis_recovery.py), [인용과 평가 검증](../../tests/test_evaluation.py). |
+| LangChain·LangGraph 등 프레임워크 | [StateGraph의 실행·검증·재검색 분기](../../src/fivewhys/desk/engine.py)와 [공개 실행 기록](../../deploy/v21/smoke.json). LangGraph를 사용했다. 별도 LangChain 체인 구현을 전제로 하지 않는다. |
+| AI 생성 코드 정확성 검토와 테스트 | [MCP 검증 추가](https://github.com/sokldjs554/five-whys-agent/commit/399b29b), [에이전트 회귀 테스트](../../tests/test_desk_engine.py), [CI](https://github.com/sokldjs554/five-whys-agent/actions/workflows/incident-desk.yml). 자동 통과 수치와 개인 검토 범위는 구분한다. |
+| Tool Calling·MCP | [허용 목록, 인자와 반환값 확인](../../src/fivewhys/desk/mcp_tools.py), [MCP 서버](../../src/fivewhys/mcp_server/server.py). 모델의 구조화된 계획을 애플리케이션이 검증하고 도구를 호출한다. |
+| HTTP·REST API | [FastAPI에서 202 접수와 작업·결과 조회](../../src/fivewhys/desk/routes.py), [멱등성·409 충돌 테스트](../../tests/test_desk_jobs.py). 공개 HTTP 입구는 Sites이며 워커는 접수 함수를 재사용한다. |
+
+## 우대사항
+
+| 항목 | 근거와 한계 |
+|---|---|
+| 컨텍스트 관리·가드레일·평가 체계 | [재검색 이력과 종료 조건](../../src/fivewhys/desk/engine.py), [검증·보류](../../src/fivewhys/desk/evidence.py), [V10·V16 재평가 10쌍](../../experiments/five-whys/validation/PAIRED.md). 3.1점에서 4.3점으로 바뀐 값은 당시 평가다. V21의 사용자 재평가 결과는 없다. |
+| MCP 서버 개발 및 운영 | [서버 구현](../../src/fivewhys/mcp_server/server.py), [stdio 연동과 임베딩 중단 실험](../../docs/desk/verification/README.md). 공개 서버는 프로세스 내부 MCP를 쓴다. 별도 상용 MCP 서비스 장기 운영은 확인하지 않았다. |
+| Redis·Kubernetes 실무 활용 | [공개 Redis Streams](../../deploy/v21/backend/dispatch.py), [Kind 다중 노드](RUNS.md), [Sentinel 복제 유실](REDIS.md). 운영 DB는 D1이다. Kubernetes는 단일 물리 호스트의 격리 실험이다. |
+| 벡터 검색·RAG 구축 | [검색기](../../src/fivewhys/rag/retriever.py), [과거 검색 실험](../../experiments/five-whys/submission/SEARCH.md), [임베딩 계약 테스트](../../tests/test_index_contracts.py). 공개판은 해시 벡터를 쓴다. |
+| LLM·임베딩 서빙 및 대규모 처리·최적화 | [Qwen + MiniLM 분리 실행, 10만 합성 벡터](../../docs/desk/verification/README.md), [1시간 Kind와 동시 제출](LOAD.md). 1,000건 동시 제출은 합성 요청이다. CPU 기반 실험이며 GPU 운영과 대규모 실사용자 처리는 검증하지 않았다. |
+| 직접 실험한 사이드 프로젝트·기술 공유 | [기능 단위 원본 커밋](../../docs/desk/integration.md), [공개 코드와 재현 절차](../../docs/desk/verification/README.md). 외부 오픈소스 프로젝트에 병합된 기여 이력은 별도 사항이다. |
+
+## 수행 범위
+
+- 지원자는 외부 참여자를 모집하고 피드백을 수집했다. AI 도움을 받아 검색 재정렬, 조건부 재검색, MCP 반환 검증, 요청 멱등성, Redis 작업 회수, 인용 집계·채점 검증 코드를 작성하고 테스트 및 수정한 뒤 기능별로 푸시했다. [원본 변경 목록](../../docs/desk/integration.md#변경-이력과-검증-기준)
+- 서비스 통합과 배포, Kind 장애 실험, 이번 벡터 저장소 최적화와 별도 모델 서버 실험은 Codex가 수행했다. GitHub Actions가 자동 회귀 검사를 실행한다. 이 실험 전체를 지원자가 직접 재현했다고 간주하지 않는다.
