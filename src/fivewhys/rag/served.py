@@ -8,6 +8,11 @@ import numpy as np
 
 
 def checked_vectors(rows, count, dim):
+    if not isinstance(rows, list) or any(
+        not isinstance(row, list) or any(type(value) not in (float, int) for value in row)
+        for row in rows
+    ):
+        raise ValueError("Expected arrays of JSON numbers")
     matrix = np.asarray(rows, dtype=np.float32)
     if matrix.shape != (count, dim) or not np.isfinite(matrix).all():
         raise ValueError("Embedding response has invalid shape or values")
@@ -18,6 +23,7 @@ def checked_vectors(rows, count, dim):
 
 class ServedEmbedder:
     dim = 384
+    model = "paraphrase-multilingual-MiniLM-L12-v2"
 
     def __init__(self, url: str):
         self.url = url
@@ -29,7 +35,10 @@ class ServedEmbedder:
             raw = response.read(1_000_001)
         if len(raw) > 1_000_000:
             raise ValueError("Embedding response too large")
-        return checked_vectors(json.loads(raw)["vectors"], len(texts), self.dim)
+        payload = json.loads(raw)
+        if not isinstance(payload, dict) or payload.get("model") != self.model:
+            raise ValueError("Embedding model mismatch")
+        return checked_vectors(payload.get("vectors"), len(texts), self.dim)
 
     def embed(self, text: str) -> list[float]:
         return self.embed_many([text])[0]

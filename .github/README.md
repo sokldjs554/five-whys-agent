@@ -6,7 +6,7 @@
 
 ## 통합 코드와 검증 결과
 
-[**회귀 테스트 609건 통과 · 건너뛰기 0건**](https://github.com/sokldjs554/five-whys-agent/actions/runs/50698775460)　[여섯 기능의 커밋과 재현 방법](../docs/desk/integration.md) · [GitHub Actions](https://github.com/sokldjs554/five-whys-agent/actions/workflows/incident-desk.yml) · [통합 PR #5](https://github.com/sokldjs554/five-whys-agent/pull/5)
+[**전체 회귀 검사 · 620건**](https://github.com/sokldjs554/five-whys-agent/actions/workflows/incident-desk.yml)　[여섯 기능의 커밋과 재현 방법](../docs/desk/integration.md) · [V21 배포 PR](https://github.com/sokldjs554/five-whys-agent/pull/6)
 
 | 확인할 질문 | 구현 |
 |---|---|
@@ -15,6 +15,10 @@
 | 같은 로그를 반복 인용하거나 잘못된 채점 결과가 오면? | [고유 로그 기준 집계](../src/fivewhys/evaluation/harness.py) · [LLM 채점 검증](../src/fivewhys/evaluation/judge.py) |
 
 **공개 웹과 Qwen 워커 모두 V21을 사용합니다.** [여섯 기능의 적용 범위와 공개 검증 기록](../deploy/v21/README.md) · [실시간 버전 확인](https://five-whys-ai.ykh13571.chatgpt.site/api/availability)
+
+**별도 실험**　[Qwen과 MiniLM을 연결한 뒤 임베딩 서버 중단·재시작 검증](../docs/desk/verification/README.md) · [합성 벡터 10만 행까지 색인 검증](../docs/desk/verification/vectors.json)
+
+32,768개 벡터를 32개씩 추가할 때 전체 행렬 복사를 줄여 색인 중앙값이 4,790ms에서 36ms로 줄었습니다. 검색 중앙값은 3.19ms에서 3.68ms로 늘었습니다. 이 변경은 공개 V21과 분리해 검증했습니다.
 
 아래의 참여자 평가, 모델 실험과 클러스터 부하 수치는 각 실험 당시 버전의 결과입니다.
 

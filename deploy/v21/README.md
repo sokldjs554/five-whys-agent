@@ -2,6 +2,8 @@
 
 [서비스](https://five-whys-ai.ykh13571.chatgpt.site/) · [웹과 워커 버전 확인](https://five-whys-ai.ykh13571.chatgpt.site/api/availability) · [배포된 Python 소스](https://github.com/sokldjs554/five-whys-agent/tree/11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb/deploy/v21) · [점검 측정값](smoke.json) · [기능별 원본 커밋과 테스트](../../docs/desk/integration.md)
 
+이 문서는 배포 커밋을 기준으로 한다. main의 [추가 검증과 색인 변경](../../docs/desk/verification/README.md)은 격리 환경에서만 실행했다.
+
 공개 웹은 별도 Sites 소스 커밋 `20eb839`, Render 워커는 `release/five-whys-v21`의 `11d0f80`을 사용한다. 무료 웹 인스턴스 한 개에서 Qwen2.5-0.5B-Instruct Q4_0 한 슬롯을 실행한다. 기존 V20.1 워커는 새 작업을 가져갈 수 없다. 무료 인스턴스가 유휴 상태가 되면 첫 요청에 준비 시간이 추가될 수 있다.
 
 ## 공개 경로

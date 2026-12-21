@@ -438,3 +438,14 @@ def test_reject_duplicate_scoped_reports(variant, copies, limit, reason):
     assert_rejected("search_past_incidents", rows, reason=reason,
                     doc=report["doc"], section=report["section"], k=limit)
     assert rows == original
+
+
+@pytest.mark.parametrize("tool,field", [
+    ("search_logs", "service"), ("list_change_events", "id"), ("search_past_incidents", "doc"),
+])
+def test_ambiguous_json_never_reaches_evidence(tool, field):
+    raw = response_for([RECORDS[tool]])
+    raw.content[0].text = '[{"' + field + '":"other",' + raw.content[0].text[2:]
+    with pytest.raises(DeskError) as exc:
+        asyncio.run(read_rows(StubSession(raw), {"tool":tool, "input":ARGUMENTS[tool]}))
+    assert exc.value.reason == "invalid_result"
