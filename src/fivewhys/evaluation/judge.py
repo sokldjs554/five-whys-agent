@@ -103,8 +103,13 @@ def judge_report(report: RCAReport, bundle: ScenarioBundle, model: str | None = 
     blocks = [b for b in (getattr(resp, "content", None) or []) if getattr(b, "type", None) == "text"]
     if len(blocks) != 1 or not isinstance(getattr(blocks[0], "text", None), str):
         raise RuntimeError("판정 응답에 정확히 한 개의 text 블록이 필요합니다.")
+    return parse_verdict(blocks[0].text)
+
+
+def parse_verdict(text: str) -> dict:
+    """Apply identical output validation to both hosted and local judges."""
     try:
-        data = json.loads(blocks[0].text, object_pairs_hook=_unique_json_fields)
+        data = json.loads(text, object_pairs_hook=_unique_json_fields)
     except (json.JSONDecodeError, ValueError) as exc:
         raise ValueError("판정 응답의 JSON 형식 또는 필드 중복이 올바르지 않습니다.") from exc
     try:
