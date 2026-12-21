@@ -1,2 +1,0 @@
-    dep=sum(j['status'] in ['queued','running'] for j in (await get('/rows'))['jobs']) if classic else db.xlen('in')
-aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected

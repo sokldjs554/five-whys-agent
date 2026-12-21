@@ -1,4 +1,0 @@
-﻿kind,reps,submitted,completed,seconds,rps,mean_ms,p50_ms,p95_ms,p99_ms,queue_ms,queue_p95_ms,infer_ms,infer_p95_ms,cpu_pct,rss_mib,http429,http429_pct,http5xx,http5xx_pct,timeouts,timeout_pct,missing,double_write,unknown,calls,cached,hit_pct,quality,quality_pct,quality_all_pct,claims,commits,reack,start_span_avg_ms
-cache,90,2790,1290,7.997,161.3158,65.69,64.92,120.38,152.23,,,,,84.03,850.6,1500,53.763,0,0.0,0,0.0,0,0,0,0,1290,100.0,1290,100.0,46.237,0,0,0,20.9
-hold,90,2790,1290,6.844,188.4861,63.52,61.66,125.61,178.93,,,,,79.05,850.5,1500,53.763,0,0.0,0,0.0,0,0,0,0,0,0.0,1290,100.0,46.237,0,0,0,18.31
-llm,105,2970,960,541.667,1.7723,3012.85,2616.03,6927.14,8195.45,1981.04,5841,968.53,1909.26,104.58,851.8,2010,67.677,0,0.0,0,0.0,0,0,0,960,0,0.0,960,100.0,32.323,960,960,0,800.02

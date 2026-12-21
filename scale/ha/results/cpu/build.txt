@@ -1,4 +1,0 @@
-llama.tar.gz: OK
-weights.gguf: OK
-5a3e55e478d84d87206309d9ef1da860a383495b9eccc627b991b63d6fe916fa  weights.gguf
-a58f1f781f304a50f2f420bfe3b343a3ba820df63ff66fe6586039beb7f3541f  llama-b7757/llama-server

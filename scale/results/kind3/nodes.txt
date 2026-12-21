@@ -1,2 +1,0 @@
-NAME                  STATUS   ROLES           AGE     VERSION
-proof-control-plane   Ready    control-plane   7m26s   v1.37.0

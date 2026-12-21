@@ -1,2 +1,0 @@
-﻿profile,n,reps,submitted,completed,seconds,rps,mean_ms,p50_ms,p95_ms,p99_ms,queue_ms,queue_p95_ms,infer_ms,infer_p95_ms,cpu_pct,rss_mib,http429,http429_pct,http5xx,http5xx_pct,timeouts,timeout_pct,missing,double_write,unknown,calls,cached,hit_pct,quality,quality_pct,quality_all_pct,claims,commits,reack,start_span_avg_ms
-C,100,3,300,300,157.677,1.9026,27625.71,27313.18,52796.54,59939.72,26449.24,51702,1013.84,1818.1,112.18,691.6,0,0.0,0,0.0,0,0.0,0,0,0,300,0,0.0,300,100.0,100.0,300,300,0,57.27

@@ -1,4 +1,0 @@
-﻿case,completed,rejected,subsequent,succeeded,quality,gap_ms,next_p95_ms,commits
-drain-0,12,88,5,5,5,4.93,2625.5,17
-drain-1,12,88,5,5,5,4.64,1645.7,17
-drain-2,12,88,5,5,5,4.8,2782.11,17

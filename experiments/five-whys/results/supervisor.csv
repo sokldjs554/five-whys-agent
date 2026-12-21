@@ -1,4 +1,0 @@
-﻿trial,reps,submitted,completed,seconds,rps,mean_ms,p50_ms,p95_ms,p99_ms,queue_ms,queue_p95_ms,infer_ms,infer_p95_ms,cpu_pct,rss_mib,http429,http429_pct,http5xx,http5xx_pct,timeouts,timeout_pct,missing,double_write,unknown,calls,cached,hit_pct,quality,quality_pct,quality_all_pct,claims,commits,reack,start_span_avg_ms
-crash,3,15,15,9.677,1.5501,2352.02,2558.25,3937.99,3937.99,1134.73,2821,986.02,1832.69,101.89,648.9,0,0.0,0,0.0,0,0.0,0,0,0,15,0,0.0,15,100.0,100.0,18,15,0,6.68
-normal,3,6,6,2.874,2.088,898.45,897.38,1118.22,1118.22,107,305,717.09,897.12,102.66,648.9,0,0.0,0,0.0,0,0.0,0,0,0,6,0,0.0,6,100.0,100.0,6,6,0,2.16
-retry,3,15,15,7.002,2.1424,1583.98,1476.72,3496.07,3496.07,920.6,3044,606.65,1687.68,103.26,650.9,0,0.0,0,0.0,0,0.0,0,0,0,15,0,0.0,15,100.0,100.0,15,15,3,19.65

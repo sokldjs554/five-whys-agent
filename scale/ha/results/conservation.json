@@ -1,7 +1,0 @@
-{
-  "scope": "Read-only comparison of fields exposed by the management connector. No participant rows exported.",
-  "before": {"jobs":75,"concurrent":23,"operations":13,"recheck_jobs":10,"linked_original_jobs":10,"recheck_invite":10,"recheck_score":10},
-  "after": {"jobs":85,"concurrent":23,"operations":13,"recheck_jobs":10,"linked_original_jobs":10,"recheck_invite":10,"recheck_score":10,"open":0},
-  "prior_rows_missing_or_changed_in_projection":{"jobs":0,"recheck_invite":0,"recheck_score":0},
-  "new_jobs":{"V19_dev_answered":4,"V20_dev_answered":6}
-}

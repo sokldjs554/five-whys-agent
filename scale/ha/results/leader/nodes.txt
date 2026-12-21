@@ -1,5 +1,0 @@
-NAME                  STATUS   ROLES           AGE     VERSION
-proof-control-plane   Ready    control-plane   7m4s    v1.37.0
-proof-worker          Ready    <none>          6m49s   v1.37.0
-proof-worker2         Ready    <none>          6m49s   v1.37.0
-proof-worker3         Ready    <none>          6m49s   v1.37.0

@@ -1,7 +1,0 @@
-﻿run,id,ready_ms,reclaim_ms,client_ms,status,stale
-recovery,40a065b4c93fb697422cbfccc0fde67c,75.82,240005.89,240537.47,answered,
-recovery2,8124f0a24468307c898aafa1722aadef,130.07,240007.03,241407.33,answered,
-recovery3,472ff65ec3fcd53894ac054e8b159ba1,109.93,240014.97,240641.7,answered,
-fenced,4d6ec9fdf7f3f8d72c84bcc26dadecd3,237.21,264.74,2558.25,answered,404
-fenced,2391885a0c820df3ef3b78c657b74532,145.29,150.5,2788.79,answered,404
-fenced,ccfe27eff7c02c8caf12e48ede8a42d0,55.7,63.37,1487.27,answered,404

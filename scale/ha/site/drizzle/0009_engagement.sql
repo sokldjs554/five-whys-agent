@@ -1,5 +1,0 @@
-CREATE TABLE IF NOT EXISTS engagement_v20 (
- job TEXT PRIMARY KEY NOT NULL,
- retried INTEGER NOT NULL DEFAULT 0,
- opened REAL
-);
