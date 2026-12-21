@@ -69,11 +69,11 @@ for n in 0 1 2;do
   remote "$n" 'hostname; uname -r; ip -br address show lab0; sudo cloud-init status --wait' || { tail -15 "$n.log"; exit 1; }
   remote "$n" 'sudo tee /usr/local/bin/k3s >/dev/null && sudo chmod 755 /usr/local/bin/k3s' < k3s
 done
-remote 0 'sudo systemd-run --unit=fw-server /usr/local/bin/k3s server --node-ip=192.168.173.10 --advertise-address=192.168.173.10 --flannel-iface=lab0 --disable=traefik,servicelb --write-kubeconfig-mode=600'
+remote 0 'sudo systemd-run --unit=fw-server /usr/local/bin/k3s server --node-ip=192.168.173.10 --advertise-address=192.168.173.10 --flannel-iface=lab0 --kubelet-arg=node-status-report-frequency=15s --disable=traefik,servicelb --write-kubeconfig-mode=600'
 for try in {1..60};do if remote 0 'sudo k3s kubectl get nodes' 2>/dev/null; then break; fi; sleep 2; done
 for n in 1 2;do
   remote 0 'sudo cat /var/lib/rancher/k3s/server/node-token' | remote "$n" 'sudo install -m 600 /dev/stdin /root/node-token'
-  remote "$n" "sudo systemd-run --unit=fw-agent /usr/local/bin/k3s agent --server https://192.168.173.10:6443 --token-file /root/node-token --node-ip=192.168.173.1$n --flannel-iface=lab0"
+  remote "$n" "sudo systemd-run --unit=fw-agent /usr/local/bin/k3s agent --server https://192.168.173.10:6443 --token-file /root/node-token --node-ip=192.168.173.1$n --flannel-iface=lab0 --kubelet-arg=node-status-report-frequency=15s"
 done
 for try in {1..90};do
   if [[ $(remote 0 'sudo k3s kubectl get nodes --no-headers'|awk '$2=="Ready"{n++}END{print n+0}') == 3 ]];then break;fi
@@ -87,7 +87,12 @@ cd "$root"
 tar cf - experiments/v22/azure/proof.py experiments/v23/vm/recover.py scale/ha/lab.yaml | (cd "$work"; remote 0 'tar xf -')
 cd "$work"
 remote 0 'sudo k3s kubectl wait --for=condition=Ready nodes --all --timeout=100s'
-sleep 20
+# Import completion and kubelet node image inventory are asynchronous.
+for try in {1..80};do
+  if remote 0 'sudo python3 experiments/v23/vm/recover.py inventory';then break;fi
+  sleep 4
+done
+remote 0 'sudo python3 experiments/v23/vm/recover.py inventory'
 rc=0
 remote 0 'sudo python3 experiments/v22/azure/proof.py --fresh-disposable-cluster' | tee "$out/request.json" || rc=$?
 remote 0 'sudo k3s kubectl -n fw-proof get pods,pvc,svc -o wide; sudo k3s kubectl -n fw-proof get events --sort-by=.lastTimestamp | tail -20' | tee "$out/cluster.txt"
@@ -103,7 +108,7 @@ for rep in 1 2 3; do
   [[ "$node" == fw[12] ]]
   pid=$(cat "${node#fw}.pid")
   [[ "$pid" =~ ^[0-9]+$ ]]
-  [[ "$(readlink /proc/$pid/exe)" == */qemu-system-x86_64 ]]
+  [[ "$(sudo -n readlink /proc/$pid/exe)" == */qemu-system-x86_64 ]]
   [[ $(ready) == True ]]
   start=$SECONDS
   log "cycle=$rep node=$node pause"

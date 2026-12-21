@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path("experiments/v22/azure").resolve()))
-from proof import call, verify, NS
+from proof import call, verify, NS, check_nodes
 
 
 def get(*args):
@@ -12,6 +12,15 @@ def get(*args):
 
 
 if __name__=="__main__":
+    if sys.argv[1]=="inventory":
+        nodes=json.loads(call("get","nodes","-o","json"))["items"]
+        try:
+            check_nodes(nodes)
+        except (ValueError,KeyError) as err:
+            print("waiting for node image inventory", str(err), [len(n["status"].get("images",[])) for n in nodes])
+            sys.exit(1)
+        print("Three ready VMs with distinct IDs and all required images")
+        sys.exit(0)
     pods=get("pods")["items"]
     if sys.argv[1]=="target":
         candidates=[p["spec"]["nodeName"] for p in pods if p["metadata"]["labels"]["app"]=="worker"
