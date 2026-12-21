@@ -1,0 +1,133 @@
+{
+  "transition": [
+    [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      6,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      6,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "scores": {
+    "helpfulness": [
+      1,
+      7,
+      6,
+      6,
+      0
+    ],
+    "accuracy": [
+      0,
+      2,
+      12,
+      6,
+      0
+    ],
+    "relevance": [
+      5,
+      4,
+      8,
+      3,
+      0
+    ],
+    "clarity": [
+      1,
+      1,
+      8,
+      10,
+      0
+    ],
+    "next_steps": [
+      1,
+      11,
+      3,
+      4,
+      1
+    ]
+  },
+  "split": {
+    "improve": {
+      "n": 12,
+      "before": 32,
+      "after": 38,
+      "up": 3,
+      "same": 9,
+      "down": 0
+    },
+    "holdout": {
+      "n": 8,
+      "before": 20,
+      "after": 19,
+      "up": 0,
+      "same": 7,
+      "down": 1
+    }
+  },
+  "summary_or_points_changed": 5,
+  "v21": {
+    "outcomes": {
+      "answered": 14,
+      "partial": 0,
+      "held": 6
+    },
+    "cached": 0,
+    "calls": 16,
+    "jobs_with_model": 14,
+    "sum_ms": 454788,
+    "p50_ms": 16339,
+    "p95_ms": 55857,
+    "over_30s": 7,
+    "model_path_sum_ms": 446607,
+    "paired_model_jobs": 14,
+    "paired_total_ms": 446607,
+    "paired_queue_ms": 239472,
+    "paired_work_ms": 207135
+  },
+  "v24": {
+    "outcomes": {
+      "answered": 11,
+      "partial": 4,
+      "held": 5
+    },
+    "cached": 0,
+    "calls": 17,
+    "jobs_with_model": 15,
+    "sum_ms": 295227,
+    "p50_ms": 12234,
+    "p95_ms": 30633,
+    "over_30s": 2,
+    "model_path_sum_ms": 289399,
+    "paired_model_jobs": 14,
+    "paired_total_ms": 277165,
+    "paired_queue_ms": 88467,
+    "paired_work_ms": 188698
+  }
+}
