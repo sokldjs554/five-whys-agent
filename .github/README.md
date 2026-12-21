@@ -4,11 +4,13 @@
 
 [**공개 서비스**](https://five-whys-ai.ykh13571.chatgpt.site/) · [**저장된 조사 바로 열기**](https://five-whys-ai.ykh13571.chatgpt.site/#examples/qwen-after-reply-0) · [**실습**](https://five-whys-ai.ykh13571.chatgpt.site/practice) · [**3분 시연**](../scale/ha/REPRODUCE.md)
 
-[**신규 외부 평가 참여**](https://five-whys-ai.ykh13571.chatgpt.site/participate?wave=21b) · [**공개 로그 8종 검증**](../experiments/v22/README.md) · [Qwen·MiniLM CPU 실측 및 GPU 실험 노트북](../experiments/v22/FiveWhys_GPU.ipynb)
+[**신규 외부 평가 참여**](https://five-whys-ai.ykh13571.chatgpt.site/participate?wave=21b) · [**공개 로그 8종 검증**](../experiments/v22/README.md) · [**Colab T4 실측과 원본**](../experiments/v22/GPU.md) · [실행 노트북](../experiments/v22/FiveWhys_GPU.ipynb)
+
+Colab에서 Qwen의 첫 도구 선택을 측정했습니다. 예열 후 단건 HTTP 중앙값은 CPU FP32 808.5ms, T4 FP16 40.7ms였습니다. 첫 T4 요청은 6.99초였고, 두 환경 모두 합성 질문 4개 중 2개에서 올바른 도구를 골랐습니다.
 
 ## 통합 코드와 검증 결과
 
-[**전체 회귀 검사 · 620건**](https://github.com/sokldjs554/five-whys-agent/actions/workflows/incident-desk.yml)　[여섯 기능의 커밋과 재현 방법](../docs/desk/integration.md) · [V21 배포 PR](https://github.com/sokldjs554/five-whys-agent/pull/6)
+[**전체 회귀 검사**](https://github.com/sokldjs554/five-whys-agent/actions/workflows/incident-desk.yml)　[여섯 기능의 커밋과 재현 방법](../docs/desk/integration.md) · [V21 배포 PR](https://github.com/sokldjs554/five-whys-agent/pull/6)
 
 | 확인할 질문 | 구현 |
 |---|---|
