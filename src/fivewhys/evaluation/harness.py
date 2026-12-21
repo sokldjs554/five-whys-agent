@@ -150,11 +150,24 @@ def score_report(
     for step in report.five_whys:
         cited.extend(step.evidence_log_ids)
 
+    return {
+        "root_service_correct": root_service_correct,
+        "root_cause_keyword_hit": keyword_hit,
+        "culprit_applicable": culprit_applicable,
+        "culprit_identified": culprit_identified,
+        **score_citations(cited, bundle.incident, store),
+        "whys_depth": len(report.five_whys),
+        "predicted_service": report.root_cause_service,
+    }
+
+
+def score_citations(cited, incident, store):
+    """Score the cited log IDs against the same incident window offline and online."""
     # The same log can appear in several Why steps. Verify each ID once,
     # without hiding how many times it was actually cited.
     unique_ids = list(dict.fromkeys(cited))
     valid = nonexistent = out_of_window = 0
-    i_start, i_end = bundle.incident
+    i_start, i_end = incident
     start_epoch, end_epoch = i_start.timestamp(), i_end.timestamp()
     for log_id in unique_ids:
         row = store.get_log(log_id)
@@ -170,18 +183,12 @@ def score_report(
     evidence_precision = round(valid / unique_count, 3) if unique_count else None
 
     return {
-        "root_service_correct": root_service_correct,
-        "root_cause_keyword_hit": keyword_hit,
-        "culprit_applicable": culprit_applicable,
-        "culprit_identified": culprit_identified,
         "evidence_precision": evidence_precision,
         "evidence_count": total_count,
         "unique_evidence_count": unique_count,
         "duplicate_citation_rate": round((total_count - unique_count) / total_count, 3) if total_count else 0.0,
         "nonexistent_citation_rate": round(nonexistent / unique_count, 3) if unique_count else 0.0,
         "out_of_window_citation_rate": round(out_of_window / unique_count, 3) if unique_count else 0.0,
-        "whys_depth": len(report.five_whys),
-        "predicted_service": report.root_cause_service,
     }
 
 
