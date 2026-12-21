@@ -1,0 +1,6 @@
+{"utc": "2026-12-21T06:54:37.165198+00:00", "stage": "BUILDING", "hardware": {"current": null, "requested": "zero-a10g"}}
+{"utc": "2026-12-21T06:54:49.353502+00:00", "stage": "BUILDING", "hardware": {"current": null, "requested": "zero-a10g"}}
+{"utc": "2026-12-21T06:55:01.544832+00:00", "stage": "BUILDING", "hardware": {"current": null, "requested": "zero-a10g"}}
+{"utc": "2026-12-21T06:55:13.697690+00:00", "stage": "APP_STARTING", "hardware": {"current": null, "requested": "zero-a10g"}}
+{"utc": "2026-12-21T06:55:25.887391+00:00", "stage": "APP_STARTING", "hardware": {"current": null, "requested": "zero-a10g"}}
+{"utc": "2026-12-21T06:55:38.091223+00:00", "stage": "RUNNING", "hardware": {"current": "zero-a10g", "requested": "zero-a10g"}}

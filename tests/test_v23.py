@@ -150,3 +150,38 @@ def test_kvm_pause_resume():
         assert row["calls"]==row["commits"]==row["attempts"]==1
         assert row["status"]=="answered" and row["tokens"]>0
         assert row["refs"]==start["probe"]["refs"]
+
+
+def test_public_gpu_evidence_and_quota_checkpoint(tmp_path):
+    # Replay the three recorded replies locally. CI never spends public GPU quota.
+    check = runpy.run_path(str(ROOT/"smoke.py"))["check"]
+    data = read("results/zerogpu.json")
+    assert data["space"]=="ghqrh/five-whys-router"
+    assert data["hardware"]["current"].startswith("zero-")
+    assert [r["case"] for r in data["requests"]]==[1,2,3]
+    assert [r["result"]["selected"] for r in data["requests"]]==["로그 조회","변경 이력","과거 보고서"]
+    assert all(r["elapsed_ms"]>=r["result"]["model_pair_ms"]>0 for r in data["requests"])
+    question_set = read("../v22/results/cpu.json")["questions"]
+    err = (ROOT/"results/zerogpu-error.txt").read_text()
+    assert "exceeded your ZeroGPU" in err
+
+    class Replay:
+        def submit(self, q, api_name):
+            assert api_name==data["endpoint"]
+            self.index=question_set.index(q)
+            return self
+
+        def result(self, timeout):
+            if self.index==3:
+                raise RuntimeError(err)
+            return data["requests"][self.index]["result"]
+
+    dest=tmp_path/"partial.jsonl"
+    with dest.open("x",encoding="utf-8") as out, pytest.raises(RuntimeError,match="ZeroGPU"):
+        check(Replay(),enumerate(question_set,1),True,out)
+    saved = [json.loads(x) for x in dest.read_text(encoding="utf-8").splitlines()]
+    assert [s["case"] for s in saved]==[1,2,3,4]
+    assert [s["result"] for s in saved[:3]]==[r["result"] for r in data["requests"]]
+    assert saved[3]["error"]=="quota" and "result" not in saved[3]
+    with pytest.raises(ValueError,match="device"):
+        check(Replay(),[(1,question_set[0])],False)
