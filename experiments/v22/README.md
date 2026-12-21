@@ -36,7 +36,15 @@ python test_lab.py
 
 [Colab에서 열기](https://colab.research.google.com/github/sokldjs554/five-whys-agent/blob/main/experiments/v22/FiveWhys_GPU.ipynb) · [Kaggle로 가져올 파일](FiveWhys_GPU.ipynb) · [Gradio Space](zerogpu/) · [CPU 원본](results/cpu.json) · [Gradio CPU 응답](results/gradio-cpu.json)
 
-실제 CPU로 로컬 HTTP를 호출했다. Python 3.12.14, Torch 2.7.1+cpu, CPU 스레드 2개, FP32, Transformers 4.53.3이다. 각 배치 예열 1회, 이후 3회 중앙값이다. 배치 4는 요청 하나에 질문 4개를 넣는다.
+### Colab CPU와 T4 비교
+
+[장치별 실측표와 한계](GPU.md) · [동일 실행 원본](results/colab-t4.json) · [검산](gpu_report.py)
+
+지원자가 Colab에서 직접 실행한 결과다. 예열 후 단건 HTTP 중앙값은 Qwen 도구 선택에서 CPU 808.541ms와 T4 40.703ms, MiniLM에서 CPU 55.795ms와 T4 9.859ms였다. CPU는 FP32, GPU는 FP16이다. Qwen의 첫 GPU 요청은 6.99초였고 첫 도구 선택은 양쪽 모두 2/4였다.
+
+### 기존 CPU 단독 실험
+
+아래는 별도 환경의 CPU 기록이다. Python 3.12.14, Torch 2.7.1+cpu, CPU 스레드 2개, FP32, Transformers 4.53.3이다. 각 배치 예열 1회, 이후 3회 중앙값이다. 배치 4는 요청 하나에 질문 4개를 넣는다.
 
 |모델과 작업|배치 1 HTTP|배치 4 HTTP|
 |---|---:|---:|
@@ -54,7 +62,7 @@ FW_SPACE_CPU=1 GRADIO_ANALYTICS_ENABLED=False python gradio_check.py
 python routing.py
 ```
 
-GPU는 이 환경에 없어 미측정이다. 무료 GPU 할당 후 [Colab](https://research.google.com/colaboratory/faq.html) 또는 [Kaggle](https://www.kaggle.com/docs/notebooks)에서 노트북을 하나만 실행한다. 노트북 내부에서만 HTTP를 호출하고 즉시 종료한다. CPU와 GPU 4개 프로필이 들어 있는 fivewhys-inference.json을 내려받아 장치·성능·오답을 확인한다. [ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu)는 별도 배포 대상이다. 무료 자격을 먼저 확인한다. 이 저장소에 GPU 실측이나 Space 배포를 주장하는 결과는 없다.
+GPU 실험을 재현하려면 무료 GPU 할당 후 [Colab](https://research.google.com/colaboratory/faq.html) 또는 [Kaggle](https://www.kaggle.com/docs/notebooks)에서 노트북을 하나만 실행한다. 노트북 내부에서만 HTTP를 호출하고 즉시 종료한다. CPU와 GPU 4개 프로필이 들어 있는 fivewhys-inference.json을 내려받아 장치·성능·오답을 확인한다. [ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu)는 별도 배포 대상이다. 무료 자격을 먼저 확인한다. ZeroGPU Space 배포는 미검증이다.
 
 ## 3. Azure의 서로 다른 VM에서 실행할 조건
 
