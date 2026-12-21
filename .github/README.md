@@ -4,6 +4,10 @@
 
 [**공개 서비스**](https://five-whys-ai.ykh13571.chatgpt.site/) · [**저장된 조사 바로 열기**](https://five-whys-ai.ykh13571.chatgpt.site/#examples/qwen-after-reply-0) · [**실습**](https://five-whys-ai.ykh13571.chatgpt.site/practice) · [**3분 시연**](../scale/ha/REPRODUCE.md)
 
+[**V25 · 근거별 타임라인과 5 Whys**](../experiments/v25/README.md) · [판정 기준](../experiments/v25/evaluate.mjs) · [재현 스크립트](../experiments/v25/replay.sh)
+
+V25는 주문 장애 예제에서 배포와 여섯 종류의 로그를 시간순으로 보여 줍니다. 별도 합성 질문 12개 중 기준 충족은 V24 4건, V25 첫 검사 10건이었습니다. 실패 두 건을 수정한 뒤 새로 작성한 10개는 V24 3건, V25 10건이었습니다. V25의 사용자 만족도는 아직 측정하지 않았습니다.
+
 [**V24 재평가 20쌍**](../experiments/v24-paired/README.md) · [집계 검산](../experiments/v24-paired/verify.py) · [Qwen 합성 질문 실험](../experiments/v24/README.md)
 
 같은 질문의 전체 만족도는 **2.60 → 2.85 / 5**였습니다. 3건 상승, 16건 유지, 1건 하락했습니다. 상승은 개선에 참고한 질문에서만 관찰됐습니다. 따로 남겨 둔 8건은 2.50 → 2.38로 일반화 효과를 확인하지 못했습니다.
@@ -30,7 +34,7 @@ V23 격리 실험에서는 한 GitHub 러너의 KVM 게스트 3대에서 Qwen �
 | 요청이 반복되거나 처리 중 워커가 교체되면? | [FastAPI 멱등성](../src/fivewhys/desk/jobs.py) · [Redis Streams 작업 회수와 결과 저장](../scale/ha/consumer.py) |
 | 같은 로그를 반복 인용하거나 잘못된 채점 결과가 오면? | [고유 로그 기준 집계](../src/fivewhys/evaluation/harness.py) · [LLM 채점 검증](../src/fivewhys/evaluation/judge.py) |
 
-**공개 웹 V24 · Qwen 워커 V21** [여섯 기능의 적용 범위와 공개 검증 기록](../deploy/v21/README.md) · [실시간 버전 확인](https://five-whys-ai.ykh13571.chatgpt.site/api/availability)
+**공개 웹 V25 · Qwen 워커 V21** [여섯 기능의 적용 범위와 공개 검증 기록](../deploy/v21/README.md) · [실시간 버전 확인](https://five-whys-ai.ykh13571.chatgpt.site/api/availability)
 
 **별도 실험**　[Qwen과 MiniLM을 연결한 뒤 임베딩 서버 중단·재시작 검증](../docs/desk/verification/README.md) · [합성 벡터 10만 행까지 색인 검증](../docs/desk/verification/vectors.json)
 

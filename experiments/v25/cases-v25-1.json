@@ -1,0 +1,419 @@
+[
+  {
+    "case": 1,
+    "kind": "timeline",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1690",
+      "log:1749",
+      "log:1819",
+      "log:1838",
+      "log:1913",
+      "log:2036"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 2,
+    "kind": "timeline",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1690",
+      "log:1749",
+      "log:1819",
+      "log:1838",
+      "log:1913",
+      "log:2036",
+      "log:2322"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 3,
+    "kind": "pool",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "log:1749",
+      "log:1819"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 4,
+    "kind": "pool",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "log:1749",
+      "log:1819"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 5,
+    "kind": "gap",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1690",
+      "log:1749",
+      "log:1819",
+      "log:1838",
+      "log:1913",
+      "log:2036"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 6,
+    "kind": "gap",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1690",
+      "log:1749",
+      "log:1819",
+      "log:1838",
+      "log:1913",
+      "log:2036"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 7,
+    "kind": "why",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "log:1913",
+      "log:1838",
+      "log:1749",
+      "log:1819",
+      "log:1690",
+      "change:2"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 8,
+    "kind": "why",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "log:1913",
+      "log:1838",
+      "log:1749",
+      "log:1819",
+      "log:1690",
+      "change:2"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 9,
+    "kind": "gateway",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "log:1819",
+      "log:1913"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 10,
+    "kind": "mixed",
+    "pass": true,
+    "status": "answered",
+    "partial": true,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "log:1749",
+      "log:1819"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 11,
+    "kind": "impact",
+    "pass": true,
+    "status": "answered",
+    "partial": true,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "log:1913"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 12,
+    "kind": "compare",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "doc:2025-11-14-db-connection-pool:6fc2881d21",
+      "log:1690",
+      "log:1819",
+      "doc:2025-11-14-db-connection-pool:actions",
+      "change:2"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 13,
+    "kind": "simple",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "log:1913",
+      "log:1690",
+      "log:1819"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 14,
+    "kind": "prevent",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1690",
+      "log:1749",
+      "log:1819"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 15,
+    "kind": "recovery",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 16,
+    "kind": "rollback",
+    "pass": true,
+    "status": "answered",
+    "partial": true,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1913"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 17,
+    "kind": "reports",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "doc:2025-11-14-db-connection-pool:4f2fda5f7a",
+      "doc:2025-01-17-cache-stampede:9b9f82aa63"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 18,
+    "kind": "index",
+    "pass": true,
+    "status": "answered",
+    "partial": true,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1690"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 19,
+    "kind": "notice",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "log:1690"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 20,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 21,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 22,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 23,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 24,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 25,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 26,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 27,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 28,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 29,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 30,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  }
+]

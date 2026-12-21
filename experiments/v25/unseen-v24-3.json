@@ -1,0 +1,162 @@
+[
+  {
+    "case": 1,
+    "kind": "why",
+    "pass": false,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1690",
+      "doc:2025-11-14-db-connection-pool:6fc2881d21"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 2,
+    "kind": "timeline",
+    "pass": false,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1690",
+      "doc:2025-11-14-db-connection-pool:6fc2881d21"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 3,
+    "kind": "gap",
+    "pass": false,
+    "status": "answered",
+    "partial": true,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1913",
+      "doc:2025-11-14-db-connection-pool:6fc2881d21"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 4,
+    "kind": "pool",
+    "pass": false,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1749",
+      "doc:2025-11-14-db-connection-pool:6fc2881d21"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 5,
+    "kind": "simple",
+    "pass": false,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 6,
+    "kind": "impact",
+    "pass": false,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1690",
+      "doc:2025-11-14-db-connection-pool:6fc2881d21"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 7,
+    "kind": "recovery",
+    "pass": false,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1749",
+      "doc:2025-11-14-db-connection-pool:6fc2881d21"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 8,
+    "kind": "compare",
+    "pass": false,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1749",
+      "doc:2025-11-14-db-connection-pool:6fc2881d21"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 9,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 10,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 11,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 12,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  }
+]
