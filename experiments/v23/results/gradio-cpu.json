@@ -1,0 +1,38 @@
+[
+  {
+    "device": "CPU",
+    "qwen": "로그 조회",
+    "qwen_ko": "로그 조회",
+    "retrieved": "로그 조회",
+    "selected": "로그 조회",
+    "basis": "자료 종류 명시",
+    "model_pair_ms": 3921.4
+  },
+  {
+    "device": "CPU",
+    "qwen": "로그 조회",
+    "qwen_ko": "로그 조회",
+    "retrieved": "변경 이력",
+    "selected": "변경 이력",
+    "basis": "자료 종류 명시",
+    "model_pair_ms": 3036.7
+  },
+  {
+    "device": "CPU",
+    "qwen": "로그 조회",
+    "qwen_ko": "변경 이력",
+    "retrieved": "과거 보고서",
+    "selected": "과거 보고서",
+    "basis": "자료 종류 명시",
+    "model_pair_ms": 2578.95
+  },
+  {
+    "device": "CPU",
+    "qwen": "로그 조회",
+    "qwen_ko": "로그 조회",
+    "retrieved": "로그 조회",
+    "selected": "로그 조회",
+    "basis": "자료 종류 명시",
+    "model_pair_ms": 2642.85
+  }
+]
