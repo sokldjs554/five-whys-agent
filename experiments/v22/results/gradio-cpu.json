@@ -1,0 +1,46 @@
+[
+  {
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "tool": "A",
+    "expected": "A",
+    "match": true,
+    "dimension": 384,
+    "norm": 1.0,
+    "planner_ms": 588.745,
+    "encoder_ms": 251.801
+  },
+  {
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "tool": "A",
+    "expected": "B",
+    "match": false,
+    "dimension": 384,
+    "norm": 0.9999999403953552,
+    "planner_ms": 603.819,
+    "encoder_ms": 29.023
+  },
+  {
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "tool": "A",
+    "expected": "C",
+    "match": false,
+    "dimension": 384,
+    "norm": 1.0,
+    "planner_ms": 622.958,
+    "encoder_ms": 30.47
+  },
+  {
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "tool": "A",
+    "expected": "A",
+    "match": true,
+    "dimension": 384,
+    "norm": 1.0,
+    "planner_ms": 641.694,
+    "encoder_ms": 39.626
+  }
+]
