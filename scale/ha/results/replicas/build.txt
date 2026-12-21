@@ -1,0 +1,42 @@
+llama.tar.gz: OK
+weights.gguf: OK
+5a3e55e478d84d87206309d9ef1da860a383495b9eccc627b991b63d6fe916fa  weights.gguf
+a58f1f781f304a50f2f420bfe3b343a3ba820df63ff66fe6586039beb7f3541f  llama-b7757/llama-server
+sha256:b77109f046ad649e71d9347e35b533152c435b76621d89ffcb9d5412897c85e0 234376759
+sha256:486878209069de345bc19b7ed59cc642960641bde78a68810058af5e5b8d5ce1 323503886
+sha256:2581ad22a01b9b61c222164090308437e33face879efbabefa1d389504943bab 566297391
+7.4-alpine: Pulling from library/redis
+710f3da1112f: Pulling fs layer
+6c0bde7286d0: Pulling fs layer
+ad83137ff0b2: Pulling fs layer
+f55179448640: Pulling fs layer
+0e50696bc150: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4a603bc2424c: Pulling fs layer
+0e50696bc150: Waiting
+f55179448640: Waiting
+4f4fb700ef54: Waiting
+4a603bc2424c: Waiting
+6c0bde7286d0: Verifying Checksum
+6c0bde7286d0: Download complete
+ad83137ff0b2: Verifying Checksum
+ad83137ff0b2: Download complete
+710f3da1112f: Verifying Checksum
+710f3da1112f: Download complete
+0e50696bc150: Verifying Checksum
+0e50696bc150: Download complete
+4f4fb700ef54: Download complete
+4a603bc2424c: Verifying Checksum
+4a603bc2424c: Download complete
+f55179448640: Verifying Checksum
+f55179448640: Download complete
+710f3da1112f: Pull complete
+6c0bde7286d0: Pull complete
+ad83137ff0b2: Pull complete
+f55179448640: Pull complete
+0e50696bc150: Pull complete
+4f4fb700ef54: Pull complete
+4a603bc2424c: Pull complete
+Digest: sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+Status: Downloaded newer image for redis:7.4-alpine
+docker.io/library/redis:7.4-alpine

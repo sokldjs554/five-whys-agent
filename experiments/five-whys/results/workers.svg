@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 564" role="img" aria-label="워커와 추론 슬롯을 늘리면 얼마나 빨라질까?" font-family="Pretendard, Noto Sans KR, Malgun Gothic, sans-serif"><title>워커와 추론 슬롯을 늘리면 얼마나 빨라질까?</title>
+<rect x="0" y="0" width="1120" height="564" rx="20" fill="#fafbff"/>
+<rect x="40" y="32" width="40" height="5" rx="2" fill="#2553dd"/>
+<text x="40" y="77" fill="#12204b" font-size="30" font-weight="700" text-anchor="start">워커와 추론 슬롯을 늘리면 얼마나 빨라질까?</text>
+<text x="40" y="112" fill="#526283" font-size="18" font-weight="400" text-anchor="start">실제 Qwen 추론   ·   동시 10, 20, 50, 100건을 각각 세 차례 제출   ·   구성별 540건 중 138건 완료</text>
+<text x="42" y="164" fill="#526283" font-size="17" font-weight="600" text-anchor="start">구성</text>
+<text x="115" y="164" fill="#526283" font-size="17" font-weight="600" text-anchor="start">워커 × 슬롯</text>
+<text x="258" y="164" fill="#526283" font-size="17" font-weight="600" text-anchor="start">초당 완료 건수  ↑</text>
+<text x="568" y="164" fill="#526283" font-size="17" font-weight="600" text-anchor="start">완료 시간 p95  ↓</text>
+<text x="890" y="164" fill="#526283" font-size="17" font-weight="600" text-anchor="start">최대 합산 RSS</text>
+<text x="46" y="212" fill="#2553dd" font-size="22" font-weight="700" text-anchor="start">A</text>
+<text x="136" y="212" fill="#12204b" font-size="19" font-weight="400" text-anchor="start">1 × 1</text>
+<rect x="258" y="197" width="198" height="13" rx="6" fill="#e5eafe"/>
+<rect x="258" y="197" width="107.03219999999999" height="13" rx="6" fill="#2553dd"/>
+<text x="468" y="212" fill="#12204b" font-size="18" font-weight="600" text-anchor="start">1.62</text>
+<rect x="568" y="197" width="198" height="13" rx="6" fill="#e5eafe"/>
+<rect x="568" y="197" width="165.04289999999997" height="13" rx="6" fill="#2553dd"/>
+<text x="778" y="212" fill="#12204b" font-size="18" font-weight="600" text-anchor="start">7.50 초</text>
+<text x="900" y="212" fill="#12204b" font-size="19" font-weight="400" text-anchor="start">595.2 MiB</text>
+<text x="46" y="271" fill="#2553dd" font-size="22" font-weight="700" text-anchor="start">B</text>
+<text x="136" y="271" fill="#12204b" font-size="19" font-weight="400" text-anchor="start">2 × 1</text>
+<rect x="258" y="256" width="198" height="13" rx="6" fill="#e5eafe"/>
+<rect x="258" y="256" width="100.6632" height="13" rx="6" fill="#2553dd"/>
+<text x="468" y="271" fill="#12204b" font-size="18" font-weight="600" text-anchor="start">1.53</text>
+<rect x="568" y="256" width="198" height="13" rx="6" fill="#e5eafe"/>
+<rect x="568" y="256" width="173.22954" height="13" rx="6" fill="#2553dd"/>
+<text x="778" y="271" fill="#12204b" font-size="18" font-weight="600" text-anchor="start">7.87 초</text>
+<text x="900" y="271" fill="#12204b" font-size="19" font-weight="400" text-anchor="start">654.4 MiB</text>
+<rect x="24" y="297" width="1072" height="52" rx="8" fill="#ecf2ff"/>
+<text x="46" y="330" fill="#2553dd" font-size="22" font-weight="700" text-anchor="start">C</text>
+<text x="136" y="330" fill="#12204b" font-size="19" font-weight="400" text-anchor="start">2 × 2</text>
+<rect x="258" y="315" width="198" height="13" rx="6" fill="#e5eafe"/>
+<rect x="258" y="315" width="133.32" height="13" rx="6" fill="#2553dd"/>
+<text x="468" y="330" fill="#12204b" font-size="18" font-weight="600" text-anchor="start">2.02</text>
+<rect x="568" y="315" width="198" height="13" rx="6" fill="#e5eafe"/>
+<rect x="568" y="315" width="144.10902" height="13" rx="6" fill="#2553dd"/>
+<text x="778" y="330" fill="#12204b" font-size="18" font-weight="600" text-anchor="start">6.55 초</text>
+<text x="900" y="330" fill="#12204b" font-size="19" font-weight="400" text-anchor="start">685.2 MiB</text>
+<text x="46" y="389" fill="#2553dd" font-size="22" font-weight="700" text-anchor="start">D</text>
+<text x="136" y="389" fill="#12204b" font-size="19" font-weight="400" text-anchor="start">2 × 4</text>
+<rect x="258" y="374" width="198" height="13" rx="6" fill="#e5eafe"/>
+<rect x="258" y="374" width="119.65140000000001" height="13" rx="6" fill="#2553dd"/>
+<text x="468" y="389" fill="#12204b" font-size="18" font-weight="600" text-anchor="start">1.81</text>
+<rect x="568" y="374" width="198" height="13" rx="6" fill="#e5eafe"/>
+<rect x="568" y="374" width="171.97773999999998" height="13" rx="6" fill="#2553dd"/>
+<text x="778" y="389" fill="#12204b" font-size="18" font-weight="600" text-anchor="start">7.82 초</text>
+<text x="900" y="389" fill="#12204b" font-size="19" font-weight="400" text-anchor="start">701.6 MiB</text>
+<text x="46" y="448" fill="#7545d8" font-size="22" font-weight="700" text-anchor="start">E</text>
+<text x="136" y="448" fill="#12204b" font-size="19" font-weight="400" text-anchor="start">4 × 4</text>
+<rect x="258" y="433" width="198" height="13" rx="6" fill="#e5eafe"/>
+<rect x="258" y="433" width="165.8514" height="13" rx="6" fill="#7545d8"/>
+<text x="468" y="448" fill="#12204b" font-size="18" font-weight="600" text-anchor="start">2.51</text>
+<rect x="568" y="433" width="198" height="13" rx="6" fill="#e5eafe"/>
+<rect x="568" y="433" width="111.04675999999999" height="13" rx="6" fill="#7545d8"/>
+<text x="778" y="448" fill="#12204b" font-size="18" font-weight="600" text-anchor="start">5.05 초</text>
+<text x="900" y="448" fill="#12204b" font-size="19" font-weight="400" text-anchor="start">850.5 MiB</text>
+<text x="40" y="512" fill="#526283" font-size="17" font-weight="400" text-anchor="start">C는 V16과 같은 2개 슬롯을 사용한다. E는 격리 실험에서만 실행 중인 작업과 추론 슬롯을 4개로 늘렸다.</text>
+<text x="40" y="539" fill="#526283" font-size="17" font-weight="400" text-anchor="start">대기열 상한은 12건이다. 응답 시간은 완료 건 기준이며 거절된 402건은 포함하지 않았다.</text>
+</svg>

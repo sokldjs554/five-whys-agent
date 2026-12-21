@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import asyncio
+import re
 from typing import TypedDict
+import unicodedata
 
 from langgraph.graph import END, START, StateGraph
 
 from fivewhys.desk.comparison import compare_evidence, expand_plan, resolve_comparison
-from fivewhys.desk.evidence import current_log_query, in_scope, verify
+from fivewhys.desk.evidence import current_evidence, current_log_query, in_scope, verify
 from fivewhys.desk.mcp_tools import DeskError, desk_session, discover, read_rows, validate_plan
 
 MESSAGES = {
@@ -21,6 +23,9 @@ MESSAGES = {
     "model_error": "모델에서 조사 계획을 받지 못해 판단을 보류했습니다.",
     "timeout": "조사 제한 시간을 초과해 판단을 보류했습니다.",
 }
+
+MAX_RETRIES = 2
+GRAPH_RECURSION_LIMIT = 20
 
 
 async def offline_plan(question: str, tools: list[dict]) -> list[dict]:
@@ -38,6 +43,78 @@ class Investigation(TypedDict, total=False):
     reason: str
     answer: str
     citations: list[dict]
+    retry_count: int
+    search_history: list[str]
+    retry_query: str | None
+
+
+def _query_key(query: str) -> str:
+    normalized = unicodedata.normalize("NFKC", query).casefold()
+    return " ".join(re.findall(r"[a-z0-9_]+|[가-힣]+", normalized))
+
+
+def _unused_query(query: str | None, state: Investigation) -> bool:
+    if not isinstance(query, str) or not 0 < len(query) <= 200:
+        return False
+    key = _query_key(query)
+    return bool(key) and key not in {_query_key(old) for old in state.get("search_history", [])}
+
+
+def _confirmed_log(state: Investigation, question: str) -> dict | None:
+    steps = state.get("steps", [])
+    if not steps or any(step.get("status") != "ok" for step in steps):
+        return None
+    try:
+        data = {step["tool"]: step["output"] for step in steps}
+        _, log, _, _ = current_evidence(data, question)
+        return log
+    except (DeskError, KeyError, TypeError, ValueError):
+        return None
+
+
+def rewrite_query(question: str, state: Investigation) -> str | None:
+    """Return an unused bilingual query grounded in the verified current log.
+
+    The question may contribute a reported latency symptom. Failure mechanisms
+    from unmatched reports or the initial plan are never added as observations.
+    """
+    log = _confirmed_log(state, question)
+    if log is None:
+        return None
+    message = log["message"].casefold()
+    terms = [("주문 서비스", "order-service")]
+    # Use the observation accepted by log_observation, not unrelated terms in
+    # the same message (for example, a note that no slow query was found).
+    if log["service"] == "api-gateway":
+        terms.extend((("api-gateway upstream HTTP 504", "api-gateway upstream HTTP 504"),
+                      ("타임아웃", "timeout")))
+    elif log["service"] == "mysql":
+        terms.extend((("mysql customer_ref", "mysql customer_ref"), ("슬로우 쿼리", "slow query")))
+    elif "hikaripool" in message and "not available" in message and "timed out" in message:
+        terms.extend((("HikariPool", "HikariPool"), ("커넥션 획득 실패", "connection unavailable"),
+                      ("타임아웃", "timeout")))
+    elif "hikaripool" in message and "acquisition time" in message and "exceeds" in message:
+        terms.extend((("HikariPool", "HikariPool"), ("커넥션 획득 지연", "connection acquisition latency")))
+    elif "sqltransientconnectionexception" in message:
+        terms.append(("SQLTransientConnectionException 연결 예외", "SQLTransientConnectionException connection exception"))
+    else:
+        return None
+    if re.search(r"응답\s*지연|느려|느린|느리|latency", question, re.I):
+        terms.append(("응답 지연", "latency"))
+    for language in (0, 1):
+        query = " ".join(dict.fromkeys(pair[language] for pair in terms))
+        if _unused_query(query, state):
+            return query
+    return None
+
+
+def should_retry(state: Investigation, question: str) -> bool:
+    """Retry only a historical-evidence gap with valid current evidence."""
+    if state.get("reason") != "insufficient_evidence" or state.get("retry_count", 0) >= MAX_RETRIES:
+        return False
+    if _confirmed_log(state, question) is None:
+        return False
+    return _unused_query(rewrite_query(question, state), state)
 
 
 def graph_for(session, specs, question, planner, result_hook, trace, comparison):
@@ -63,11 +140,16 @@ def graph_for(session, specs, question, planner, result_hook, trace, comparison)
         trace["plan"] = calls
         return {"plan": calls}
 
-    async def execute(state):
-        call = state["plan"][len(state["steps"])]
+    async def read_call(state, call, *, retry=False):
         step = {**call, "status": "running", "output": []}
+        history = list(state.get("search_history", []))
+        retry_count = state.get("retry_count", 0) + int(retry)
+        if call["tool"] == "search_past_incidents":
+            history.append(call["input"]["query"])
+        trace.update(search_history=history, retry_count=retry_count)
         # Keep a live trace, including the in-flight call if the outer deadline expires.
         trace["steps"].append(step)
+        reason = ""
         try:
             rows = await read_rows(session, call, result_hook)
         except (asyncio.TimeoutError, TimeoutError):
@@ -78,9 +160,29 @@ def graph_for(session, specs, question, planner, result_hook, trace, comparison)
             reason = "tool_error"
         else:
             step.update(status="ok", output=rows)
-            return {"steps": [*state["steps"], step]}
-        step["status"] = reason
-        return {"reason": reason, "steps": [*state["steps"], step]}
+        if reason:
+            step["status"] = reason
+        return {"reason": reason, "steps": [*state["steps"], step],
+                "search_history": history, "retry_count": retry_count}
+
+    async def execute(state):
+        call = state["plan"][len(state["steps"])]
+        return await read_call(state, call)
+
+    def rewrite(state):
+        query = rewrite_query(question, state)
+        if not _unused_query(query, state):
+            return {"reason": "insufficient_evidence", "retry_query": None}
+        trace["retry_query"] = query
+        return {"reason": "", "retry_query": query}
+
+    async def retry_search(state):
+        query = state.get("retry_query")
+        if state.get("retry_count", 0) >= MAX_RETRIES or not _unused_query(query, state):
+            return {"reason": "insufficient_evidence"}
+        initial = next(call for call in state["plan"] if call["tool"] == "search_past_incidents")
+        call = {"tool": "search_past_incidents", "input": {**initial["input"], "query": query}}
+        return await read_call(state, call, retry=True)
 
     def decide(state):
         try:
@@ -97,14 +199,29 @@ def graph_for(session, specs, question, planner, result_hook, trace, comparison)
             return END
         return "verify" if len(state["steps"]) == len(state["plan"]) else "read"
 
+    def after_verify(state):
+        if comparison is None and should_retry(state, question):
+            return "rewrite_query"
+        return END
+
+    def after_rewrite(state):
+        return END if state.get("reason") else "retry_search"
+
+    def after_retry(state):
+        return END if state.get("reason") else "verify"
+
     graph = StateGraph(Investigation)
     graph.add_node("plan_calls", plan)
     graph.add_node("read", execute)
     graph.add_node("verify", decide)
+    graph.add_node("rewrite_query", rewrite)
+    graph.add_node("retry_search", retry_search)
     graph.add_edge(START, "plan_calls")
     graph.add_conditional_edges("plan_calls", next_step)
     graph.add_conditional_edges("read", next_step)
-    graph.add_edge("verify", END)
+    graph.add_conditional_edges("verify", after_verify, {"rewrite_query": "rewrite_query", END: END})
+    graph.add_conditional_edges("rewrite_query", after_rewrite, {"retry_search": "retry_search", END: END})
+    graph.add_conditional_edges("retry_search", after_retry, {"verify": "verify", END: END})
     return graph.compile()
 
 
@@ -119,6 +236,7 @@ async def investigate(question: str, *, planner=None, session_factory=None,
     trace = {
         "question": question, "engine": "langgraph+mcp-stdio/" + ("model" if planner else "offline"),
         "model_calls": 0, "plan": [], "steps": [], "citations": [],
+        "retry_count": 0, "search_history": [], "retry_query": None,
     }
 
     async def run():
@@ -126,7 +244,10 @@ async def investigate(question: str, *, planner=None, session_factory=None,
         async with (session_factory or desk_session)() as session:
             specs = await discover(session)
             graph = graph_for(session, specs, question, planner, _result_hook, trace, comparison)
-            return await graph.ainvoke({"steps": []}, config={"recursion_limit": 8})
+            return await graph.ainvoke(
+                {"steps": [], "retry_count": 0, "search_history": [], "retry_query": None},
+                config={"recursion_limit": GRAPH_RECURSION_LIMIT},
+            )
 
     reason = "out_of_scope"
     detail = ""

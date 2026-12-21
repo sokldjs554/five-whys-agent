@@ -1,0 +1,46 @@
+NAME                          READY   STATUS             RESTARTS       AGE     IP            NODE            NOMINATED NODE   READINESS GATES
+pod/api-55fdc68db6-9x68p      1/1     Running            3 (22s ago)    3m16s   10.244.1.2    proof-worker2   <none>           <none>
+pod/api-55fdc68db6-x7jd6      1/1     Running            2 (3m ago)     3m16s   10.244.2.2    proof-worker    <none>           <none>
+pod/broker-0                  1/1     Running            1 (108s ago)   3m16s   10.244.3.5    proof-worker3   <none>           <none>
+pod/broker-1                  1/1     Running            0              3m16s   10.244.2.8    proof-worker    <none>           <none>
+pod/broker-2                  1/1     Running            1 (22s ago)    3m16s   10.244.1.5    proof-worker2   <none>           <none>
+pod/model-c7f8fc5c7-cjn7t     1/1     Running            1 (22s ago)    3m16s   10.244.1.3    proof-worker2   <none>           <none>
+pod/model-c7f8fc5c7-vrkcx     1/1     Running            1 (108s ago)   3m16s   10.244.3.3    proof-worker3   <none>           <none>
+pod/sentinel-0                1/1     Running            0              3m15s   10.244.2.9    proof-worker    <none>           <none>
+pod/sentinel-1                0/1     CrashLoopBackOff   2 (6s ago)     3m15s   10.244.1.4    proof-worker2   <none>           <none>
+pod/sentinel-2                1/1     Running            1 (108s ago)   3m15s   10.244.3.4    proof-worker3   <none>           <none>
+pod/worker-57c66b8fbf-7hj2k   1/1     Running            0              74s     10.244.2.11   proof-worker    <none>           <none>
+pod/worker-57c66b8fbf-q9rl4   1/1     Running            1 (108s ago)   3m16s   10.244.3.2    proof-worker3   <none>           <none>
+
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES            SELECTOR
+deployment.apps/api      2/2     2            2           3m16s   api          fw-api:proof      app=api
+deployment.apps/model    2/2     2            2           3m16s   model        fw-model:proof    app=model
+deployment.apps/worker   2/2     2            2           3m16s   worker       fw-worker:proof   app=worker
+
+NAME                  TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE     SELECTOR
+service/api           NodePort    10.96.142.84   <none>        9090:30090/TCP   3m16s   app=api
+service/api-peers     ClusterIP   None           <none>        9090/TCP         3m15s   app=api
+service/broker        ClusterIP   None           <none>        6379/TCP         3m16s   app=broker
+service/model         ClusterIP   10.96.198.81   <none>        9091/TCP         3m16s   app=model
+service/model-peers   ClusterIP   None           <none>        9091/TCP         3m15s   app=model
+service/sentinel      ClusterIP   None           <none>        26379/TCP        3m15s   app=sentinel
+service/worker        ClusterIP   10.96.179.41   <none>        9092/TCP         3m16s   app=worker
+
+NAME                                  MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/api        1               N/A               1                     3m15s
+poddisruptionbudget.policy/broker     2               N/A               1                     3m15s
+poddisruptionbudget.policy/model      1               N/A               1                     3m15s
+poddisruptionbudget.policy/sentinel   2               N/A               0                     3m14s
+poddisruptionbudget.policy/worker     1               N/A               1                     3m14s
+
+NAME                        READY   AGE     CONTAINERS   IMAGES
+statefulset.apps/broker     3/3     3m16s   broker       redis:7.4-alpine
+statefulset.apps/sentinel   2/3     3m16s   sentinel     redis:7.4-alpine
+
+NAME                                     STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/store-broker-0     Bound    pvc-c66410a1-f4e7-4890-9ba7-146829901e6b   300Mi      RWO            standard       <unset>                 3m16s   Filesystem
+persistentvolumeclaim/store-broker-1     Bound    pvc-ec4b6e5c-4f65-4fb0-836b-43e171b79a1d   300Mi      RWO            standard       <unset>                 3m16s   Filesystem
+persistentvolumeclaim/store-broker-2     Bound    pvc-71ee04e2-93c7-41dd-8f9f-dd9d76f8c38a   300Mi      RWO            standard       <unset>                 3m16s   Filesystem
+persistentvolumeclaim/store-sentinel-0   Bound    pvc-9331da96-f370-473d-99fa-6303c494319d   300Mi      RWO            standard       <unset>                 3m16s   Filesystem
+persistentvolumeclaim/store-sentinel-1   Bound    pvc-4235fbc1-9f39-47c5-85ee-b529be8f5cc3   300Mi      RWO            standard       <unset>                 3m15s   Filesystem
+persistentvolumeclaim/store-sentinel-2   Bound    pvc-c3df5cb2-7ec9-48f3-873b-c8a307996911   300Mi      RWO            standard       <unset>                 3m15s   Filesystem

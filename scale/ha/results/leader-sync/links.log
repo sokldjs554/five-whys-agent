@@ -1,0 +1,11 @@
+[pod/broker-0/broker] 1:S 16 Dec 2026 10:36:21.133 * Connecting to MASTER 10.244.1.6:6379
+[pod/broker-0/broker] 1:S 16 Dec 2026 10:36:22.651 * MASTER <-> REPLICA sync: Finished with success
+[pod/broker-0/broker] 1:S 16 Dec 2026 10:36:40.273 * Connecting to MASTER 10.244.1.6:6379
+[pod/broker-1/broker] 1:S 16 Dec 2026 10:34:56.051 * Connecting to MASTER 10.244.3.6:6379
+[pod/broker-1/broker] 1:S 16 Dec 2026 10:34:57.916 * MASTER <-> REPLICA sync: Finished with success
+[pod/broker-1/broker] 1:S 16 Dec 2026 10:35:19.204 * Connecting to MASTER 10.244.3.6:6379
+[pod/broker-1/broker] 1:S 16 Dec 2026 10:35:22.521 * Connecting to MASTER 10.244.1.6:6379
+[pod/broker-1/broker] 1:S 16 Dec 2026 10:36:39.736 * Connecting to MASTER 10.244.1.6:6379
+[pod/broker-1/broker] 1:S 16 Dec 2026 10:36:43.543 * Connecting to MASTER 10.244.3.5:6379
+[pod/broker-2/broker] 1:S 16 Dec 2026 10:37:47.475 * Connecting to MASTER 10.244.3.5:6379
+[pod/broker-2/broker] 1:S 16 Dec 2026 10:37:48.830 * MASTER <-> REPLICA sync: Finished with success

@@ -2,7 +2,7 @@ import asyncio
 
 import pytest
 
-from fivewhys.desk.local_model import LocalModelError, LocalPlanner, MODEL, TOOLS
+from fivewhys.desk.local_model import LocalModelError, LocalPlanner, MODEL, TOOLS, parse_plan
 
 
 SPECS = [{"name": name, "description": name} for name in TOOLS]
@@ -47,6 +47,10 @@ def test_local_plan_prioritizes_selected_evidence_and_clears_failed_usage(monkey
         "broken",
         '{"first_tool":"write_to_database"}',
         '{"first_tool":"search_logs","log_query":" ","report_query":"pool"}',
+        '{"first_tool":"write_to_database","log_query":"timeout","report_query":"pool"}',
+        '{"first_tool":"search_logs","log_query":123,"report_query":"pool"}',
+        '{"first_tool":"search_logs","log_query":"timeout","report_query":[]}',
+        '{"first_tool":"search_logs","log_query":"' + "x" * 129 + '","report_query":"pool"}',
     ],
 )
 def test_malformed_model_result_stops_before_tool_execution(monkeypatch, content):
@@ -116,3 +120,38 @@ def test_missing_reply_is_a_component_search_not_a_presumed_error_code():
     for question in ("주문 프록시가 회신을 받았습니다", "메일 회신을 못 받아 주문을 취소했어요",
                      "배송 프록시가 응답을 받지 못했습니다"):
         assert not missing_gateway_reply(question)
+
+
+@pytest.mark.parametrize("suffix", [
+    ',"first_tool":"search_logs"',
+    ',"extra":true',
+])
+def test_ambiguous_plan(monkeypatch, suffix):
+    planner = LocalPlanner(version="v1")
+    raw = '{"first_tool":"list_change_events","log_query":"timeout","report_query":"pool"}'
+    response = completion(raw)
+    monkeypatch.setattr(planner, "_post", lambda payload: response)
+
+    async def run():
+        await planner("Check deploys first, then pool timeouts", SPECS)
+        assert planner.last_usage["request_id"] == "test-response"
+        response["choices"][0]["message"]["content"] = raw[:-1] + suffix + "}"
+        with pytest.raises(LocalModelError):
+            await planner("Check deploys first, then pool timeouts", SPECS)
+        assert planner.last_usage == {}
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("raw", [
+    "{",
+    "[]",
+    "null",
+    "{}",
+    '{"first_tool":"search_logs","log_query":"timeout"}',
+    r'{"first_tool":"list_change_events","log_query":"timeout","report_query":"pool","\u0066irst_tool":"search_logs"}',
+    '{"first_tool":"search_logs","log_query":NaN,"report_query":"pool"}',
+])
+def test_parse_plan_rejects_invalid_structure(raw):
+    with pytest.raises(LocalModelError):
+        parse_plan(raw)

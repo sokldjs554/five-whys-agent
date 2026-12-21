@@ -1,0 +1,52 @@
+NAME                    ENDPOINTS                                            AGE
+endpoints/api           10.244.1.2:9090,10.244.3.2:9090                      23s
+endpoints/api-peers     10.244.1.2:9090,10.244.3.2:9090                      23s
+endpoints/broker        10.244.1.5:6379,10.244.2.5:6379,10.244.3.8:6379      23s
+endpoints/model         10.244.1.3:9091,10.244.2.2:9091                      23s
+endpoints/model-peers   10.244.1.3:9091,10.244.2.2:9091                      23s
+endpoints/sentinel      10.244.1.7:26379,10.244.2.7:26379,10.244.3.9:26379   23s
+endpoints/target-0      10.244.1.5:6379                                      23s
+endpoints/target-1      10.244.2.5:6379                                      23s
+endpoints/target-2      10.244.3.8:6379                                      23s
+endpoints/vote-0        10.244.3.9:26379                                     23s
+endpoints/vote-1        10.244.1.7:26379                                     23s
+endpoints/vote-2        10.244.2.7:26379                                     23s
+endpoints/worker        10.244.2.3:9092,10.244.3.3:9092                      23s
+
+NAME                          READY   STATUS    RESTARTS   AGE   IP           NODE            NOMINATED NODE   READINESS GATES
+pod/api-55fdc68db6-8sfzz      1/1     Running   0          23s   10.244.1.2   proof-worker    <none>           <none>
+pod/api-55fdc68db6-zd2hv      1/1     Running   0          23s   10.244.3.2   proof-worker3   <none>           <none>
+pod/broker-0                  1/1     Running   0          23s   10.244.1.5   proof-worker    <none>           <none>
+pod/broker-1                  1/1     Running   0          23s   10.244.2.5   proof-worker2   <none>           <none>
+pod/broker-2                  1/1     Running   0          23s   10.244.3.8   proof-worker3   <none>           <none>
+pod/model-c7f8fc5c7-fw64w     1/1     Running   0          23s   10.244.2.2   proof-worker2   <none>           <none>
+pod/model-c7f8fc5c7-x6nkm     1/1     Running   0          23s   10.244.1.3   proof-worker    <none>           <none>
+pod/sentinel-0                1/1     Running   0          23s   10.244.3.9   proof-worker3   <none>           <none>
+pod/sentinel-1                1/1     Running   0          23s   10.244.1.7   proof-worker    <none>           <none>
+pod/sentinel-2                1/1     Running   0          23s   10.244.2.7   proof-worker2   <none>           <none>
+pod/worker-57c66b8fbf-dpnfn   1/1     Running   0          23s   10.244.3.3   proof-worker3   <none>           <none>
+pod/worker-57c66b8fbf-rfq6b   1/1     Running   0          23s   10.244.2.3   proof-worker2   <none>           <none>
+
+NAME                        READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/broker     3/3     23s   broker       redis:7.4-alpine
+statefulset.apps/sentinel   3/3     23s   sentinel     redis:7.4-alpine
+
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES            SELECTOR
+deployment.apps/api      2/2     2            2           23s   api          fw-api:proof      app=api
+deployment.apps/model    2/2     2            2           23s   model        fw-model:proof    app=model
+deployment.apps/worker   2/2     2            2           23s   worker       fw-worker:proof   app=worker
+
+NAME                                     STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/store-broker-0     Bound    pvc-196d63ce-a53b-45fb-ae45-a0eea3b3fe72   300Mi      RWO            standard       <unset>                 23s   Filesystem
+persistentvolumeclaim/store-broker-1     Bound    pvc-572ef124-572e-4215-b318-78b2667de31a   300Mi      RWO            standard       <unset>                 23s   Filesystem
+persistentvolumeclaim/store-broker-2     Bound    pvc-6284308d-bf33-4f03-9c50-b5de538ea1aa   300Mi      RWO            standard       <unset>                 23s   Filesystem
+persistentvolumeclaim/store-sentinel-0   Bound    pvc-7e07d045-6fd6-4bd1-8a5d-05eda7e24d14   300Mi      RWO            standard       <unset>                 23s   Filesystem
+persistentvolumeclaim/store-sentinel-1   Bound    pvc-ed1e72a7-4ab1-4de0-ba03-81fbee375840   300Mi      RWO            standard       <unset>                 23s   Filesystem
+persistentvolumeclaim/store-sentinel-2   Bound    pvc-3c5bdec1-3d5a-4c8e-a308-e4cadd09c807   300Mi      RWO            standard       <unset>                 23s   Filesystem
+
+NAME                                  MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/api        1               N/A               1                     22s
+poddisruptionbudget.policy/broker     2               N/A               1                     23s
+poddisruptionbudget.policy/model      1               N/A               1                     22s
+poddisruptionbudget.policy/sentinel   2               N/A               1                     22s
+poddisruptionbudget.policy/worker     1               N/A               1                     22s

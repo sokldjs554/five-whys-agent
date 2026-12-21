@@ -1,0 +1,5 @@
+NAME                  STATUS   ROLES           AGE     VERSION
+proof-control-plane   Ready    control-plane   9m19s   v1.37.0
+proof-worker          Ready    <none>          9m5s    v1.37.0
+proof-worker2         Ready    <none>          9m5s    v1.37.0
+proof-worker3         Ready    <none>          9m5s    v1.37.0

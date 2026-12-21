@@ -1,0 +1,46 @@
+NAME                          READY   STATUS    RESTARTS      AGE   IP            NODE            NOMINATED NODE   READINESS GATES
+pod/api-55fdc68db6-jq7kf      1/1     Running   3 (37m ago)   62m   10.244.2.2    proof-worker3   <none>           <none>
+pod/api-55fdc68db6-zvr2w      1/1     Running   3 (19m ago)   62m   10.244.3.2    proof-worker    <none>           <none>
+pod/broker-0                  1/1     Running   2 (55m ago)   62m   10.244.1.4    proof-worker2   <none>           <none>
+pod/broker-1                  1/1     Running   2 (37m ago)   62m   10.244.2.5    proof-worker3   <none>           <none>
+pod/broker-2                  1/1     Running   2 (19m ago)   62m   10.244.3.5    proof-worker    <none>           <none>
+pod/model-c7f8fc5c7-mfjr6     1/1     Running   0             22m   10.244.2.8    proof-worker3   <none>           <none>
+pod/model-c7f8fc5c7-z2j9n     1/1     Running   1 (55m ago)   62m   10.244.1.3    proof-worker2   <none>           <none>
+pod/sentinel-0                1/1     Running   1 (19m ago)   62m   10.244.3.6    proof-worker    <none>           <none>
+pod/sentinel-1                1/1     Running   1 (55m ago)   62m   10.244.1.5    proof-worker2   <none>           <none>
+pod/sentinel-2                1/1     Running   1 (37m ago)   62m   10.244.2.6    proof-worker3   <none>           <none>
+pod/worker-57c66b8fbf-kjnwq   1/1     Running   0             17m   10.244.1.10   proof-worker2   <none>           <none>
+pod/worker-57c66b8fbf-x6nph   1/1     Running   0             17m   10.244.3.8    proof-worker    <none>           <none>
+
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES            SELECTOR
+deployment.apps/api      2/2     2            2           62m   api          fw-api:proof      app=api
+deployment.apps/model    2/2     2            2           62m   model        fw-model:proof    app=model
+deployment.apps/worker   2/2     2            2           62m   worker       fw-worker:proof   app=worker
+
+NAME                  TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/api           NodePort    10.96.60.133   <none>        9090:30090/TCP   62m   app=api
+service/api-peers     ClusterIP   None           <none>        9090/TCP         62m   app=api
+service/broker        ClusterIP   None           <none>        6379/TCP         62m   app=broker
+service/model         ClusterIP   10.96.191.95   <none>        9091/TCP         62m   app=model
+service/model-peers   ClusterIP   None           <none>        9091/TCP         62m   app=model
+service/sentinel      ClusterIP   None           <none>        26379/TCP        62m   app=sentinel
+service/worker        ClusterIP   10.96.136.45   <none>        9092/TCP         62m   app=worker
+
+NAME                                  MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/api        1               N/A               1                     62m
+poddisruptionbudget.policy/broker     2               N/A               1                     62m
+poddisruptionbudget.policy/model      1               N/A               1                     62m
+poddisruptionbudget.policy/sentinel   2               N/A               1                     62m
+poddisruptionbudget.policy/worker     1               N/A               1                     62m
+
+NAME                        READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/broker     3/3     62m   broker       redis:7.4-alpine
+statefulset.apps/sentinel   3/3     62m   sentinel     redis:7.4-alpine
+
+NAME                                     STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/store-broker-0     Bound    pvc-bc34d74c-b4d7-4c4e-aad5-c6fdc6f3d438   300Mi      RWO            standard       <unset>                 62m   Filesystem
+persistentvolumeclaim/store-broker-1     Bound    pvc-dccd4748-01ca-4052-aaa7-cb7c715b48f5   300Mi      RWO            standard       <unset>                 62m   Filesystem
+persistentvolumeclaim/store-broker-2     Bound    pvc-35147de8-5b11-4399-b17a-bac4f8a4b58a   300Mi      RWO            standard       <unset>                 62m   Filesystem
+persistentvolumeclaim/store-sentinel-0   Bound    pvc-3c26e212-ba03-468d-87a9-56b9ee29a666   300Mi      RWO            standard       <unset>                 62m   Filesystem
+persistentvolumeclaim/store-sentinel-1   Bound    pvc-3c0ac876-ae88-49f1-9b34-bde4b47b48f8   300Mi      RWO            standard       <unset>                 62m   Filesystem
+persistentvolumeclaim/store-sentinel-2   Bound    pvc-25dd2653-62c4-41b2-a302-1bbbd219451d   300Mi      RWO            standard       <unset>                 62m   Filesystem

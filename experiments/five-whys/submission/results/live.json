@@ -1,0 +1,37 @@
+{
+  "site": 18,
+  "release": "V18",
+  "pages": {
+    "/": 200,
+    "/recheck": 200
+  },
+  "retryScriptIdentical": true,
+  "probes": [
+    {
+      "release": "V18",
+      "status": "answered",
+      "modelCalls": 1,
+      "model": "qwen2.5-0.5b-instruct",
+      "queueMs": 31080,
+      "scopeReason": null,
+      "case": 1,
+      "sources": 3,
+      "504": true,
+      "dbCategory": "dev",
+      "durationSeconds": 54.829
+    },
+    {
+      "release": "V18",
+      "status": "held",
+      "modelCalls": 0,
+      "model": "조사 범위 확인",
+      "queueMs": null,
+      "scopeReason": "finance",
+      "case": 3,
+      "sources": 0,
+      "504": false,
+      "dbCategory": "dev",
+      "durationSeconds": 0.207
+    }
+  ]
+}

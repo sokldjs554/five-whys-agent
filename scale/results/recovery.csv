@@ -1,0 +1,5 @@
+run,n,generated,liveSec,replacementSec,jobSec,modelReadySec,modelJobSec,hpaPeak,downSec,postTestsDLQ
+kind1,219,876,20.642,4.289,15.963,,,4,80.99,0
+kind2,295,1180,20.503,4.236,15.965,3.255,15.76,3,80.78,1
+kind3,267,1068,20.635,4.303,16.311,3.649,16.508,4,91.105,1
+kind4,279,1116,14.41,4.255,16.066,3.39,15.961,3,80.856,1

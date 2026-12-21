@@ -1,0 +1,100 @@
+LAST SEEN   TYPE      REASON                  OBJECT                                   MESSAGE
+4m3s        Normal    Scheduled               pod/api-5c478c6c5f-2lk45                 Successfully assigned fw-proof/api-5c478c6c5f-2lk45 to proof-worker2
+4m3s        Normal    Provisioning            persistentvolumeclaim/store-broker-2     External provisioner is provisioning volume for claim "fw-proof/store-broker-2"
+4m3s        Normal    ExternalProvisioning    persistentvolumeclaim/store-broker-2     Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+4m3s        Normal    WaitForFirstConsumer    persistentvolumeclaim/store-broker-2     waiting for first consumer to be created before binding
+4m3s        Normal    Provisioning            persistentvolumeclaim/store-broker-1     External provisioner is provisioning volume for claim "fw-proof/store-broker-1"
+4m3s        Normal    Scheduled               pod/api-5c478c6c5f-dp5b2                 Successfully assigned fw-proof/api-5c478c6c5f-dp5b2 to proof-worker3
+4m3s        Normal    ExternalProvisioning    persistentvolumeclaim/store-broker-1     Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+4m3s        Normal    WaitForFirstConsumer    persistentvolumeclaim/store-broker-1     waiting for first consumer to be created before binding
+4m3s        Normal    Provisioning            persistentvolumeclaim/store-broker-0     External provisioner is provisioning volume for claim "fw-proof/store-broker-0"
+4m3s        Normal    ExternalProvisioning    persistentvolumeclaim/store-broker-0     Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+4m3s        Normal    SuccessfulCreate        replicaset/api-5c478c6c5f                Created pod: api-5c478c6c5f-2lk45
+4m3s        Normal    SuccessfulCreate        replicaset/api-5c478c6c5f                Created pod: api-5c478c6c5f-dp5b2
+4m3s        Normal    ScalingReplicaSet       deployment/api                           Scaled up replica set api-5c478c6c5f from 0 to 2
+4m3s        Normal    WaitForFirstConsumer    persistentvolumeclaim/store-broker-0     waiting for first consumer to be created before binding
+4m3s        Normal    ScalingReplicaSet       deployment/model                         Scaled up replica set model-54dd79dbdd from 0 to 2
+4m3s        Normal    SuccessfulCreate        statefulset/broker                       Create Pod broker-1 in StatefulSet broker successful
+4m3s        Normal    SuccessfulCreate        statefulset/broker                       Create Pod broker-2 in StatefulSet broker successful
+4m3s        Normal    SuccessfulCreate        statefulset/broker                       Create Claim store-broker-1 Pod broker-1 in StatefulSet broker success
+4m3s        Normal    SuccessfulCreate        statefulset/broker                       Create Claim store-broker-2 Pod broker-2 in StatefulSet broker success
+4m3s        Normal    SuccessfulCreate        statefulset/broker                       Create Pod broker-0 in StatefulSet broker successful
+4m3s        Normal    SuccessfulCreate        statefulset/broker                       Create Claim store-broker-0 Pod broker-0 in StatefulSet broker success
+4m2s        Normal    SuccessfulCreate        statefulset/sentinel                     Create Pod sentinel-0 in StatefulSet sentinel successful
+4m2s        Normal    Created                 pod/worker-548fd97b6d-82dmh              Container created
+4m2s        Normal    Started                 pod/worker-548fd97b6d-srgr5              Container started
+4m2s        Normal    SuccessfulCreate        replicaset/worker-548fd97b6d             Created pod: worker-548fd97b6d-82dmh
+4m2s        Normal    Created                 pod/worker-548fd97b6d-srgr5              Container created
+4m2s        Normal    Pulled                  pod/worker-548fd97b6d-srgr5              Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+4m2s        Normal    WaitForFirstConsumer    persistentvolumeclaim/store-sentinel-1   waiting for first consumer to be created before binding
+4m2s        Normal    Provisioning            persistentvolumeclaim/store-sentinel-0   External provisioner is provisioning volume for claim "fw-proof/store-sentinel-0"
+4m2s        Normal    ExternalProvisioning    persistentvolumeclaim/store-sentinel-0   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+4m2s        Normal    WaitForFirstConsumer    persistentvolumeclaim/store-sentinel-0   waiting for first consumer to be created before binding
+4m2s        Normal    Pulled                  pod/api-5c478c6c5f-2lk45                 Container image "fw-api:proof" already present on machine and can be accessed by the pod
+4m2s        Normal    Created                 pod/api-5c478c6c5f-2lk45                 Container created
+4m2s        Normal    Scheduled               pod/model-54dd79dbdd-6lmfg               Successfully assigned fw-proof/model-54dd79dbdd-6lmfg to proof-worker3
+4m2s        Normal    Pulled                  pod/model-54dd79dbdd-6lmfg               Container image "fw-model:proof" already present on machine and can be accessed by the pod
+4m2s        Normal    Created                 pod/model-54dd79dbdd-6lmfg               Container created
+4m2s        Normal    Started                 pod/model-54dd79dbdd-6lmfg               Container started
+4m2s        Normal    Scheduled               pod/model-54dd79dbdd-dkl2k               Successfully assigned fw-proof/model-54dd79dbdd-dkl2k to proof-worker2
+4m2s        Normal    Pulled                  pod/model-54dd79dbdd-dkl2k               Container image "fw-model:proof" already present on machine and can be accessed by the pod
+4m2s        Normal    Created                 pod/model-54dd79dbdd-dkl2k               Container created
+4m2s        Normal    Started                 pod/model-54dd79dbdd-dkl2k               Container started
+4m2s        Normal    SuccessfulCreate        replicaset/model-54dd79dbdd              Created pod: model-54dd79dbdd-dkl2k
+4m2s        Normal    SuccessfulCreate        replicaset/model-54dd79dbdd              Created pod: model-54dd79dbdd-6lmfg
+4m2s        Normal    Started                 pod/api-5c478c6c5f-2lk45                 Container started
+4m2s        Normal    ScalingReplicaSet       deployment/worker                        Scaled up replica set worker-548fd97b6d from 0 to 2
+4m2s        Normal    Pulled                  pod/api-5c478c6c5f-dp5b2                 Container image "fw-api:proof" already present on machine and can be accessed by the pod
+4m2s        Normal    Created                 pod/api-5c478c6c5f-dp5b2                 Container created
+4m2s        Normal    Started                 pod/api-5c478c6c5f-dp5b2                 Container started
+4m2s        Normal    Scheduled               pod/worker-548fd97b6d-srgr5              Successfully assigned fw-proof/worker-548fd97b6d-srgr5 to proof-worker2
+4m2s        Normal    Started                 pod/worker-548fd97b6d-82dmh              Container started
+4m2s        Normal    SuccessfulCreate        replicaset/worker-548fd97b6d             Created pod: worker-548fd97b6d-srgr5
+4m2s        Normal    Pulled                  pod/worker-548fd97b6d-82dmh              Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+4m2s        Normal    Scheduled               pod/worker-548fd97b6d-82dmh              Successfully assigned fw-proof/worker-548fd97b6d-82dmh to proof-worker
+4m2s        Normal    SuccessfulCreate        statefulset/sentinel                     Create Pod sentinel-1 in StatefulSet sentinel successful
+4m2s        Normal    ExternalProvisioning    persistentvolumeclaim/store-sentinel-2   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+4m2s        Normal    WaitForFirstConsumer    persistentvolumeclaim/store-sentinel-2   waiting for first consumer to be created before binding
+4m2s        Normal    SuccessfulCreate        statefulset/sentinel                     Create Claim store-sentinel-0 Pod sentinel-0 in StatefulSet sentinel success
+4m2s        Normal    SuccessfulCreate        statefulset/sentinel                     Create Pod sentinel-2 in StatefulSet sentinel successful
+4m2s        Normal    SuccessfulCreate        statefulset/sentinel                     Create Claim store-sentinel-2 Pod sentinel-2 in StatefulSet sentinel success
+4m2s        Normal    SuccessfulCreate        statefulset/sentinel                     Create Claim store-sentinel-1 Pod sentinel-1 in StatefulSet sentinel success
+3m59s       Normal    Provisioning            persistentvolumeclaim/store-sentinel-2   External provisioner is provisioning volume for claim "fw-proof/store-sentinel-2"
+3m59s       Normal    Scheduled               pod/broker-0                             Successfully assigned fw-proof/broker-0 to proof-worker3
+3m59s       Normal    ProvisioningSucceeded   persistentvolumeclaim/store-broker-0     Successfully provisioned volume pvc-807b5294-65d7-4b13-9966-38d33896fe42
+3m58s       Normal    Started                 pod/broker-0                             Container started
+3m58s       Normal    Created                 pod/broker-0                             Container created
+3m58s       Normal    Pulled                  pod/broker-0                             Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+3m56s       Normal    ProvisioningSucceeded   persistentvolumeclaim/store-broker-1     Successfully provisioned volume pvc-ea96e10c-fb35-4d82-9564-fe1fdecaf772
+3m56s       Normal    Scheduled               pod/broker-1                             Successfully assigned fw-proof/broker-1 to proof-worker
+3m56s       Normal    Provisioning            persistentvolumeclaim/store-sentinel-1   External provisioner is provisioning volume for claim "fw-proof/store-sentinel-1"
+3m55s       Normal    Started                 pod/sentinel-0                           Container started
+3m55s       Normal    Scheduled               pod/sentinel-0                           Successfully assigned fw-proof/sentinel-0 to proof-worker
+3m55s       Normal    Pulled                  pod/sentinel-0                           Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+3m55s       Normal    Created                 pod/sentinel-0                           Container created
+3m55s       Normal    ProvisioningSucceeded   persistentvolumeclaim/store-broker-2     Successfully provisioned volume pvc-0ca0b05a-407b-404f-a3bb-f555f10b523b
+3m55s       Normal    Scheduled               pod/broker-2                             Successfully assigned fw-proof/broker-2 to proof-worker2
+3m55s       Normal    Pulled                  pod/broker-1                             Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+3m55s       Normal    Created                 pod/broker-1                             Container created
+3m55s       Normal    ProvisioningSucceeded   persistentvolumeclaim/store-sentinel-0   Successfully provisioned volume pvc-2ea5f120-f16f-4a66-95bf-beccbd40007b
+3m55s       Normal    Started                 pod/broker-1                             Container started
+3m54s       Normal    Created                 pod/broker-2                             Container created
+3m54s       Normal    Started                 pod/broker-2                             Container started
+3m54s       Warning   Unhealthy               pod/api-5c478c6c5f-dp5b2                 Startup probe failed: Get "http://10.244.3.6:9090/live": dial tcp 10.244.3.6:9090: connect: connection refused
+3m54s       Normal    Pulled                  pod/broker-2                             Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+3m53s       Normal    Started                 pod/sentinel-2                           Container started
+3m53s       Normal    Created                 pod/sentinel-2                           Container created
+3m53s       Normal    Pulled                  pod/sentinel-2                           Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+3m53s       Normal    ProvisioningSucceeded   persistentvolumeclaim/store-sentinel-2   Successfully provisioned volume pvc-7e4dd062-e1d2-42f9-bc60-6ecbdf8c776f
+3m53s       Normal    Scheduled               pod/sentinel-2                           Successfully assigned fw-proof/sentinel-2 to proof-worker2
+3m53s       Normal    ExternalProvisioning    persistentvolumeclaim/store-sentinel-1   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+3m53s       Warning   Unhealthy               pod/worker-548fd97b6d-srgr5              Readiness probe failed: HTTP probe failed with statuscode: 503
+3m52s       Normal    ProvisioningSucceeded   persistentvolumeclaim/store-sentinel-1   Successfully provisioned volume pvc-c25cc9bf-a971-42da-88cd-ee5d1fd3052e
+3m51s       Normal    Created                 pod/sentinel-1                           Container created
+3m51s       Normal    Scheduled               pod/sentinel-1                           Successfully assigned fw-proof/sentinel-1 to proof-worker3
+3m51s       Normal    Pulled                  pod/sentinel-1                           Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+3m51s       Normal    Started                 pod/sentinel-1                           Container started
+3m51s       Warning   Unhealthy               pod/api-5c478c6c5f-2lk45                 Startup probe failed: Get "http://10.244.1.5:9090/live": dial tcp 10.244.1.5:9090: connect: connection refused
+3m49s       Warning   Unhealthy               pod/worker-548fd97b6d-82dmh              Readiness probe failed: HTTP probe failed with statuscode: 503
+3m49s       Warning   Unhealthy               pod/broker-1                             Startup probe failed: dial tcp 10.244.2.7:6379: connect: connection refused
+3m48s       Warning   Unhealthy               pod/broker-2                             Startup probe failed: dial tcp 10.244.1.10:6379: connect: connection refused

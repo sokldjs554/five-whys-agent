@@ -1,0 +1,143 @@
+LAST SEEN   TYPE      REASON                         OBJECT                           MESSAGE
+5m49s       Normal    Created                        pod/model-7f4844fcb-ppjrl        Container created
+5m49s       Normal    SuccessfulCreate               replicaset/worker-5ff988649b     Created pod: worker-5ff988649b-jwnm2
+5m49s       Normal    Created                        pod/api-74dc544cfc-9k54r         Container created
+5m49s       Normal    Started                        pod/api-74dc544cfc-9k54r         Container started
+5m49s       Normal    SuccessfulCreate               replicaset/model-7f4844fcb       Created pod: model-7f4844fcb-ppjrl
+5m49s       Normal    SuccessfulCreate               replicaset/api-74dc544cfc        Created pod: api-74dc544cfc-9k54r
+5m49s       Normal    ScalingReplicaSet              deployment/api                   Scaled up replica set api-74dc544cfc from 0 to 1
+5m49s       Normal    Scheduled                      pod/broker-566b55cd57-2qv8r      Successfully assigned fw-proof/broker-566b55cd57-2qv8r to proof-control-plane
+5m49s       Normal    Pulled                         pod/broker-566b55cd57-2qv8r      Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+5m49s       Normal    Created                        pod/broker-566b55cd57-2qv8r      Container created
+5m49s       Normal    Started                        pod/broker-566b55cd57-2qv8r      Container started
+5m49s       Normal    SuccessfulCreate               replicaset/broker-566b55cd57     Created pod: broker-566b55cd57-2qv8r
+5m49s       Normal    ScalingReplicaSet              deployment/broker                Scaled up replica set broker-566b55cd57 from 0 to 1
+5m49s       Normal    Scheduled                      pod/api-74dc544cfc-9k54r         Successfully assigned fw-proof/api-74dc544cfc-9k54r to proof-control-plane
+5m49s       Normal    Scheduled                      pod/worker-5ff988649b-jwnm2      Successfully assigned fw-proof/worker-5ff988649b-jwnm2 to proof-control-plane
+5m49s       Normal    Pulled                         pod/model-7f4844fcb-ppjrl        Container image "fw-model:proof" already present on machine and can be accessed by the pod
+5m49s       Normal    Pulled                         pod/api-74dc544cfc-9k54r         Container image "fw-api:proof" already present on machine and can be accessed by the pod
+5m49s       Normal    Scheduled                      pod/model-7f4844fcb-ppjrl        Successfully assigned fw-proof/model-7f4844fcb-ppjrl to proof-control-plane
+5m48s       Normal    Started                        pod/model-7f4844fcb-ppjrl        Container started
+5m46s       Warning   Unhealthy                      pod/api-74dc544cfc-9k54r         Startup probe failed: Get "http://10.244.0.6:9090/live": dial tcp 10.244.0.6:9090: connect: connection refused
+5m14s       Normal    SuccessfulCreate               replicaset/worker-5ff988649b     Created pod: worker-5ff988649b-wrwjl
+5m14s       Normal    Started                        pod/worker-5ff988649b-wrwjl      Container started
+5m14s       Normal    Pulled                         pod/worker-5ff988649b-wrwjl      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+5m14s       Normal    Scheduled                      pod/worker-5ff988649b-wrwjl      Successfully assigned fw-proof/worker-5ff988649b-wrwjl to proof-control-plane
+5m14s       Normal    Created                        pod/worker-5ff988649b-wrwjl      Container created
+4m58s       Normal    Started                        pod/worker-5ff988649b-rzkp9      Container started
+4m58s       Normal    SuccessfulCreate               replicaset/worker-5ff988649b     Created pod: worker-5ff988649b-rzkp9
+4m58s       Normal    SuccessfulCreate               replicaset/worker-5ff988649b     Created pod: worker-5ff988649b-qgd64
+4m58s       Normal    Created                        pod/worker-5ff988649b-rzkp9      Container created
+4m58s       Normal    Pulled                         pod/worker-5ff988649b-rzkp9      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+4m58s       Normal    Scheduled                      pod/worker-5ff988649b-rzkp9      Successfully assigned fw-proof/worker-5ff988649b-rzkp9 to proof-control-plane
+4m58s       Normal    Started                        pod/worker-5ff988649b-qgd64      Container started
+4m58s       Normal    Created                        pod/worker-5ff988649b-qgd64      Container created
+4m58s       Normal    Pulled                         pod/worker-5ff988649b-qgd64      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+4m58s       Normal    Scheduled                      pod/worker-5ff988649b-qgd64      Successfully assigned fw-proof/worker-5ff988649b-qgd64 to proof-control-plane
+4m38s       Normal    SuccessfulDelete               replicaset/worker-5ff988649b     Deleted pod: worker-5ff988649b-qgd64
+4m38s       Normal    SuccessfulDelete               replicaset/worker-5ff988649b     Deleted pod: worker-5ff988649b-wrwjl
+4m38s       Normal    Killing                        pod/worker-5ff988649b-qgd64      Stopping container worker
+4m38s       Normal    Killing                        pod/worker-5ff988649b-rzkp9      Stopping container worker
+4m38s       Normal    Killing                        pod/worker-5ff988649b-wrwjl      Stopping container worker
+4m38s       Normal    SuccessfulDelete               replicaset/worker-5ff988649b     Deleted pod: worker-5ff988649b-rzkp9
+4m22s       Normal    Killing                        pod/worker-5ff988649b-jwnm2      Container worker failed liveness probe, will be restarted
+4m22s       Warning   Unhealthy                      pod/worker-5ff988649b-jwnm2      Liveness probe failed: HTTP probe failed with statuscode: 503
+4m19s       Normal    Pulled                         pod/worker-5ff988649b-jwnm2      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+4m19s       Normal    Started                        pod/worker-5ff988649b-jwnm2      Container started
+4m19s       Warning   Unhealthy                      pod/worker-5ff988649b-jwnm2      Readiness probe failed: Get "http://10.244.0.8:9092/ready": dial tcp 10.244.0.8:9092: connect: connection refused
+4m19s       Warning   Unhealthy                      pod/worker-5ff988649b-jwnm2      Readiness probe failed: HTTP probe failed with statuscode: 503
+4m19s       Normal    Created                        pod/worker-5ff988649b-jwnm2      Container created
+4m10s       Normal    Pulled                         pod/worker-5ff988649b-kvjs6      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+4m10s       Normal    Created                        pod/worker-5ff988649b-kvjs6      Container created
+4m10s       Normal    Killing                        pod/worker-5ff988649b-jwnm2      Stopping container worker
+4m10s       Normal    SuccessfulCreate               replicaset/worker-5ff988649b     Created pod: worker-5ff988649b-kvjs6
+4m10s       Normal    Scheduled                      pod/worker-5ff988649b-kvjs6      Successfully assigned fw-proof/worker-5ff988649b-kvjs6 to proof-control-plane
+4m9s        Normal    Started                        pod/worker-5ff988649b-kvjs6      Container started
+3m52s       Normal    ScalingReplicaSet              deployment/model                 Scaled down replica set model-7f4844fcb from 1 to 0
+3m52s       Normal    SuccessfulDelete               replicaset/model-7f4844fcb       Deleted pod: model-7f4844fcb-ppjrl
+3m52s       Normal    Killing                        pod/model-7f4844fcb-ppjrl        Stopping container model
+3m51s       Normal    Scheduled                      pod/model-7f4844fcb-49m4w        Successfully assigned fw-proof/model-7f4844fcb-49m4w to proof-control-plane
+3m51s       Normal    ScalingReplicaSet              deployment/model                 Scaled up replica set model-7f4844fcb from 0 to 1
+3m51s       Normal    Started                        pod/model-7f4844fcb-49m4w        Container started
+3m51s       Normal    Created                        pod/model-7f4844fcb-49m4w        Container created
+3m51s       Normal    SuccessfulCreate               replicaset/model-7f4844fcb       Created pod: model-7f4844fcb-49m4w
+3m51s       Normal    Pulled                         pod/model-7f4844fcb-49m4w        Container image "fw-model:proof" already present on machine and can be accessed by the pod
+3m36s       Normal    SuccessfulCreate               replicaset/worker-5ff988649b     Created pod: worker-5ff988649b-kd9lh
+3m36s       Normal    ScalingReplicaSet              deployment/worker                Scaled up replica set worker-5ff988649b from 1 to 4
+3m36s       Normal    Scheduled                      pod/worker-5ff988649b-rhb7v      Successfully assigned fw-proof/worker-5ff988649b-rhb7v to proof-control-plane
+3m36s       Normal    Scheduled                      pod/worker-5ff988649b-47qpr      Successfully assigned fw-proof/worker-5ff988649b-47qpr to proof-control-plane
+3m36s       Normal    Scheduled                      pod/worker-5ff988649b-kd9lh      Successfully assigned fw-proof/worker-5ff988649b-kd9lh to proof-control-plane
+3m36s       Normal    SuccessfulCreate               replicaset/worker-5ff988649b     Created pod: worker-5ff988649b-rhb7v
+3m36s       Normal    SuccessfulCreate               replicaset/worker-5ff988649b     Created pod: worker-5ff988649b-47qpr
+3m35s       Normal    Created                        pod/worker-5ff988649b-kd9lh      Container created
+3m35s       Normal    Started                        pod/worker-5ff988649b-kd9lh      Container started
+3m35s       Normal    Created                        pod/worker-5ff988649b-47qpr      Container created
+3m35s       Normal    Started                        pod/worker-5ff988649b-47qpr      Container started
+3m35s       Normal    Pulled                         pod/worker-5ff988649b-47qpr      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+3m35s       Normal    Pulled                         pod/worker-5ff988649b-kd9lh      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+3m35s       Normal    Started                        pod/worker-5ff988649b-rhb7v      Container started
+3m35s       Normal    Created                        pod/worker-5ff988649b-rhb7v      Container created
+3m35s       Normal    Pulled                         pod/worker-5ff988649b-rhb7v      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+3m31s       Normal    Created                        pod/model-7f4844fcb-77886        Container created
+3m31s       Normal    SuccessfulCreate               replicaset/model-7f4844fcb       Created pod: model-7f4844fcb-77886
+3m31s       Normal    Scheduled                      pod/model-7f4844fcb-77886        Successfully assigned fw-proof/model-7f4844fcb-77886 to proof-control-plane
+3m31s       Normal    Pulled                         pod/model-7f4844fcb-77886        Container image "fw-model:proof" already present on machine and can be accessed by the pod
+3m31s       Normal    Started                        pod/model-7f4844fcb-77886        Container started
+3m31s       Normal    ScalingReplicaSet              deployment/model                 Scaled up replica set model-7f4844fcb from 1 to 2
+3m13s       Normal    SuccessfulDelete               replicaset/model-7f4844fcb       Deleted pod: model-7f4844fcb-77886
+3m13s       Normal    Killing                        pod/model-7f4844fcb-77886        Stopping container model
+3m13s       Normal    ScalingReplicaSet              deployment/model                 Scaled down replica set model-7f4844fcb from 2 to 1
+3m13s       Normal    Killing                        pod/worker-5ff988649b-kd9lh      Stopping container worker
+3m13s       Normal    Killing                        pod/worker-5ff988649b-rhb7v      Stopping container worker
+3m13s       Normal    SuccessfulDelete               replicaset/worker-5ff988649b     Deleted pod: worker-5ff988649b-kd9lh
+3m13s       Normal    SuccessfulDelete               replicaset/worker-5ff988649b     Deleted pod: worker-5ff988649b-rhb7v
+3m13s       Normal    SuccessfulDelete               replicaset/worker-5ff988649b     Deleted pod: worker-5ff988649b-47qpr
+3m13s       Normal    Killing                        pod/worker-5ff988649b-47qpr      Stopping container worker
+3m13s       Normal    ScalingReplicaSet              deployment/worker                Scaled down replica set worker-5ff988649b from 4 to 1
+3m12s       Normal    Started                        pod/worker-b97875b4f-sqr8h       Container started
+3m12s       Normal    Created                        pod/worker-b97875b4f-sqr8h       Container created
+3m12s       Normal    Scheduled                      pod/worker-b97875b4f-sqr8h       Successfully assigned fw-proof/worker-b97875b4f-sqr8h to proof-control-plane
+3m12s       Normal    SuccessfulCreate               replicaset/worker-b97875b4f      Created pod: worker-b97875b4f-sqr8h
+3m12s       Normal    Pulled                         pod/worker-b97875b4f-sqr8h       Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+3m12s       Normal    ScalingReplicaSet              deployment/worker                Scaled up replica set worker-b97875b4f from 0 to 1
+3m8s        Normal    Killing                        pod/worker-5ff988649b-kvjs6      Stopping container worker
+3m8s        Normal    ScalingReplicaSet              deployment/worker                Scaled down replica set worker-5ff988649b from 1 to 0
+3m8s        Normal    SuccessfulDelete               replicaset/worker-5ff988649b     Deleted pod: worker-5ff988649b-kvjs6
+3m7s        Normal    Scheduled                      pod/worker-5ff988649b-txddx      Successfully assigned fw-proof/worker-5ff988649b-txddx to proof-control-plane
+3m7s        Normal    Created                        pod/worker-5ff988649b-txddx      Container created
+3m7s        Normal    ScalingReplicaSet              deployment/worker                Scaled up replica set worker-5ff988649b from 0 to 1
+3m7s        Normal    SuccessfulCreate               replicaset/worker-5ff988649b     Created pod: worker-5ff988649b-txddx
+3m7s        Normal    Pulled                         pod/worker-5ff988649b-txddx      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+3m7s        Normal    Started                        pod/worker-5ff988649b-txddx      Container started
+3m3s        Normal    Killing                        pod/worker-b97875b4f-sqr8h       Stopping container worker
+3m3s        Normal    ScalingReplicaSet              deployment/worker                Scaled down replica set worker-b97875b4f from 1 to 0
+3m3s        Normal    SuccessfulDelete               replicaset/worker-b97875b4f      Deleted pod: worker-b97875b4f-sqr8h
+2m48s       Warning   FailedGetResourceMetric        horizontalpodautoscaler/worker   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+2m48s       Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/worker   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+2m18s       Normal    SuccessfulRescale              horizontalpodautoscaler/worker   New size: 2; reason: cpu resource utilization (percentage of request) above target
+2m18s       Normal    Scheduled                      pod/worker-5ff988649b-qwct2      Successfully assigned fw-proof/worker-5ff988649b-qwct2 to proof-control-plane
+2m18s       Normal    ScalingReplicaSet              deployment/worker                Scaled up replica set worker-5ff988649b from 1 to 2
+2m18s       Normal    Pulled                         pod/worker-5ff988649b-qwct2      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+2m18s       Normal    Created                        pod/worker-5ff988649b-qwct2      Container created
+2m18s       Normal    Started                        pod/worker-5ff988649b-qwct2      Container started
+2m3s        Normal    Started                        pod/worker-5ff988649b-9fxw8      Container started
+2m3s        Normal    Scheduled                      pod/worker-5ff988649b-9fxw8      Successfully assigned fw-proof/worker-5ff988649b-9fxw8 to proof-control-plane
+2m3s        Normal    SuccessfulRescale              horizontalpodautoscaler/worker   New size: 4; reason: cpu resource utilization (percentage of request) above target
+2m3s        Normal    Created                        pod/worker-5ff988649b-9fxw8      Container created
+2m3s        Normal    SuccessfulCreate               replicaset/worker-5ff988649b     (combined from similar events): Created pod: worker-5ff988649b-9fxw8
+2m3s        Normal    Scheduled                      pod/worker-5ff988649b-6drdw      Successfully assigned fw-proof/worker-5ff988649b-6drdw to proof-control-plane
+2m3s        Normal    Pulled                         pod/worker-5ff988649b-6drdw      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+2m3s        Normal    ScalingReplicaSet              deployment/worker                Scaled up replica set worker-5ff988649b from 2 to 4
+2m3s        Normal    Created                        pod/worker-5ff988649b-6drdw      Container created
+2m3s        Normal    Started                        pod/worker-5ff988649b-6drdw      Container started
+2m3s        Normal    Pulled                         pod/worker-5ff988649b-9fxw8      Container image "fw-worker:proof" already present on machine and can be accessed by the pod
+63s         Normal    Killing                        pod/worker-5ff988649b-6drdw      Stopping container worker
+63s         Normal    SuccessfulDelete               replicaset/worker-5ff988649b     Deleted pod: worker-5ff988649b-9fxw8
+63s         Normal    Killing                        pod/worker-5ff988649b-9fxw8      Stopping container worker
+63s         Normal    SuccessfulDelete               replicaset/worker-5ff988649b     Deleted pod: worker-5ff988649b-6drdw
+63s         Normal    SuccessfulRescale              horizontalpodautoscaler/worker   New size: 2; reason: All metrics below target
+63s         Normal    ScalingReplicaSet              deployment/worker                Scaled down replica set worker-5ff988649b from 4 to 2
+33s         Normal    SuccessfulDelete               replicaset/worker-5ff988649b     (combined from similar events): Deleted pod: worker-5ff988649b-qwct2
+33s         Normal    Killing                        pod/worker-5ff988649b-qwct2      Stopping container worker
+33s         Normal    SuccessfulRescale              horizontalpodautoscaler/worker   New size: 1; reason: All metrics below target
+33s         Normal    ScalingReplicaSet              deployment/worker                (combined from similar events): Scaled down replica set worker-5ff988649b from 2 to 1

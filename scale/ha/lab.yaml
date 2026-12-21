@@ -1,0 +1,720 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: settings
+  namespace: fw-proof
+data:
+  BIND: 0.0.0.0
+  REDIS_HOST: broker
+  QWEN_SIZE: '0.5'
+  FIVEWHYS_LOCAL_ENABLED: '1'
+  LAB_API: http://api:9090
+  LAB_MODEL: http://model:9091
+  OPENBLAS_NUM_THREADS: '1'
+  LEASE_MS: '10000'
+  RATE: '120'
+  REDIS_SENTINELS: vote-0,vote-1,vote-2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: target-0
+  namespace: fw-proof
+spec:
+  selector:
+    statefulset.kubernetes.io/pod-name: broker-0
+  ports:
+  - port: 6379
+    targetPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: target-1
+  namespace: fw-proof
+spec:
+  selector:
+    statefulset.kubernetes.io/pod-name: broker-1
+  ports:
+  - port: 6379
+    targetPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: target-2
+  namespace: fw-proof
+spec:
+  selector:
+    statefulset.kubernetes.io/pod-name: broker-2
+  ports:
+  - port: 6379
+    targetPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote-0
+  namespace: fw-proof
+spec:
+  selector:
+    statefulset.kubernetes.io/pod-name: sentinel-0
+  ports:
+  - port: 26379
+    targetPort: 26379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote-1
+  namespace: fw-proof
+spec:
+  selector:
+    statefulset.kubernetes.io/pod-name: sentinel-1
+  ports:
+  - port: 26379
+    targetPort: 26379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote-2
+  namespace: fw-proof
+spec:
+  selector:
+    statefulset.kubernetes.io/pod-name: sentinel-2
+  ports:
+  - port: 26379
+    targetPort: 26379
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: broker
+  namespace: fw-proof
+spec:
+  replicas: 3
+  selector: &id001
+    matchLabels:
+      app: broker
+  template:
+    metadata:
+      labels:
+        app: broker
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 3
+      containers:
+      - name: broker
+        image: redis:7.4-alpine
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 6379
+        envFrom:
+        - configMapRef:
+            name: settings
+        env:
+        - name: PORT
+          value: '6379'
+        - name: LAB_KEY
+          valueFrom:
+            secretKeyRef:
+              name: proof-auth
+              key: token
+        resources:
+          requests:
+            cpu: 30m
+            memory: 64Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        command:
+        - sh
+        - -ec
+        - "set -eu\nexport REDISCLI_AUTH=\"$LAB_KEY\"\ncase \"$HOSTNAME\" in\n broker-0)\
+          \ self=$TARGET_0_SERVICE_HOST;;\n broker-1) self=$TARGET_1_SERVICE_HOST;;\n\
+          \ broker-2) self=$TARGET_2_SERVICE_HOST;;\n *) exit 2;;\nesac\nwhile test\
+          \ -e /data/suspended;do sleep 1;done\n# Only a virgin broker-0 may bootstrap.\
+          \ A restart after node loss can have\n# working storage before DNS, and\
+          \ the previous ordinal may now be a follower.\nif test \"$HOSTNAME\" !=\
+          \ broker-0 || test -d /data/appendonlydir; then\n  while :; do\n    votes=$(\n\
+          \      for h in $VOTE_0_SERVICE_HOST $VOTE_1_SERVICE_HOST $VOTE_2_SERVICE_HOST;do\n\
+          \        timeout 2 redis-cli --raw -h \"$h\" -p 26379 sentinel get-master-addr-by-name\
+          \ fw 2>/dev/null | head -1\n      done\n    )\n    master=$(printf '%s\\\
+          n' \"$votes\" | awk '/^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$/ {if(++count[$1]==2)\
+          \ print $1}')\n    if test -n \"$master\" && test \"$master\" != \"$self\"\
+          \ &&\n        timeout 2 redis-cli --raw -h \"$master\" info replication\
+          \ 2>/dev/null | grep -q '^role:master'; then\n      echo \"quorum-confirmed\
+          \ replica upstream $master\"\n      set -- --replicaof \"$master\" 6379\n\
+          \      break\n    fi\n    sleep 1\n  done\nelse\n  set --\nfi\nexec redis-server\
+          \ --replica-announce-ip \"$self\" --dir /data --appendonly yes --appendfsync\
+          \ everysec --save \"\" --requirepass \"$LAB_KEY\" --masterauth \"$LAB_KEY\"\
+          \ --maxmemory 144mb --maxmemory-policy noeviction --repl-diskless-sync-delay\
+          \ 1 \"$@\"\n"
+        startupProbe:
+          tcpSocket:
+            port: 6379
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 60
+        readinessProbe:
+          tcpSocket:
+            port: 6379
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 1
+        livenessProbe:
+          tcpSocket:
+            port: 6379
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 18
+        volumeMounts:
+        - name: store
+          mountPath: /data
+      securityContext:
+        fsGroup: 10001
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector: *id001
+            topologyKey: kubernetes.io/hostname
+      topologySpreadConstraints:
+      - maxSkew: 1
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector: *id001
+        topologyKey: kubernetes.io/hostname
+  serviceName: broker
+  podManagementPolicy: Parallel
+  volumeClaimTemplates:
+  - metadata:
+      name: store
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 300Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: broker
+  namespace: fw-proof
+spec:
+  selector:
+    app: broker
+  ports:
+  - port: 6379
+    targetPort: 6379
+  clusterIP: None
+  publishNotReadyAddresses: true
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: fw-proof
+spec:
+  replicas: 2
+  selector: &id001
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 3
+      containers:
+      - name: api
+        image: fw-api:proof
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 9090
+        envFrom:
+        - configMapRef:
+            name: settings
+        env:
+        - name: PORT
+          value: '9090'
+        - name: LAB_KEY
+          valueFrom:
+            secretKeyRef:
+              name: proof-auth
+              key: token
+        resources:
+          requests:
+            cpu: 50m
+            memory: 96Mi
+          limits:
+            cpu: '1'
+            memory: 512Mi
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe:
+          httpGet:
+            path: /live
+            port: 9090
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 60
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 9090
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 1
+        livenessProbe:
+          httpGet:
+            path: /live
+            port: 9090
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 4
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector: *id001
+              topologyKey: kubernetes.io/hostname
+      topologySpreadConstraints:
+      - maxSkew: 1
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector: *id001
+        topologyKey: kubernetes.io/hostname
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: fw-proof
+spec:
+  selector:
+    app: api
+  ports:
+  - port: 9090
+    targetPort: 9090
+    nodePort: 30090
+  type: NodePort
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model
+  namespace: fw-proof
+spec:
+  replicas: 2
+  selector: &id001
+    matchLabels:
+      app: model
+  template:
+    metadata:
+      labels:
+        app: model
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 3
+      containers:
+      - name: model
+        image: fw-model:proof
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 9091
+        envFrom:
+        - configMapRef:
+            name: settings
+        env:
+        - name: PORT
+          value: '9091'
+        resources:
+          requests:
+            cpu: 500m
+            memory: 512Mi
+          limits:
+            cpu: '2'
+            memory: 1400Mi
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe:
+          httpGet:
+            path: /health
+            port: 9091
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 60
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 9091
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 1
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 9091
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 4
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector: *id001
+              topologyKey: kubernetes.io/hostname
+      topologySpreadConstraints:
+      - maxSkew: 1
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector: *id001
+        topologyKey: kubernetes.io/hostname
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model
+  namespace: fw-proof
+spec:
+  selector:
+    app: model
+  ports:
+  - port: 9091
+    targetPort: 9091
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: fw-proof
+spec:
+  replicas: 2
+  selector: &id001
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 3
+      containers:
+      - name: worker
+        image: fw-worker:proof
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 9092
+        envFrom:
+        - configMapRef:
+            name: settings
+        env:
+        - name: PORT
+          value: '9092'
+        - name: LAB_KEY
+          valueFrom:
+            secretKeyRef:
+              name: proof-auth
+              key: token
+        resources:
+          requests:
+            cpu: 10m
+            memory: 192Mi
+          limits:
+            cpu: '1'
+            memory: 600Mi
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe:
+          httpGet:
+            path: /live
+            port: 9092
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 60
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 9092
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 1
+        livenessProbe:
+          httpGet:
+            path: /live
+            port: 9092
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 4
+      tolerations:
+      - key: node.kubernetes.io/not-ready
+        effect: NoExecute
+        operator: Exists
+        tolerationSeconds: 15
+      - key: node.kubernetes.io/unreachable
+        effect: NoExecute
+        operator: Exists
+        tolerationSeconds: 15
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector: *id001
+              topologyKey: kubernetes.io/hostname
+      topologySpreadConstraints:
+      - maxSkew: 1
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector: *id001
+        topologyKey: kubernetes.io/hostname
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: worker
+  namespace: fw-proof
+spec:
+  selector:
+    app: worker
+  ports:
+  - port: 9092
+    targetPort: 9092
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: sentinel
+  namespace: fw-proof
+spec:
+  replicas: 3
+  selector: &id001
+    matchLabels:
+      app: sentinel
+  template:
+    metadata:
+      labels:
+        app: sentinel
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 3
+      containers:
+      - name: sentinel
+        image: redis:7.4-alpine
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 26379
+        envFrom:
+        - configMapRef:
+            name: settings
+        env:
+        - name: PORT
+          value: '6379'
+        - name: LAB_KEY
+          valueFrom:
+            secretKeyRef:
+              name: proof-auth
+              key: token
+        resources:
+          requests:
+            cpu: 30m
+            memory: 64Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        command:
+        - sh
+        - -ec
+        - "set -eu\numask 077\ncase \"$HOSTNAME\" in\n sentinel-0) self=$VOTE_0_SERVICE_HOST;;\n\
+          \ sentinel-1) self=$VOTE_1_SERVICE_HOST;;\n sentinel-2) self=$VOTE_2_SERVICE_HOST;;\n\
+          \ *) exit 2;;\nesac\nif ! test -s /data/sentinel.conf;then\n cat >/data/sentinel.conf\
+          \ <<CONF\nport 26379\ndir /data\nrequirepass $LAB_KEY\nsentinel resolve-hostnames\
+          \ yes\nsentinel announce-ip $self\nsentinel monitor fw $TARGET_0_SERVICE_HOST\
+          \ 6379 2\nsentinel auth-pass fw $LAB_KEY\nsentinel down-after-milliseconds\
+          \ fw 3000\nsentinel failover-timeout fw 15000\nsentinel parallel-syncs fw\
+          \ 2\nCONF\nfi\nexec redis-sentinel /data/sentinel.conf\n"
+        startupProbe:
+          tcpSocket:
+            port: 26379
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 60
+        readinessProbe:
+          tcpSocket:
+            port: 26379
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 1
+        livenessProbe:
+          tcpSocket:
+            port: 26379
+          periodSeconds: 3
+          timeoutSeconds: 2
+          failureThreshold: 18
+        volumeMounts:
+        - name: store
+          mountPath: /data
+      securityContext:
+        fsGroup: 10001
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector: *id001
+            topologyKey: kubernetes.io/hostname
+      topologySpreadConstraints:
+      - maxSkew: 1
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector: *id001
+        topologyKey: kubernetes.io/hostname
+  serviceName: sentinel
+  podManagementPolicy: Parallel
+  volumeClaimTemplates:
+  - metadata:
+      name: store
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 300Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sentinel
+  namespace: fw-proof
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector:
+    app: sentinel
+  ports:
+  - port: 26379
+    targetPort: 26379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-peers
+  namespace: fw-proof
+spec:
+  selector:
+    app: api
+  ports:
+  - port: 9090
+    targetPort: 9090
+  clusterIP: None
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-peers
+  namespace: fw-proof
+spec:
+  selector:
+    app: model
+  ports:
+  - port: 9091
+    targetPort: 9091
+  clusterIP: None
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: broker
+  namespace: fw-proof
+spec:
+  selector:
+    matchLabels:
+      app: broker
+  minAvailable: 2
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: api
+  namespace: fw-proof
+spec:
+  selector:
+    matchLabels:
+      app: api
+  minAvailable: 1
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: model
+  namespace: fw-proof
+spec:
+  selector:
+    matchLabels:
+      app: model
+  minAvailable: 1
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: worker
+  namespace: fw-proof
+spec:
+  selector:
+    matchLabels:
+      app: worker
+  minAvailable: 1
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: sentinel
+  namespace: fw-proof
+spec:
+  selector:
+    matchLabels:
+      app: sentinel
+  minAvailable: 2
