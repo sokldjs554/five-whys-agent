@@ -58,7 +58,7 @@ ethernets:
 EOF
   echo "instance-id: fw$n" > meta
   cloud-localds --network-config=net "$n.iso" user meta
-  sudo -g kvm qemu-system-x86_64 -accel kvm -cpu host -m 3072 -smp 2 -uuid "$(cat /proc/sys/kernel/random/uuid)" \
+  sudo -n runuser -u "$(id -un)" -g kvm -- qemu-system-x86_64 -accel kvm -cpu host -m 3072 -smp 2 -uuid "$(cat /proc/sys/kernel/random/uuid)" \
     -drive file="$n.img",if=virtio,format=qcow2 -drive file="$n.iso",if=virtio,format=raw,readonly=on \
     -nic "user,net=10.25.$n.0/24,model=virtio-net-pci,mac=52:54:00:12:34:0$n" \
     -nic "tap,ifname=fwtap$n,script=no,downscript=no,model=virtio-net-pci,mac=52:54:00:12:35:0$n" \
@@ -67,7 +67,7 @@ done
 for n in 0 1 2;do
   for try in {1..60};do if remote "$n" true 2>/dev/null; then break; fi; sleep 2; done
   remote "$n" 'hostname; uname -r; ip -br address show lab0; sudo cloud-init status --wait' || { tail -15 "$n.log"; exit 1; }
-  remote "$n" 'sudo install -m 755 /dev/stdin /usr/local/bin/k3s' < k3s
+  remote "$n" 'sudo tee /usr/local/bin/k3s >/dev/null && sudo chmod 755 /usr/local/bin/k3s' < k3s
 done
 remote 0 'sudo systemd-run --unit=fw-server /usr/local/bin/k3s server --node-ip=192.168.173.10 --advertise-address=192.168.173.10 --flannel-iface=lab0 --disable=traefik,servicelb --write-kubeconfig-mode=600'
 for try in {1..60};do if remote 0 'sudo k3s kubectl get nodes' 2>/dev/null; then break; fi; sleep 2; done
