@@ -1,0 +1,40 @@
+name: Three Linux guests and K3s
+on:
+  workflow_dispatch:
+  push:
+    branches: [proof/v23-kvm]
+    paths: ['.github/workflows/v23-vm.yml', 'experiments/v23/vm/**']
+permissions:
+  contents: read
+concurrency:
+  group: v23-vm
+  cancel-in-progress: false
+jobs:
+  guests:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify host and build isolated synthetic workload
+        run: |
+          set -eo pipefail
+          ls -l /dev/kvm
+          df -h .
+          free -h
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils cloud-image-utils
+          cd scale
+          sed '/^kind load docker-image /d' ha/build.sh | bash
+      - name: Start three VMs and run application checks
+        run: bash experiments/v23/vm/guests.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vm-evidence
+          path: vm-evidence/
+          retention-days: 14
+          if-no-files-found: warn
