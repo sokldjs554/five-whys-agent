@@ -69,13 +69,14 @@ for n in 0 1 2;do
   remote "$n" 'hostname; uname -r; ip -br address show lab0; sudo cloud-init status --wait' || { tail -15 "$n.log"; exit 1; }
   remote "$n" 'sudo tee /usr/local/bin/k3s >/dev/null && sudo chmod 755 /usr/local/bin/k3s' < k3s
 done
-remote 0 'sudo systemd-run --unit=fw-server /usr/local/bin/k3s server --node-ip=192.168.173.10 --advertise-address=192.168.173.10 --flannel-iface=lab0 --kubelet-arg=node-status-report-frequency=15s --disable=traefik,servicelb --write-kubeconfig-mode=600'
+remote 0 'sudo systemd-run --unit=fw-server /usr/local/bin/k3s server --node-ip=192.168.173.10 --advertise-address=192.168.173.10 --flannel-iface=lab0 --disable=traefik,servicelb --write-kubeconfig-mode=600'
 for try in {1..60};do if remote 0 'sudo k3s kubectl get nodes' 2>/dev/null; then break; fi; sleep 2; done
 for n in 1 2;do
   remote 0 'sudo cat /var/lib/rancher/k3s/server/node-token' | remote "$n" 'sudo install -m 600 /dev/stdin /root/node-token'
-  remote "$n" "sudo systemd-run --unit=fw-agent /usr/local/bin/k3s agent --server https://192.168.173.10:6443 --token-file /root/node-token --node-ip=192.168.173.1$n --flannel-iface=lab0 --kubelet-arg=node-status-report-frequency=15s"
+  remote "$n" "sudo systemd-run --unit=fw-agent /usr/local/bin/k3s agent --server https://192.168.173.10:6443 --token-file /root/node-token --node-ip=192.168.173.1$n --flannel-iface=lab0"
 done
 for try in {1..90};do
+  remote 0 "sudo systemctl is-active --quiet fw-server" || { echo "fw-server stopped"; exit 1; }
   if [[ $(remote 0 'sudo k3s kubectl get nodes --no-headers'|awk '$2=="Ready"{n++}END{print n+0}') == 3 ]];then break;fi
   sleep 3
 done
