@@ -306,8 +306,9 @@ def run(job, report, timings=None):
         result.update(status="failed", advice="잠시 후 다시 조사해 주세요.")
     result["timings"] = timings
     from backend.review import assess
-    if job.get("review"):
-        assess(result, lambda payload: send(MODEL_ORIGIN + "/v1/chat/completions", payload, timeout=35), MODEL)
+    if job.get("review") and result["status"] == "answered":
+        report("AI 초안 검토", "첫 인용과 해당 근거를 Qwen으로 대조 중")
+        assess(result, lambda payload: send(MODEL_ORIGIN + "/v1/chat/completions", payload, timeout=60), MODEL)
     return result
 
 

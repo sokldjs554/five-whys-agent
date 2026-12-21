@@ -23,13 +23,23 @@ def assess(result, infer, model):
     # Only synthetic evidence and the generated report. No question, browser or job ID.
     if result["status"] != "answered" or not result["sources"]:
         return
-    facts = [s["raw"][:85] for s in result["sources"][:3]]
-    summary = " ".join(p["text"] for p in result["points"])[:195]
-    prompt = "Compare synthetic log excerpts with a draft. Rate evidence support 1 (contradiction) to 5 (fully supported). Reply with one digit."
+    # Bound the optional second pass on the free CPU. Check the first cited
+    # claim against its own sources, never a prefix of unrelated evidence.
+    claim = next((p for p in result["points"] if p.get("text") and p.get("refs")), None)
+    if not claim:
+        result["selfCheck"] = {"unavailable": True}
+        return
+    refs = [i for i in claim["refs"] if type(i) is int and 1 <= i <= len(result["sources"])][:2]
+    if not refs:
+        result["selfCheck"] = {"unavailable": True}
+        return
+    facts = [result["sources"][i-1]["raw"][:68].strip() for i in refs]
+    summary = claim["text"][:100]
+    prompt = "Rate support for the claim by the excerpts. 1=contradicted, 5=supported. One digit."
     payload = dict(model=model, temperature=0, seed=42, max_tokens=6,
                    grammar="root ::= [1-5]",
                    messages=[dict(role="system", content=prompt),
-                             dict(role="user", content=json.dumps([facts, summary], ensure_ascii=False))])
+                             dict(role="user", content="Claim: " + summary + "\nEvidence: " + " / ".join(facts))])
     start = time.perf_counter()
     result["modelCalls"] += 1
     try:
@@ -38,12 +48,12 @@ def assess(result, infer, model):
         code = choice["message"]["content"].strip()
         if reply["model"] != model or choice["finish_reason"] != "stop" or not re.fullmatch("[1-5]", code):
             raise ValueError("incomplete")
-        reason = "근거 재확인 권장" if int(code) <= 3 else "초안과 근거 대조 완료"
+        reason = "근거 재확인 권장" if int(code) <= 3 else "초안 첫 인용 대조 완료"
         verdict = parse_verdict(json.dumps(dict(coherence_score=int(code[0]),
             matches_ground_truth=int(code) >= 4, rationale=reason)))
         result["selfCheck"] = dict(score=verdict["coherence_score"],
             reason=verdict["rationale"],
-            model=model, scope="worker_draft")
+            model=model, scope="first_cited_draft_claim")
     except Exception:
         result["selfCheck"] = {"unavailable": True}
     result["timings"]["judgeMs"] = round((time.perf_counter()-start)*1000, 2)

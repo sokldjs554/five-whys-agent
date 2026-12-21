@@ -53,6 +53,7 @@ try:
             assert r["graph"]=="langgraph+mcp-memory" and r["validatedCalls"]>=2
             assert r["modelCalls"]==1+int(i==0)
             if i==0:
+                assert r["selfCheck"]["scope"]=="first_cited_draft_claim"
                 assert 1<=r["selfCheck"]["score"]<=5 and r["evidenceMetrics"]["evidence_precision"]==1
         h.process(item)
         assert len(saved)==i+1
