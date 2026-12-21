@@ -8,3 +8,5 @@ dist/
 build/
 *.db
 .fivewhys/
+
+/scale/ha/node_modules/
