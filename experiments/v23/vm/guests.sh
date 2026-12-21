@@ -16,7 +16,7 @@ remote() { local guest=$1; shift; ssh "${ssh_opts[@]}" "ubuntu@192.168.173.1$gue
 cleanup(){
   set +e
   for n in 0 1 2;do
-    if [[ -f "$n.pid" ]];then kill "$(cat "$n.pid")";fi
+    if [[ -f "$n.pid" ]];then kill -CONT "$(cat "$n.pid")"; kill "$(cat "$n.pid")";fi
   done
 }
 trap cleanup EXIT
@@ -84,11 +84,57 @@ for n in 0 1 2;do
   docker save fw-api:proof fw-worker:proof fw-model:proof redis:7.4-alpine | remote "$n" 'sudo k3s ctr images import - >/dev/null'
 done
 cd "$root"
-tar cf - experiments/v22/azure/proof.py scale/ha/lab.yaml | (cd "$work"; remote 0 'tar xf -')
+tar cf - experiments/v22/azure/proof.py experiments/v23/vm/recover.py scale/ha/lab.yaml | (cd "$work"; remote 0 'tar xf -')
 cd "$work"
 remote 0 'sudo k3s kubectl wait --for=condition=Ready nodes --all --timeout=100s'
 sleep 20
 rc=0
 remote 0 'sudo python3 experiments/v22/azure/proof.py --fresh-disposable-cluster' | tee "$out/request.json" || rc=$?
 remote 0 'sudo k3s kubectl -n fw-proof get pods,pvc,svc -o wide; sudo k3s kubectl -n fw-proof get events --sort-by=.lastTimestamp | tail -20' | tee "$out/cluster.txt"
-exit "$rc"
+if ((rc != 0));then exit "$rc";fi
+# Stop only a locally launched worker VM. No production endpoints or credentials.
+helper='sudo python3 experiments/v23/vm/recover.py'
+ready(){
+  remote 0 "sudo k3s kubectl get node $node -o 'jsonpath={.status.conditions[?(@.type==\"Ready\")].status}'"
+}
+log(){ printf '%s\n' "$*" | tee -a "$out/recovery.log"; }
+for rep in 1 2 3; do
+  node=$(remote 0 "$helper target")
+  [[ "$node" == fw[12] ]]
+  pid=$(cat "${node#fw}.pid")
+  [[ "$pid" =~ ^[0-9]+$ ]]
+  [[ "$(readlink /proc/$pid/exe)" == */qemu-system-x86_64 ]]
+  [[ $(ready) == True ]]
+  start=$SECONDS
+  log "cycle=$rep node=$node pause"
+  kill -STOP "$pid"
+  down=0
+  for try in {1..45};do
+    state=$(ready)
+    if [[ "$state" == Unknown || "$state" == False ]];then down=1;break;fi
+    sleep 2
+  done
+  log "cycle=$rep state=$state detection_s=$((SECONDS-start))"
+  if (( down ));then
+    sleep 4
+    if answer=$(timeout 45s ssh "${ssh_opts[@]}" ubuntu@192.168.173.10 "$helper probe");then
+      log "cycle=$rep during=$answer"
+    else
+      log "cycle=$rep during=unconfirmed"
+    fi
+  fi
+  resumed=$SECONDS
+  kill -CONT "$pid"
+  ((down == 1))
+  remote 0 "sudo k3s kubectl wait --for=condition=Ready node/$node --timeout=160s"
+  log "cycle=$rep node_ready_s=$((SECONDS-resumed))"
+  for try in {1..60}; do
+    if remote 0 "$helper healthy";then break;fi
+    sleep 2
+  done
+  remote 0 "$helper healthy"
+  log "cycle=$rep pods_ready_s=$((SECONDS-resumed))"
+  answer=$(remote 0 "$helper probe")
+  log "cycle=$rep after=$answer verified_s=$((SECONDS-resumed))"
+  sleep 10
+done
