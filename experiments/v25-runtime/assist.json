@@ -1,0 +1,172 @@
+{
+  "before": {
+    "release": "V25",
+    "build": "V25.3",
+    "evidenceRevision": "11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb",
+    "db": true,
+    "workerRecent": false
+  },
+  "start": 1798014823.2826183,
+  "sample": "assist",
+  "poll": [
+    [
+      1.102,
+      [
+        "queued",
+        1,
+        false,
+        false,
+        []
+      ]
+    ],
+    [
+      3.013,
+      [
+        "queued",
+        1,
+        false,
+        false,
+        [
+          "wake_retry"
+        ]
+      ]
+    ],
+    [
+      6.457,
+      [
+        "queued",
+        1,
+        false,
+        true,
+        [
+          "wake_retry"
+        ]
+      ]
+    ],
+    [
+      28.043,
+      [
+        "queued",
+        1,
+        false,
+        true,
+        [
+          "wake_retry",
+          "wake_retry"
+        ]
+      ]
+    ],
+    [
+      295.38,
+      [
+        "running",
+        null,
+        null,
+        null,
+        [
+          "progress",
+          "progress"
+        ]
+      ]
+    ],
+    [
+      307.601,
+      [
+        "running",
+        null,
+        null,
+        null,
+        [
+          "progress",
+          "progress",
+          "progress"
+        ]
+      ]
+    ],
+    [
+      310.695,
+      [
+        "running",
+        null,
+        null,
+        null,
+        [
+          "progress",
+          "progress",
+          "progress",
+          "progress"
+        ]
+      ]
+    ],
+    [
+      319.848,
+      [
+        "answered",
+        null,
+        null,
+        null,
+        [
+          "plan_calls",
+          "list_change_events",
+          "search_logs",
+          "search_past_incidents",
+          "scenario_index",
+          "verify"
+        ]
+      ]
+    ]
+  ],
+  "briefSeconds": 0.651,
+  "ids": [
+    1690,
+    1819,
+    1913
+  ],
+  "assistStart": 6.457,
+  "observed": 319.848,
+  "assist": [
+    502,
+    6.457,
+    7.995
+  ],
+  "release": "V25",
+  "category_key": "dev",
+  "status": "answered",
+  "modelCalls": 1,
+  "runnerVersion": "V21",
+  "duration": 318.03600001335144,
+  "queueMs": 294243,
+  "model": "qwen2.5-0.5b-instruct",
+  "cached": null,
+  "timings": {
+    "claimMs": 1157.39,
+    "queueMs": 294243,
+    "sinceImportMs": 6489.92,
+    "preImportLagMs": 288114,
+    "modelInitMs": 9870.55,
+    "inferenceMs": 4014.45,
+    "mcpInitMs": 802.92,
+    "mcpConnectMs": 98.91,
+    "searchMs": 197.38,
+    "verifyMs": 0.705,
+    "progressMs": 1521.17,
+    "prepareMs": 10598.96,
+    "initWaitMs": 0,
+    "promptMs": 3006.884,
+    "decodeMs": 1001.36,
+    "mcpWaitMs": 0,
+    "indexWithEmbeddingMs": 198.359,
+    "workerMs": 23207.44
+  },
+  "why": 5,
+  "timeline": 7,
+  "refs": [
+    "log:1913",
+    "log:1838",
+    "log:1749",
+    "log:1819",
+    "log:1690",
+    "change:2",
+    "log:2036"
+  ]
+}

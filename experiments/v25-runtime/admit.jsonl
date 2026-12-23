@@ -1,0 +1,9 @@
+{"n":1000,"saved":0,"status":{"202":12,"429":988},"causes":{"queue":988},"stored":12,"queued":12,"egress":0}
+{"n":1000,"saved":500,"status":{"200":500,"202":12,"429":488},"causes":{"queue":488},"stored":12,"queued":12,"egress":0}
+{"n":1000,"saved":1000,"status":{"200":1000},"causes":{},"stored":0,"queued":0,"egress":0}
+{"n":1000,"saved":0,"status":{"202":12,"429":988},"causes":{"queue":988},"stored":12,"queued":12,"egress":0}
+{"n":1000,"saved":500,"status":{"200":500,"202":12,"429":488},"causes":{"queue":488},"stored":12,"queued":12,"egress":0}
+{"n":1000,"saved":1000,"status":{"200":1000},"causes":{},"stored":0,"queued":0,"egress":0}
+{"n":1000,"saved":0,"status":{"202":12,"429":988},"causes":{"queue":988},"stored":12,"queued":12,"egress":0}
+{"n":1000,"saved":500,"status":{"200":500,"202":12,"429":488},"causes":{"queue":488},"stored":12,"queued":12,"egress":0}
+{"n":1000,"saved":1000,"status":{"200":1000},"causes":{},"stored":0,"queued":0,"egress":0}

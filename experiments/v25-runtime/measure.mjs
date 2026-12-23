@@ -1,0 +1,20 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { finish25 } from './v25/insight.mjs';
+const [mode, dataset, rep] = process.argv.slice(2);
+const load = file => JSON.parse(fs.readFileSync(file));
+const plans = load(dataset+'-v25.plans');
+const raw = load(dataset+'-v25.raw');
+const scores = load(dataset+'-v25.scores.json');
+assert.equal(scores.length, plans.length);
+assert.ok(scores.every(s=>s.valid));
+if(dataset!=='fresh') assert.ok(scores.every(s=>s.pass));
+else fs.writeFileSync('fresh-'+mode+'-'+rep+'.json', JSON.stringify(scores,null,2)+'\n');
+const answers = plans.map((p,i) => {
+  const {status,summary,points,sources,advice,partial} = p.hold || finish25(p,raw[i]);
+  return {status,summary,points,sources,advice,partial};
+});
+const file = dataset+'-'+rep+'.outputs';
+if (fs.existsSync(file)) assert.deepEqual(JSON.parse(JSON.stringify(answers)), load(file));
+else fs.writeFileSync(file,JSON.stringify(answers));
+console.log(mode, dataset, rep, "verified");

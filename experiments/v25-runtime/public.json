@@ -1,0 +1,67 @@
+{
+  "dateUTC": "2026-12-23",
+  "sample": "synthetic, development tag, 5 Whys and timeline",
+  "model": "qwen2.5-0.5b-instruct",
+  "worker": "11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb",
+  "archiveGetSeconds": [
+    0.093,
+    0.273,
+    0.106
+  ],
+  "manualRecovery1": {
+    "build": "V25.1",
+    "briefSeconds": 0.588,
+    "briefLogIds": [
+      1690,
+      1819,
+      1913
+    ],
+    "assist": {
+      "startSeconds": 46.089,
+      "endSeconds": 47.654,
+      "http": 502
+    },
+    "diagnosis": "HTTP 502, x-render-routing no-deploy",
+    "createdUnix": 1798013525.805,
+    "claimedUnix": 1798013768.628,
+    "finishedUnix": 1798013795.092,
+    "attempts": 1,
+    "modelCalls": 1,
+    "status": "answered",
+    "redeployStartUTC": "08:14:32.249505",
+    "liveUTC": "08:16:10.746565",
+    "workerStartUTC": "08:15:59.638365",
+    "workerReadyUTC": "08:16:07.173018"
+  },
+  "manualRecovery2": {
+    "build": "V25.3",
+    "heartbeatBeforeUnix": 1798014716.883,
+    "createdUnix": 1798014823.376,
+    "wakeRetries": [
+      {
+        "startUnix": 1798014825.766,
+        "http": 502,
+        "ms": 193
+      },
+      {
+        "startUnix": 1798014850.774,
+        "http": 502,
+        "ms": 219
+      }
+    ],
+    "diagnosisUTC": [
+      "08:34:48",
+      "08:35:54"
+    ],
+    "diagnosis": "HTTP 502, x-render-routing no-deploy",
+    "redeployStartUTC": "08:36:09.474636",
+    "workerStartUTC": "08:38:30.703716",
+    "liveUTC": "08:38:42.073211",
+    "workerReadyUTC": "08:38:36.616712",
+    "claimedUnix": 1798015117.619,
+    "finishedUnix": 1798015141.412,
+    "attempts": 1,
+    "modelCalls": 1,
+    "status": "answered"
+  }
+}

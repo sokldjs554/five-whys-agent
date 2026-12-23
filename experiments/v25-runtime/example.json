@@ -1,0 +1,842 @@
+{
+  "status": "answered",
+  "summary": "5 Whys · 주문 응답이 늦어진 경로",
+  "points": [
+    {
+      "text": "1. 왜 504가 나왔나요? 게이트웨이가 주문 서버의 응답을 기다리다 제한 시간을 넘겼습니다.",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "text": "2. 왜 주문 응답이 늦어졌을까요? 주문 조회에서 DB 연결 오류가 먼저 관측됐습니다. 같은 요청인지는 확인되지 않았습니다.",
+      "refs": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "3. 왜 연결 오류가 났을까요? DB 연결 대기 경고 뒤 연결을 얻지 못한 오류가 기록됐습니다.",
+      "refs": [
+        3,
+        4
+      ]
+    },
+    {
+      "text": "4. 왜 연결이 부족했을까요? 가설 · 느린 주문 조회가 연결을 오래 점유했을 수 있습니다. 풀 사용률 확인이 필요합니다.",
+      "refs": [
+        5,
+        4
+      ]
+    },
+    {
+      "text": "5. 왜 조회가 느렸을까요? 가설 · 배포에서 추가한 조회 조건이 느린 쿼리에도 보입니다. 실행 계획 없이 인덱스 문제로 확정할 수 없습니다.",
+      "refs": [
+        6,
+        5
+      ]
+    },
+    {
+      "text": "13:20:00 · 직전 배포 · order-service v2.4.0 배포 — 주문 조회 쿼리 리팩터링 (customer_ref 조건 추가)",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "text": "14:00:07 · WARN · 주문 조회가 오래 걸렸습니다.",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "text": "14:02:16 · WARN · DB 연결을 빌리는 시간이 경고 기준을 넘었습니다.",
+      "refs": [
+        3
+      ]
+    },
+    {
+      "text": "14:04:04 · ERROR · DB 연결 획득에 실패했습니다.",
+      "refs": [
+        4
+      ]
+    },
+    {
+      "text": "14:04:30 · ERROR · 주문 조회가 연결 오류로 실패했습니다.",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "text": "14:06:12 · ERROR · 게이트웨이가 주문 응답을 기다리다 504를 반환했습니다.",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "text": "14:08:31 · WARN · 주문 서비스로 보내는 요청의 차단기가 열렸습니다.",
+      "refs": [
+        7
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "key": "log:1913",
+      "kind": "로그",
+      "title": "api-gateway · ERROR · log:1913",
+      "source": "db_pool_exhaustion/logs · 예제 색인",
+      "date": "2026-07-03 14:06:12 KST",
+      "raw": "Upstream timeout: order-service GET /orders/ord-59747 exceeded 10000ms, responding 504",
+      "record": {
+        "id": 1913,
+        "ts": "2026-07-03T14:06:12.485571+09:00",
+        "service": "api-gateway",
+        "level": "ERROR",
+        "component": "proxy",
+        "message": "Upstream timeout: order-service GET /orders/ord-59747 exceeded 10000ms, responding 504"
+      }
+    },
+    {
+      "key": "log:1838",
+      "kind": "로그",
+      "title": "order-service · ERROR · log:1838",
+      "source": "db_pool_exhaustion/logs · 예제 색인",
+      "date": "2026-07-03 14:04:30 KST",
+      "raw": "Failed to fetch order ord-32792: SQLTransientConnectionException",
+      "record": {
+        "id": 1838,
+        "ts": "2026-07-03T14:04:30.942266+09:00",
+        "service": "order-service",
+        "level": "ERROR",
+        "component": "api",
+        "message": "Failed to fetch order ord-32792: SQLTransientConnectionException"
+      }
+    },
+    {
+      "key": "log:1749",
+      "kind": "로그",
+      "title": "order-service · WARN · log:1749",
+      "source": "db_pool_exhaustion/logs · 예제 색인",
+      "date": "2026-07-03 14:02:16 KST",
+      "raw": "HikariPool-1 - Connection acquisition time 75ms exceeds warning threshold",
+      "record": {
+        "id": 1749,
+        "ts": "2026-07-03T14:02:16.779946+09:00",
+        "service": "order-service",
+        "level": "WARN",
+        "component": "db-pool",
+        "message": "HikariPool-1 - Connection acquisition time 75ms exceeds warning threshold"
+      }
+    },
+    {
+      "key": "log:1819",
+      "kind": "로그",
+      "title": "order-service · ERROR · log:1819",
+      "source": "db_pool_exhaustion/logs · 예제 색인",
+      "date": "2026-07-03 14:04:04 KST",
+      "raw": "HikariPool-1 - Connection is not available, request timed out after 30000ms",
+      "record": {
+        "id": 1819,
+        "ts": "2026-07-03T14:04:04.520069+09:00",
+        "service": "order-service",
+        "level": "ERROR",
+        "component": "db-pool",
+        "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+      }
+    },
+    {
+      "key": "log:1690",
+      "kind": "로그",
+      "title": "mysql · WARN · log:1690",
+      "source": "db_pool_exhaustion/logs · 예제 색인",
+      "date": "2026-07-03 14:00:07 KST",
+      "raw": "Slow query: SELECT * FROM orders WHERE customer_ref = 'cus-1963' (execution time 19.0s)",
+      "record": {
+        "id": 1690,
+        "ts": "2026-07-03T14:00:07.522146+09:00",
+        "service": "mysql",
+        "level": "WARN",
+        "component": "slowlog",
+        "message": "Slow query: SELECT * FROM orders WHERE customer_ref = 'cus-1963' (execution time 19.0s)"
+      }
+    },
+    {
+      "key": "change:2",
+      "kind": "배포",
+      "title": "order-service · 배포 · change:2",
+      "source": "db_pool_exhaustion/deploys",
+      "date": "2026-07-03 13:20:00 KST",
+      "raw": "order-service v2.4.0 배포 — 주문 조회 쿼리 리팩터링 (customer_ref 조건 추가)",
+      "record": {
+        "id": 2,
+        "ts": "2026-07-03T13:20:00+09:00",
+        "service": "order-service",
+        "kind": "deploy",
+        "description": "order-service v2.4.0 배포 — 주문 조회 쿼리 리팩터링 (customer_ref 조건 추가)"
+      }
+    },
+    {
+      "key": "log:2036",
+      "kind": "로그",
+      "title": "api-gateway · WARN · log:2036",
+      "source": "db_pool_exhaustion/logs · 예제 색인",
+      "date": "2026-07-03 14:08:31 KST",
+      "raw": "Circuit breaker OPEN for order-service",
+      "record": {
+        "id": 2036,
+        "ts": "2026-07-03T14:08:31.368596+09:00",
+        "service": "api-gateway",
+        "level": "WARN",
+        "component": "circuit",
+        "message": "Circuit breaker OPEN for order-service"
+      }
+    }
+  ],
+  "advice": "같은 요청의 추적 ID로 경로를 대조한 뒤 배포 전후 실행 계획과 연결 점유 시간을 확인하세요. 로그는 종류별 첫 관측 시각을 기준으로 정리했습니다. 수집 구간 밖의 최초 발생과 인과관계는 확정할 수 없습니다.",
+  "steps": [
+    {
+      "title": "조사 계획 수립",
+      "tool": "plan_calls",
+      "detail": "qwen2.5-0.5b-instruct · 도구 3회 계획",
+      "ms": 2347.1,
+      "data": {
+        "question": "주문 서비스 게이트웨이 504 장애 원인 조사 · 배포 이력과 로그",
+        "proposed_plan": [
+          {
+            "tool": "list_change_events",
+            "input": {}
+          },
+          {
+            "tool": "search_logs",
+            "input": {
+              "query": "upstream timeout",
+              "service": "api-gateway",
+              "limit": 5
+            }
+          },
+          {
+            "tool": "search_past_incidents",
+            "input": {
+              "query": "slow query",
+              "k": 4
+            }
+          }
+        ],
+        "plan": [
+          {
+            "tool": "list_change_events",
+            "input": {}
+          },
+          {
+            "tool": "search_logs",
+            "input": {
+              "query": "upstream timeout",
+              "service": "api-gateway",
+              "limit": 5
+            }
+          },
+          {
+            "tool": "search_past_incidents",
+            "input": {
+              "query": "slow query",
+              "k": 4
+            }
+          }
+        ],
+        "model_calls": 1,
+        "model_usage": {
+          "model": "qwen2.5-0.5b-instruct",
+          "backend": "llama.cpp",
+          "planner_version": "compact-2",
+          "host": "isolated",
+          "prompt_tokens": 94,
+          "completion_tokens": 4,
+          "elapsed_ms": 2347.1,
+          "choice": "D20"
+        }
+      }
+    },
+    {
+      "title": "배포 이력 조회",
+      "tool": "list_change_events",
+      "ms": 3.72,
+      "detail": "2건 반환",
+      "data": {
+        "tool": "list_change_events",
+        "input": {},
+        "status": "ok",
+        "output": [
+          {
+            "id": 1,
+            "ts": "2026-07-03T11:50:00+09:00",
+            "service": "user-service",
+            "kind": "deploy",
+            "description": "user-service v1.9.1 배포 — 프로필 이미지 리사이즈 버그 수정"
+          },
+          {
+            "id": 2,
+            "ts": "2026-07-03T13:20:00+09:00",
+            "service": "order-service",
+            "kind": "deploy",
+            "description": "order-service v2.4.0 배포 — 주문 조회 쿼리 리팩터링 (customer_ref 조건 추가)"
+          }
+        ]
+      }
+    },
+    {
+      "title": "장애 로그 검색",
+      "tool": "search_logs",
+      "ms": 5.21,
+      "detail": "5건 반환",
+      "data": {
+        "tool": "search_logs",
+        "input": {
+          "query": "upstream timeout",
+          "service": "api-gateway",
+          "limit": 5
+        },
+        "status": "ok",
+        "output": [
+          {
+            "id": 1913,
+            "ts": "2026-07-03T14:06:12.485571+09:00",
+            "service": "api-gateway",
+            "level": "ERROR",
+            "component": "proxy",
+            "message": "Upstream timeout: order-service GET /orders/ord-59747 exceeded 10000ms, responding 504"
+          },
+          {
+            "id": 1916,
+            "ts": "2026-07-03T14:06:17.745199+09:00",
+            "service": "api-gateway",
+            "level": "ERROR",
+            "component": "proxy",
+            "message": "Upstream timeout: order-service GET /orders/ord-84870 exceeded 10000ms, responding 504"
+          },
+          {
+            "id": 1925,
+            "ts": "2026-07-03T14:06:29.284111+09:00",
+            "service": "api-gateway",
+            "level": "ERROR",
+            "component": "proxy",
+            "message": "Upstream timeout: order-service GET /orders/ord-12472 exceeded 10000ms, responding 504"
+          },
+          {
+            "id": 1932,
+            "ts": "2026-07-03T14:06:35.696528+09:00",
+            "service": "api-gateway",
+            "level": "ERROR",
+            "component": "proxy",
+            "message": "Upstream timeout: order-service GET /orders/ord-58993 exceeded 10000ms, responding 504"
+          },
+          {
+            "id": 1938,
+            "ts": "2026-07-03T14:06:47.752839+09:00",
+            "service": "api-gateway",
+            "level": "ERROR",
+            "component": "proxy",
+            "message": "Upstream timeout: order-service GET /orders/ord-63961 exceeded 10000ms, responding 504"
+          }
+        ]
+      }
+    },
+    {
+      "title": "과거 장애 보고서 검색",
+      "tool": "search_past_incidents",
+      "ms": 18.96,
+      "detail": "4건 반환",
+      "data": {
+        "tool": "search_past_incidents",
+        "input": {
+          "query": "slow query",
+          "k": 4
+        },
+        "status": "ok",
+        "output": [
+          {
+            "doc": "2025-11-14-db-connection-pool",
+            "section": "재발 방지 대책",
+            "text": "재발 방지 대책\n- [완료] customer_ref 컬럼 인덱스 추가\n- [완료] 커넥션 풀 사용률 80% 초과 시 알람 추가\n- [진행] CI에 신규 쿼리 EXPLAIN 자동 검토 게이트 도입\n- [진행] slow query 발생량 배포 전후 비교 대시보드 구축",
+            "score": 0.5
+          },
+          {
+            "doc": "2025-01-17-cache-stampede",
+            "section": "타임라인 (KST)",
+            "text": "타임라인 (KST)\n- 11:00 redis-cache 노드 재시작 (메모리 파편화 정리, 계획 작업)\n- 11:02 캐시 미스율 3% → 96% 급등\n- 11:05 mysql slow query·커넥션 수 급증\n- 11:11 mysql Too many connections (max_connections 도달)\n- 11:30 트래픽 일부 차단 후 캐시 수동 워밍 시작\n- 11:48 미스율 정상 범위 복귀, 장애 종료",
+            "score": 0.49919355
+          },
+          {
+            "doc": "2025-11-14-db-connection-pool",
+            "section": "요약",
+            "text": "요약\n2025-11-14 20:12 ~ 20:57 (45분) 동안 주문 조회/생성 API의 오류율이 84%까지 상승했다.\n원인은 당일 배포에 포함된 비인덱스 컬럼 조건의 slow query로, DB 커넥션 점유 시간이\n길어지며 애플리케이션의 HikariPool connection pool이 고갈되었다.",
+            "score": 0.49803447
+          },
+          {
+            "doc": "2025-11-14-db-connection-pool",
+            "section": "타임라인 (KST)",
+            "text": "타임라인 (KST)\n- 19:40 order-service v1.8.0 배포 (주문 검색 조건 추가)\n- 20:12 mysql slow query 로그 급증 시작 (execution time 10s 이상)\n- 20:16 HikariPool \"Connection is not available, request timed out\" 발생 시작\n- 20:20 api-gateway 504 급증, 장애 선언\n- 20:49 v1.7.9로 롤백 완료\n- 20:57 오류율 정상화",
+            "score": 0.49803447
+          }
+        ]
+      }
+    },
+    {
+      "tool": "scenario_index",
+      "title": "예제 로그 교차 확인",
+      "detail": "같은 버전의 합성 로그 색인 · KST 기준",
+      "ms": null,
+      "data": {
+        "scenario": "db_pool_exhaustion",
+        "revision": "11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb",
+        "start": "2026-07-03T14:00:00+09:00",
+        "endExclusive": "2026-07-03T14:15:00+09:00",
+        "groups": [
+          {
+            "name": "sql",
+            "count": 42,
+            "first": "2026-07-03T14:00:07.522146+09:00",
+            "ids": [
+              1690,
+              1692,
+              1710,
+              1711,
+              1712,
+              1739,
+              1742,
+              1744,
+              1751,
+              1760,
+              1770,
+              1777,
+              1787,
+              1788,
+              1796,
+              1807,
+              1834,
+              1851,
+              1869,
+              1874,
+              1877,
+              1886,
+              1891,
+              1915,
+              1931,
+              1949,
+              1952,
+              1953,
+              2010,
+              2017,
+              2066,
+              2086,
+              2094,
+              2095,
+              2121,
+              2128,
+              2177,
+              2207,
+              2232,
+              2257,
+              2269,
+              2289
+            ]
+          },
+          {
+            "name": "warn",
+            "count": 26,
+            "first": "2026-07-03T14:02:16.779946+09:00",
+            "ids": [
+              1749,
+              1780,
+              1786,
+              1814,
+              1841,
+              1856,
+              1867,
+              1873,
+              1879,
+              1889,
+              1920,
+              1924,
+              1926,
+              1944,
+              1946,
+              1988,
+              1990,
+              2050,
+              2051,
+              2113,
+              2115,
+              2129,
+              2142,
+              2180,
+              2185,
+              2244
+            ]
+          },
+          {
+            "name": "timeout",
+            "count": 58,
+            "first": "2026-07-03T14:04:04.520069+09:00",
+            "ids": [
+              1819,
+              1821,
+              1823,
+              1827,
+              1828,
+              1832,
+              1835,
+              1842,
+              1843,
+              1844,
+              1848,
+              1849,
+              1854,
+              1857,
+              1887,
+              1894,
+              1911,
+              1917,
+              1933,
+              1954,
+              1961,
+              1975,
+              1986,
+              1989,
+              1996,
+              2026,
+              2038,
+              2041,
+              2042,
+              2047,
+              2060,
+              2062,
+              2073,
+              2117,
+              2155,
+              2172,
+              2173,
+              2184,
+              2193,
+              2205,
+              2215,
+              2219,
+              2222,
+              2229,
+              2243,
+              2250,
+              2256,
+              2260,
+              2265,
+              2267,
+              2277,
+              2279,
+              2285,
+              2296,
+              2297,
+              2304,
+              2313,
+              2317
+            ]
+          },
+          {
+            "name": "failed",
+            "count": 30,
+            "first": "2026-07-03T14:04:30.942266+09:00",
+            "ids": [
+              1838,
+              1852,
+              1875,
+              1881,
+              1897,
+              1923,
+              2002,
+              2006,
+              2055,
+              2061,
+              2069,
+              2090,
+              2096,
+              2105,
+              2118,
+              2131,
+              2159,
+              2192,
+              2197,
+              2225,
+              2226,
+              2230,
+              2237,
+              2252,
+              2261,
+              2273,
+              2294,
+              2303,
+              2306,
+              2319
+            ]
+          },
+          {
+            "name": "gateway",
+            "count": 48,
+            "first": "2026-07-03T14:06:12.485571+09:00",
+            "ids": [
+              1913,
+              1916,
+              1925,
+              1932,
+              1938,
+              1939,
+              1940,
+              1945,
+              1947,
+              1955,
+              1958,
+              1991,
+              1993,
+              1998,
+              2008,
+              2025,
+              2029,
+              2031,
+              2032,
+              2033,
+              2048,
+              2065,
+              2089,
+              2101,
+              2104,
+              2107,
+              2123,
+              2124,
+              2135,
+              2137,
+              2138,
+              2145,
+              2166,
+              2179,
+              2188,
+              2194,
+              2199,
+              2201,
+              2239,
+              2247,
+              2268,
+              2280,
+              2282,
+              2292,
+              2295,
+              2298,
+              2310,
+              2322
+            ]
+          },
+          {
+            "name": "circuit",
+            "count": 6,
+            "first": "2026-07-03T14:08:31.368596+09:00",
+            "ids": [
+              2036,
+              2046,
+              2119,
+              2125,
+              2190,
+              2272
+            ]
+          }
+        ],
+        "output": [
+          {
+            "id": 1913,
+            "ts": "2026-07-03T14:06:12.485571+09:00",
+            "service": "api-gateway",
+            "level": "ERROR",
+            "component": "proxy",
+            "message": "Upstream timeout: order-service GET /orders/ord-59747 exceeded 10000ms, responding 504"
+          },
+          {
+            "id": 1838,
+            "ts": "2026-07-03T14:04:30.942266+09:00",
+            "service": "order-service",
+            "level": "ERROR",
+            "component": "api",
+            "message": "Failed to fetch order ord-32792: SQLTransientConnectionException"
+          },
+          {
+            "id": 1749,
+            "ts": "2026-07-03T14:02:16.779946+09:00",
+            "service": "order-service",
+            "level": "WARN",
+            "component": "db-pool",
+            "message": "HikariPool-1 - Connection acquisition time 75ms exceeds warning threshold"
+          },
+          {
+            "id": 1819,
+            "ts": "2026-07-03T14:04:04.520069+09:00",
+            "service": "order-service",
+            "level": "ERROR",
+            "component": "db-pool",
+            "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms"
+          },
+          {
+            "id": 1690,
+            "ts": "2026-07-03T14:00:07.522146+09:00",
+            "service": "mysql",
+            "level": "WARN",
+            "component": "slowlog",
+            "message": "Slow query: SELECT * FROM orders WHERE customer_ref = 'cus-1963' (execution time 19.0s)"
+          },
+          {
+            "id": 2036,
+            "ts": "2026-07-03T14:08:31.368596+09:00",
+            "service": "api-gateway",
+            "level": "WARN",
+            "component": "circuit",
+            "message": "Circuit breaker OPEN for order-service"
+          }
+        ],
+        "selected": [
+          "log:1913",
+          "log:1838",
+          "log:1749",
+          "log:1819",
+          "log:1690",
+          "change:2",
+          "log:2036"
+        ]
+      }
+    },
+    {
+      "tool": "verify",
+      "title": "질문과 근거 대조",
+      "detail": "원문과 인용 대조 · 7건 · MCP 검증 3건 · 재검색 0회",
+      "ms": 0.551,
+      "data": {
+        "query": "주문 서비스 게이트웨이 504 장애 원인 조사 · 배포 이력과 로그",
+        "answer": [
+          {
+            "text": "1. 왜 504가 나왔나요? 게이트웨이가 주문 서버의 응답을 기다리다 제한 시간을 넘겼습니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "text": "2. 왜 주문 응답이 늦어졌을까요? 주문 조회에서 DB 연결 오류가 먼저 관측됐습니다. 같은 요청인지는 확인되지 않았습니다.",
+            "refs": [
+              2,
+              1
+            ]
+          },
+          {
+            "text": "3. 왜 연결 오류가 났을까요? DB 연결 대기 경고 뒤 연결을 얻지 못한 오류가 기록됐습니다.",
+            "refs": [
+              3,
+              4
+            ]
+          },
+          {
+            "text": "4. 왜 연결이 부족했을까요? 가설 · 느린 주문 조회가 연결을 오래 점유했을 수 있습니다. 풀 사용률 확인이 필요합니다.",
+            "refs": [
+              5,
+              4
+            ]
+          },
+          {
+            "text": "5. 왜 조회가 느렸을까요? 가설 · 배포에서 추가한 조회 조건이 느린 쿼리에도 보입니다. 실행 계획 없이 인덱스 문제로 확정할 수 없습니다.",
+            "refs": [
+              6,
+              5
+            ]
+          },
+          {
+            "text": "13:20:00 · 직전 배포 · order-service v2.4.0 배포 — 주문 조회 쿼리 리팩터링 (customer_ref 조건 추가)",
+            "refs": [
+              6
+            ]
+          },
+          {
+            "text": "14:00:07 · WARN · 주문 조회가 오래 걸렸습니다.",
+            "refs": [
+              5
+            ]
+          },
+          {
+            "text": "14:02:16 · WARN · DB 연결을 빌리는 시간이 경고 기준을 넘었습니다.",
+            "refs": [
+              3
+            ]
+          },
+          {
+            "text": "14:04:04 · ERROR · DB 연결 획득에 실패했습니다.",
+            "refs": [
+              4
+            ]
+          },
+          {
+            "text": "14:04:30 · ERROR · 주문 조회가 연결 오류로 실패했습니다.",
+            "refs": [
+              2
+            ]
+          },
+          {
+            "text": "14:06:12 · ERROR · 게이트웨이가 주문 응답을 기다리다 504를 반환했습니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "text": "14:08:31 · WARN · 주문 서비스로 보내는 요청의 차단기가 열렸습니다.",
+            "refs": [
+              7
+            ]
+          }
+        ],
+        "unresolved": [],
+        "validation": {
+          "graph": "langgraph+mcp-memory",
+          "retrievalRetries": 0,
+          "validatedCalls": 3,
+          "logs": {
+            "evidence_precision": 1,
+            "evidence_count": 1,
+            "unique_evidence_count": 1,
+            "duplicate_citation_rate": 0,
+            "nonexistent_citation_rate": 0,
+            "out_of_window_citation_rate": 0
+          },
+          "admission": "fastapi-sqlite",
+          "dispatch": "redis-streams",
+          "reclaimed": false,
+          "draftReview": null
+        }
+      }
+    }
+  ],
+  "model": "qwen2.5-0.5b-instruct",
+  "reason": "verified",
+  "revision": "11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb",
+  "modelCalls": 1,
+  "retrievalRetries": 0,
+  "graph": "langgraph+mcp-memory",
+  "validatedCalls": 3,
+  "evidenceMetrics": {
+    "evidence_precision": 1,
+    "evidence_count": 1,
+    "unique_evidence_count": 1,
+    "duplicate_citation_rate": 0,
+    "nonexistent_citation_rate": 0,
+    "out_of_window_citation_rate": 0
+  },
+  "plannerVersion": "compact-2",
+  "modelVersion": "qwen2.5-0.5b-instruct",
+  "runnerVersion": "V21",
+  "partial": false,
+  "id": "v25-timeline",
+  "example": true,
+  "question": "주문 장애 504 원인을 5 Whys로 분석하고 시간순 타임라인도 보여 줘.",
+  "title": "V25 · 5 Whys와 시간순 근거",
+  "service": "전체 서비스",
+  "period": "전체 기간",
+  "engine": "local",
+  "release": "V25",
+  "mode": "isolated"
+}
