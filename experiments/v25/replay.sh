@@ -28,5 +28,6 @@ for data in cases unseen probe; do
   done
 done
 node test.mjs
+python grounding.py
 python summarize.py
 for f in *-v2?-?.json; do cmp "$f" "$dir/$f"; done
