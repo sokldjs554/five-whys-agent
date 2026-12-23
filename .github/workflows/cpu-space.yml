@@ -1,6 +1,9 @@
 name: "CPU Space • real Qwen restart check"
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['deploy/cpu-space/**', '.github/workflows/cpu-space.yml']
   push:
     branches: [proof/genos-v25-final]
     paths: ['deploy/cpu-space/**', '.github/workflows/cpu-space.yml']
