@@ -1,0 +1,301 @@
+{
+  "dateUTC": "2026-12-23",
+  "synthetic": true,
+  "realUserCount": 0,
+  "model": "qwen2.5-0.5b-instruct",
+  "revision": "11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb",
+  "renderV254": {
+    "fields": [
+      "status",
+      "engine",
+      "createdUnix",
+      "claimedUnix",
+      "finishedUnix",
+      "attempts",
+      "modelCalls",
+      "model"
+    ],
+    "afterIdle": [
+      "answered",
+      "local",
+      1798019909.198,
+      1798019949.438,
+      1798019981.474,
+      1,
+      1,
+      "qwen2.5-0.5b-instruct"
+    ],
+    "warm": [
+      "answered",
+      "local",
+      1798020049.691,
+      1798020050.549,
+      1798020053.103,
+      1,
+      1,
+      "qwen2.5-0.5b-instruct"
+    ],
+    "observerTimeoutSeconds": 52,
+    "observerTimedOutIn": [
+      "afterIdle"
+    ],
+    "reconciledThrough": "job timestamps",
+    "wakeHealthResponses": [
+      502,
+      502
+    ]
+  },
+  "container": {
+    "run": "https://github.com/sokldjs554/five-whys-agent/actions/runs/51302841966",
+    "fields": [
+      "route",
+      "requestSecondsAfterReady",
+      "status",
+      "modelCalls",
+      "validatedCalls",
+      "reason"
+    ],
+    "firstProcess": [
+      [
+        "gateway",
+        "1.244",
+        "answered",
+        "1",
+        "3",
+        "verified"
+      ],
+      [
+        "pool",
+        "0.488",
+        "answered",
+        "1",
+        "3",
+        "verified"
+      ],
+      [
+        "sql",
+        "0.496",
+        "answered",
+        "1",
+        "3",
+        "verified"
+      ],
+      [
+        "demo0",
+        "0.6",
+        "answered",
+        "1",
+        "3",
+        "verified"
+      ],
+      [
+        "demo1",
+        "0.587",
+        "answered",
+        "1",
+        "3",
+        "verified"
+      ],
+      [
+        "demo2",
+        "0.496",
+        "answered",
+        "1",
+        "3",
+        "verified"
+      ],
+      [
+        "demo3",
+        "0.663",
+        "answered",
+        "1",
+        "2",
+        "verified"
+      ]
+    ],
+    "restarted": [
+      [
+        "gateway",
+        "1.241",
+        "answered",
+        "1",
+        "3",
+        "verified"
+      ],
+      [
+        "pool",
+        "0.492",
+        "answered",
+        "1",
+        "3",
+        "verified"
+      ],
+      [
+        "sql",
+        "0.504",
+        "answered",
+        "1",
+        "3",
+        "verified"
+      ],
+      [
+        "demo0",
+        "0.606",
+        "answered",
+        "1",
+        "3",
+        "verified"
+      ],
+      [
+        "demo1",
+        "0.562",
+        "answered",
+        "1",
+        "3",
+        "verified"
+      ],
+      [
+        "demo2",
+        "0.497",
+        "answered",
+        "1",
+        "3",
+        "verified"
+      ],
+      [
+        "demo3",
+        "0.658",
+        "answered",
+        "1",
+        "2",
+        "verified"
+      ]
+    ]
+  },
+  "publicV256": {
+    "afteridle": {
+      "category_key": "dev",
+      "status": "answered",
+      "release": "V25",
+      "duration": 5.45,
+      "queueMs": null,
+      "runnerVersion": "Sites",
+      "modelCalls": 0,
+      "evidenceOnly": true,
+      "connectionFailure": "timeout",
+      "cpuSpace": null,
+      "modelVersion": "edge-v1",
+      "states": [
+        [
+          1.196,
+          "queued"
+        ],
+        [
+          6.42,
+          "answered"
+        ]
+      ],
+      "sources": [
+        "log:1913",
+        "log:1838",
+        "log:1749",
+        "log:1819",
+        "log:1690",
+        "change:2",
+        "log:2036"
+      ],
+      "why": 5,
+      "tools": [
+        "verified_source",
+        "scenario_index",
+        "verify"
+      ]
+    },
+    "checkagain": {
+      "category_key": "dev",
+      "status": "answered",
+      "release": "V25",
+      "duration": 20.243,
+      "queueMs": 1032,
+      "runnerVersion": "V21",
+      "modelCalls": 1,
+      "evidenceOnly": null,
+      "connectionFailure": null,
+      "cpuSpace": null,
+      "modelVersion": "qwen2.5-0.5b-instruct",
+      "states": [
+        [
+          1.15,
+          "queued"
+        ],
+        [
+          2.62,
+          "running"
+        ],
+        [
+          21.53,
+          "answered"
+        ]
+      ],
+      "sources": [
+        "log:1913",
+        "log:1838",
+        "log:1749",
+        "log:1819",
+        "log:1690",
+        "change:2",
+        "log:2036"
+      ],
+      "why": 5,
+      "tools": [
+        "plan_calls",
+        "list_change_events",
+        "search_logs",
+        "search_past_incidents",
+        "scenario_index",
+        "verify"
+      ]
+    },
+    "warm256": {
+      "category_key": "dev",
+      "status": "answered",
+      "release": "V25",
+      "duration": 2.423,
+      "queueMs": 659,
+      "runnerVersion": "V21",
+      "modelCalls": 1,
+      "evidenceOnly": null,
+      "connectionFailure": null,
+      "cpuSpace": null,
+      "modelVersion": "qwen2.5-0.5b-instruct",
+      "states": [
+        [
+          1.041,
+          "running"
+        ],
+        [
+          3.944,
+          "answered"
+        ]
+      ],
+      "sources": [
+        "log:1913",
+        "log:1838",
+        "log:1749",
+        "log:1819",
+        "log:1690",
+        "change:2",
+        "log:2036"
+      ],
+      "why": 5,
+      "tools": [
+        "plan_calls",
+        "list_change_events",
+        "search_logs",
+        "search_past_incidents",
+        "scenario_index",
+        "verify"
+      ]
+    }
+  }
+}
