@@ -3,6 +3,7 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(git -C "$here" rev-parse --show-toplevel)
 snapshots=${1:-}
+if [[ "$snapshots" == --gpu ]];then snapshots="$here/../zerogpu"; export FW_REPLAY_GPU=1;fi
 if [[ -n "$snapshots" ]];then snapshots=$(cd "$snapshots" && pwd);fi
 scratch=$(mktemp -d)
 echo "$scratch"

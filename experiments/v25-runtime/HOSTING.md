@@ -65,10 +65,12 @@ bash experiments/v25-runtime/idle/replay.sh "$RUNNER_TEMP/rep-2"
 
 문서 조건과 직접 측정 결과를 구분했다. 위 후보 전체를 배포해 비교하지 않았다.
 
-## Gradio와 ZeroGPU 대안
+## 초기 Gradio 로컬 실험
+
+후속 [V25.7.1에서 공개 서비스 연결과 GPU 검증](zerogpu/README.md)을 완료한 세 유형과 실패 사례를 확인할 수 있다. 아래는 처음 배포하기 전 실험 기록이다.
 
 [공식 조건](https://huggingface.co/docs/hub/spaces-zerogpu)에 따르면 이메일을 인증하고 가입한 지 30일이 지난 정상 개인 계정은 무료로 ZeroGPU Space를 최대 2개 운영할 수 있다. 일일 할당량과 대기열이 있다. [업로드할 파일 세 개](../../deploy/gradio-space)와 [ZIP](../../deploy/five-whys-zerogpu.zip)을 제공한다. 압축을 풀고 Gradio Space 루트에 README.md, app.py, requirements.txt를 함께 올린다. 키나 운영 DB는 필요 없다.
 
-로컬에서 Gradio 5.49.1, Transformers 4.53.3, PyTorch 2.7.1 CPU, Python 3.12로 HTTP 조사 7건을 각각 1회 실행했다. ZeroGPU용 설정은 PyTorch 2.8.0이며 실제 GPU 배포 및 응답 시간은 미검증이다. 모델은 Qwen2.5-0.5B-Instruct이다. 기존 llama.cpp Q4_0과 가중치 정밀도 및 추론 엔진이 다르다. 세 글자의 조사 계획을 제약 디코딩하며 고정된 V21 코드에서 MCP 호출과 인용 검증을 수행한다.
+로컬에서 Gradio 5.49.1, Transformers 4.53.3, PyTorch 2.7.1 CPU, Python 3.12로 HTTP 조사 7건을 각각 1회 실행했다. ZeroGPU용 설정은 PyTorch 2.8.0이며 이 실험 당시에는 실제 GPU 배포와 응답 시간을 측정하지 않았다. 모델은 Qwen2.5-0.5B-Instruct이다. 기존 llama.cpp Q4_0과 가중치 정밀도 및 추론 엔진이 다르다. 세 글자의 조사 계획을 제약 디코딩하며 고정된 V21 코드에서 MCP 호출과 인용 검증을 수행한다.
 
 7건 모두 verified였다. 5건은 도구 계획과 답변, 인용이 같았다. demo1과 demo2에서는 기존 게이트웨이 로그 1913 대신 느린 SQL 로그 1690을 조회했다. 이 7건의 출력을 재사용한 84문항은 기존 검사 기준을 통과했지만 2문항에서 본문과 인용이 달랐다. 자동 판정 통과만으로 기존과 동일하다고 볼 수 없다. 운영 서버는 그대로 유지했다.

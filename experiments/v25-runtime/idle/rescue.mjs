@@ -1,4 +1,4 @@
-// The app owns the D1 lease. Remote CPU replicas only see a public menu key.
+// The app owns the D1 lease. Remote replicas only see a public menu key.
 import { finish25 } from "./insight.mjs";
 import { rescuePack } from "./rescue-data.mjs";
 
@@ -43,39 +43,137 @@ export function fromPack(code,plan,revision) {
 
 // A compare-and-set makes a real worker claim, timeout or cancellation win.
 // No transition is allowed from a completed or retried job.
-export async function saveEvidence(db,key,plan,code,revision,reason) {
+export async function saveEvidence(db,key,plan,code,revision,reason,replicaCheck) {
   const r=fromPack(code,plan,revision);
   if (!r) return;
   r.connectionFailure=reason;
+  if(replicaCheck)r.replicaCheck=replicaCheck;
   return db.prepare(`UPDATE jobs SET status='answered',finished=?,model=?,engine='evidence',calls=0,result=?,progress=NULL
     WHERE id=? AND status='queued' AND engine='local' AND lease IS NULL AND attempts=0 AND release='V25'
       AND json_extract(result,'$.pendingMenu')=? AND NOT EXISTS(SELECT 1 FROM heartbeat WHERE id=1 AND seen>?)`)
     .bind(Date.now()/1000,r.model,JSON.stringify(r),key,code,Date.now()/1000-100).run();
 }
 
-// Only an operator-verified, explicitly configured public CPU Space is eligible.
+const gpuEndpoint="https://ghqrh-five-whys-investigator.hf.space/gradio_api/call/investigate";
+const gpuWeights="7ae557604adf67be50417f59c2c2f167def9a775";
+// Best-effort cooldown within a Worker instance. Never retry a GPU job
+// on quota or transport errors. Render can still claim the same job.
+const gpuCooling = new WeakMap();
+export function gpuEligible(env,code){
+  return (gpuCooling.get(env)||0)<=Date.now() && ["gateway","pool","sql"].includes(code) && Object.hasOwn(rescuePack.menu,code) &&
+    (env.PUBLIC_ZEROGPU_ROUTES||"").split(",").includes(code);
+}
+
+// The Gradio queue returns an event id and then a finite SSE stream.
+// Use a single deadline across both requests. Never forward client headers or text.
+async function gpuResult(code,trace){
+  trace.stage="submit";
+  const signal=AbortSignal.timeout(10500);
+  const options={redirect:"error",signal};
+  const ticket=await fetch(gpuEndpoint,{...options,method:"POST",
+    headers:{"Content-Type":"application/json"},body:JSON.stringify({data:[code]})});
+  trace.ticket=ticket.status;
+  if(!ticket.ok)return;
+  trace.stage="ticket";
+  const {event_id:id}=await ticket.json();
+  if(typeof id!=="string" || !/^[0-9a-f]{32}$/.test(id))return;
+  trace.stage="receive";
+  const stream=await fetch(gpuEndpoint+"/"+id,options);
+  trace.stream=stream.status;
+  if(!stream.ok||!stream.body||!stream.headers.get("content-type")?.includes("text/event-stream"))return;
+  trace.stage="event";
+  const reader=stream.body.getReader(),decoder=new TextDecoder();
+  let pending="",size=0;
+  try{
+    while(true){
+      const {done,value}=await reader.read();
+      if(done || (size+=value.byteLength)>131072)return;
+      pending=(pending+decoder.decode(value,{stream:true})).replaceAll("\r\n","\n");
+      let pos;
+      while((pos=pending.indexOf("\n\n"))>=0){
+        const frame=pending.slice(0,pos);
+        pending=pending.slice(pos+2);
+        const event=/^event: *(\w+)/m.exec(frame)?.[1];
+        if(event==="error"){trace.stage="gradio_error";return;}
+        if(event!=="complete")continue;
+        const outputs=JSON.parse(frame.split("\n").filter(x=>x.startsWith("data:"))
+          .map(x=>x.slice(5)).join("\n"));
+        if(Array.isArray(outputs)&&outputs.length===1)return outputs[0];
+        return;
+      }
+    }
+  }finally{await reader.cancel().catch(()=>{});}
+}
+
+function checkGpuTrace(payload,saved){
+  const {device,revision,result:r}=payload;
+  const usage=r?.steps?.[0]?.data?.model_usage;
+  if(revision!==gpuWeights || typeof device!=="string" ||
+     !/^NVIDIA [A-Za-z0-9 ._()\/-]{1,80}$/.test(device) || usage?.device!==device ||
+     usage.backend!=="transformers" || usage.model!==r.modelVersion ||
+     usage.completion_tokens!==3 || !/^[LDR][0-3][01]$/.test(usage.choice) ||
+     !Number.isFinite(r.timings?.inferenceMs) || r.timings.inferenceMs<=0 ||
+     r.runnerVersion!=="V21 Gradio" || r.graph!=="langgraph+mcp-memory" ||
+     r.validatedCalls!==saved.validatedCalls || r.steps.length!==saved.steps.length)return false;
+  // Check MCP tool inputs and outputs, including the original citation text.
+  return r.steps.every((step,i)=>{
+    const ref=saved.steps[i];
+    if(step.tool!==ref.tool)return false;
+    if(!i)return true;
+    if(step.tool==="verify")return ["reason","answer","citations"].every(
+      k=>JSON.stringify(step.data[k])===JSON.stringify(ref.data[k]));
+    return JSON.stringify(step.data)===JSON.stringify(ref.data);
+  });
+}
+
+// Only explicitly enabled public routes are eligible.
 // It receives a menu ID. It never receives the question, key, job, visitor or lease.
-export async function runReplica(env,db,key,code,plan,revision) {
-  const url=env.PUBLIC_CPU_ORIGIN;
+export async function runReplica(env,db,key,code,plan,revision,trace={}) {
+  const gpu=gpuEligible(env,code);
+  const url=gpu ? "https://ghqrh-five-whys-investigator.hf.space" : env.PUBLIC_CPU_ORIGIN;
   if(!/^https:\/\/[a-z0-9-]+\.hf\.space$/.test(url||"") || !code ||
     selectEvidence(plan)!==code || rescuePack.source!==revision) return false;
+  trace.stage="lease";
   const lease=crypto.randomUUID().replaceAll("-","");
   const lock=await db.prepare(`UPDATE jobs SET status='running',lease=?,claimed=?,attempts=1,progress=?
     WHERE id=? AND status='queued' AND release='V25' AND engine='local' AND attempts=0 AND lease IS NULL`)
-    .bind(lease,Date.now()/1000,JSON.stringify([{title:"대체 Qwen 서버에 조사 요청",detail:"공개 예제의 조사 유형만 전송했습니다."}]),key).run();
+    .bind(lease,Date.now()/1000,JSON.stringify([{title:gpu?"ZeroGPU에 Qwen 조사 요청":"대체 Qwen 서버에 조사 요청",detail:"공개 예제의 조사 유형만 전송했습니다."}]),key).run();
   if(!lock.meta.changes)return false;
   try {
-    return await executeReplica(db,key,lease,code,plan,revision,url);
+    const start=Date.now();
+    let ok=false;
+    try{
+      ok=await executeReplica(db,key,lease,code,plan,revision,url,gpu,trace);
+      return ok;
+    } catch(error) {
+      trace.error=["TimeoutError","AbortError","TypeError","SyntaxError"].includes(error.name)?error.name:"request_error";
+      return false;
+    } finally {
+      if(gpu){
+        trace.ms=Date.now()-start;
+        if(!ok)gpuCooling.set(env,Date.now()+60000);
+        console.info("fw-zerogpu",ok?"verified":"fallback",Date.now()-start);
+      }
+    }
   } finally {
     // A committed result has already consumed the lease. Only release our own pending claim.
     await db.prepare(`UPDATE jobs SET status='queued',lease=NULL,attempts=0,progress=NULL,claimed=NULL
       WHERE id=? AND status='running' AND lease=?`).bind(key,lease).run();
   }
 }
-async function executeReplica(db,key,lease,code,plan,revision,url){
-  const res=await fetch(url+"/investigate/"+code,{method:"POST",redirect:"error",signal:AbortSignal.timeout(14000)});
-  if(!res.ok) return false;
-  const payload=await res.json();
+async function executeReplica(db,key,lease,code,plan,revision,url,gpu,trace){
+  let payload;
+  if(gpu){
+    payload=await gpuResult(code,trace);
+    if(!payload)return false;
+    trace.stage="trace_check";
+    if(!checkGpuTrace(payload,rescuePack.rows[code]))return false;
+  }else{
+    const res=await fetch(url+"/investigate/"+code,{method:"POST",redirect:"error",signal:AbortSignal.timeout(14000)});
+    if(!res.ok) return false;
+    payload=await res.json();
+  }
+  trace.stage="evidence_check";
   const raw=payload.result;
   if(payload.route!==code || raw?.status!=="answered" || raw.revision!==revision || raw.reason!=="verified" ||
       raw.modelCalls!==1 || raw.modelVersion!=="qwen2.5-0.5b-instruct" || raw.steps?.[0]?.data?.question!==rescuePack.menu[code]) return false;
@@ -90,8 +188,16 @@ async function executeReplica(db,key,lease,code,plan,revision,url){
   const r=finish25(plan,raw);
   if(r.status!=="answered"||JSON.stringify(r.points)!==JSON.stringify(checked.points)||
       JSON.stringify(r.sources)!==JSON.stringify(checked.sources)) return false;
-  r.runnerVersion="V21 CPU Space";
-  r.cpuSpace=true;
+  if(gpu){
+    r.runnerVersion="V21 ZeroGPU";
+    r.zeroGPU=true;
+    r.gpuDevice=payload.device;
+    r.weightsRevision=gpuWeights;
+  }else{
+    r.runnerVersion="V21 CPU Space";
+    r.cpuSpace=true;
+  }
+  trace.stage="save";
   const write=await db.prepare(`UPDATE jobs SET status='answered',finished=?,model=?,engine='replica',calls=1,result=?,progress=NULL,lease=NULL
     WHERE id=? AND status='running' AND engine='local' AND lease=? AND attempts=1 AND release='V25'`)
     .bind(Date.now()/1000,r.model,JSON.stringify(r),key,lease).run();

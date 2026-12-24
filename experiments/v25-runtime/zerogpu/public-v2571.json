@@ -1,0 +1,45 @@
+{
+  "category_key": "dev",
+  "status": "answered",
+  "release": "V25",
+  "duration": 3.2860000133514404,
+  "queueMs": 802,
+  "runnerVersion": "V21 ZeroGPU",
+  "modelCalls": 1,
+  "evidenceOnly": null,
+  "connectionFailure": null,
+  "cpuSpace": null,
+  "modelVersion": "qwen2.5-0.5b-instruct",
+  "zeroGPU": true,
+  "gpuDevice": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+  "weightsRevision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "replicaCheck": null,
+  "states": [
+    [
+      1.104,
+      "running"
+    ],
+    [
+      4.149,
+      "answered"
+    ]
+  ],
+  "sources": [
+    "log:1913",
+    "log:1838",
+    "log:1749",
+    "log:1819",
+    "log:1690",
+    "change:2",
+    "log:2036"
+  ],
+  "why": 5,
+  "tools": [
+    "plan_calls",
+    "list_change_events",
+    "search_logs",
+    "search_past_incidents",
+    "scenario_index",
+    "verify"
+  ]
+}
