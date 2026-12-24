@@ -54,6 +54,6 @@ python -m pytest -o addopts='' -q tests/test_desk_engine.py -k historical_retry
 
 ## 배포 경계
 
-[현재 공개 웹 V25](../../experiments/v25/README.md)와 [Render 워커 V21](../../deploy/v21/README.md)이 위 여섯 경로를 사용한다. 워커는 [11d0f80](https://github.com/sokldjs554/five-whys-agent/commit/11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb)에 고정했다. 공개 HTTP 입구와 영구 기록은 기존 Sites와 D1에 둔다. 워커에서 FastAPI의 접수 로직과 Redis Streams의 소유권 검사를 재사용한다. 인용 집계는 자동으로 실행하고 추가 모델 검토는 사용자가 선택한다.
+[공개 웹 V25.7.1](../../experiments/v25-runtime/zerogpu/README.md)의 [Render 워커 V21 경로](../../deploy/v21/README.md)에서 여섯 기능을 연결했다. 유휴 시 일부 질문에 사용하는 ZeroGPU 분기는 Python 조사와 MCP를 실행한다. 이 분기에서 Render의 Redis 작업 회수까지 실행된다고 볼 수 없다. 워커는 [11d0f80](https://github.com/sokldjs554/five-whys-agent/commit/11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb)에 고정했다. 공개 HTTP 입구와 영구 기록은 기존 Sites와 D1에 둔다. 워커에서 FastAPI의 접수 로직과 Redis Streams의 소유권 검사를 재사용한다. 인용 집계는 자동으로 실행하고 추가 모델 검토는 사용자가 선택한다.
 
 [이전 V20.1 패키지 재구성](../../scripts/evidence/check-package.sh)은 당시 전용 커밋 4848706을 검증한다. V21 워커의 빌드 명령과 해시는 [V21 문서](../../deploy/v21/README.md)에서 확인할 수 있다.

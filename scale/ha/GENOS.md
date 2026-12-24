@@ -2,13 +2,19 @@
 
 [제논 공고 원문](https://genon.ninehire.site/job_posting/uIRXtx5v) · [공개 서비스](https://five-whys-ai.ykh13571.chatgpt.site/) · [V21 운영 경로](../../deploy/v21/README.md) · [직접 구현한 여섯 기능의 커밋](../../docs/desk/integration.md) · [추가 격리 검증](../../docs/desk/verification/README.md)
 
-2026-12-23에 다시 확인한 원문을 기준으로 주요 업무 3개, 자격 요건 8개, 우대사항 6개를 대조했다. 모집은 채용 시 마감이며 6개월 인턴 후 정규직 전환이 가능한 공고다. 아래는 기술 근거와 확인 범위다. 채용 판단이나 개인 자격을 대신하지 않는다.
+2026-12-24에 다시 확인한 원문을 기준으로 주요 업무 3개, 자격 요건 8개, 우대사항 6개를 대조했다. 모집은 채용 시 마감이며 6개월 인턴 후 정규직 전환이 가능한 공고다. 아래는 기술 근거와 확인 범위다. 채용 판단이나 개인 자격을 대신하지 않는다.
 
-## 먼저 확인할 근거
+## 구현을 확인하는 순서
+
+1. [공개 저장 예제](https://five-whys-ai.ykh13571.chatgpt.site/#examples/v25-timeline)에서 주문 504의 원문과 가설을 대조한다. [공개 웹 V25.7.1](../../experiments/v25-runtime/zerogpu/README.md)은 Render 워커의 최근 응답 여부와 질문 유형을 확인한다. 유휴 중에는 게이트웨이, 커넥션 풀, 느린 SQL의 정해진 예제 코드만 ZeroGPU로 보낼 수 있다. 개발자 점검에서 GPU 1회로 3.286초에 완료된 사례가 있다. 무료 할당량 초과도 관측했다.
+2. [지원자가 작성한 여섯 기능](../../docs/desk/integration.md) 중 하나를 고른다. 예를 들어 [재검색](../../src/fivewhys/desk/engine.py)의 종료 조건과 [회귀 테스트](../../tests/test_desk_engine.py)를 원본 커밋과 대조한다.
+3. [GPU 기록 검사기](../../deploy/verify-zerogpu.py)와 [오류 주입 테스트](../../tests/test_zerogpu_replay.py)를 확인한다. 기존 수집기가 놓친 인용 오류 등 11건을 새 검사가 거부한다. 저장된 모델 선택으로 LangGraph·MCP를 다시 실행하는 [로컬 재현 절차](../../experiments/v25-runtime/zerogpu/README.md#인용-검증-실패를-재현하는-방법)를 제공한다.
+
+## 검증 범위
 
 - **실패 재현과 수정**　[V25.3 검증](../../experiments/v25-runtime/README.md)에서 상담사와 상담 서비스 구분, 롤백 효과의 부분 보류, 시점 불일치를 점검했다. 기존 52개와 새 32개는 합성 자료다. 도구 선택 재사용은 격리 실험에 한정했다.
 
-- **공개 운영**　[V25 웹 점검](../../experiments/v25/README.md#공개-배포-확인)과 [V21 Python 워커](../../deploy/v21/README.md)를 구분한다. V25의 개발자 점검은 큐 대기 108.927초, 총 137.113초였다. 대기 중 수동 상태 확인이 있었고 자동 복귀 시간은 분리하지 못했다.
+- **이전 공개 운영 기록**　[V25 웹 점검](../../experiments/v25/README.md#공개-배포-확인)과 [V21 Python 워커](../../deploy/v21/README.md)를 구분한다. V25의 개발자 점검은 큐 대기 108.927초, 총 137.113초였다. 대기 중 수동 상태 확인이 있었고 자동 복귀 시간은 분리하지 못했다.
 - **코드 검토와 디버깅**　[직접 작성한 여섯 경로](../../docs/desk/integration.md)에서 입력, 실패 조건, 변경 이력과 회귀 테스트를 대조할 수 있다. 후속 검증에서 [문장과 인용 연결 오류 7종](../../experiments/v25/CLAIMS.md)을 재현해 기존 채점의 한계를 확인했다.
 - **외부 평가**　[동일 질문 20쌍](../../experiments/v24-paired/README.md)에서 V21과 V24의 평균은 2.60점과 2.85점이다. 상승 3건, 유지 16건, 하락 1건이었다. 보류해 둔 8건에서는 2.50점에서 2.38점으로 낮아졌다. V25에 대한 사용자 평가는 없다.
 - **격리 실험**　[Qwen 합성 평가](../../experiments/v25/README.md), [K3s 게스트 3대 실험](../../experiments/v23/K3S.md), [Kind 부하 실험](LOAD.md)은 대상과 조건이 다르다. 동시 1,000건을 세 번 제출한 Qwen 실험에서 3,000건 중 72건만 접수·완료됐고 HTTP 429 비율은 97.6%였다.
@@ -42,12 +48,12 @@
 | MCP 서버 개발 및 운영 | [서버 구현](../../src/fivewhys/mcp_server/server.py), [stdio 연동과 임베딩 중단 실험](../../docs/desk/verification/README.md). 공개 서버는 프로세스 내부 MCP를 쓴다. 별도 상용 MCP 서비스 장기 운영은 확인하지 않았다. |
 | Redis·Kubernetes 실무 활용 | [공개 Redis Streams](../../deploy/v21/backend/dispatch.py), [Kind 다중 노드](RUNS.md), [Sentinel 복제 유실](REDIS.md). 운영 DB는 D1이다. [K3s에서 Linux VM 3대로 Qwen 조사](../../experiments/v23/K3S.md)도 실행했다. VM은 같은 러너를 공유하며 독립 클라우드 인스턴스 간 운영은 미검증이다. |
 | 벡터 검색·RAG 구축 | [검색기](../../src/fivewhys/rag/retriever.py), [과거 검색 실험](../../experiments/five-whys/submission/SEARCH.md), [임베딩 계약 테스트](../../tests/test_index_contracts.py). 공개판은 해시 벡터를 쓴다. |
-| LLM·임베딩 서빙 및 대규모 처리·최적화 | [Qwen + MiniLM 분리 실행, 10만 합성 벡터](../../docs/desk/verification/README.md), [1시간 Kind와 동시 제출](LOAD.md). 1,000건 동시 제출은 합성 요청이다. 별도로 [Colab T4에서 Qwen 도구 선택과 MiniLM 임베딩을 HTTP로 측정](../../experiments/v22/GPU.md)했다. [도구 선택 비교](../../experiments/v23/README.md)는 CPU에서 합성 90개와 추가 45개로 검증했다. [공개 ZeroGPU](../../experiments/v23/ZEROGPU.md)에서 실제 GPU 응답 3건과 한도 오류 1건을 확인했다. 상시 GPU 운영과 대규모 실사용자 처리는 미검증이다. |
+| LLM·임베딩 서빙 및 대규모 처리·최적화 | [Qwen + MiniLM 분리 실행, 10만 합성 벡터](../../docs/desk/verification/README.md), [1시간 Kind와 동시 제출](LOAD.md). 1,000건 동시 제출은 합성 요청이다. 별도로 [Colab T4에서 Qwen 도구 선택과 MiniLM 임베딩을 HTTP로 측정](../../experiments/v22/GPU.md)했다. [도구 선택 비교](../../experiments/v23/README.md)는 CPU에서 합성 90개와 추가 45개로 검증했다. [이전 도구 선택 Space](../../experiments/v23/ZEROGPU.md)에서 실제 GPU 응답 3건과 한도 오류 1건을 확인했다. [V25.7.1 조사 Space](../../experiments/v25-runtime/zerogpu/README.md)는 Qwen 계획을 Python의 실제 MCP 실행과 연결했다. 상시 GPU 운영과 대규모 실사용자 처리는 미검증이다. |
 | 직접 실험한 사이드 프로젝트·기술 공유 | [기능 단위 원본 커밋](../../docs/desk/integration.md), [공개 코드와 재현 절차](../../docs/desk/verification/README.md). 외부 오픈소스 프로젝트에 병합된 기여 이력은 별도 사항이다. |
 
 ## 수행 범위
 
-- 지원자가 Hugging Face Space를 만들고 배포 파일을 업로드했다. Codex가 배포 파일 대조와 공개 API 검증을 수행했다.
+- 지원자가 Hugging Face Space를 만들고 배포 파일을 업로드했다. Codex가 배포 파일 대조, 공개 API 검증, GPU 기록 재실행 검사 및 오류 주입 테스트를 수행했다.
 
 - 지원자가 [노트북](../../experiments/v22/FiveWhys_GPU.ipynb)을 직접 실행해 CPU와 Tesla T4 결과를 수집했다. [원본과 검산 방법](../../experiments/v22/GPU.md)
 - 지원자는 외부 참여자를 모집하고 피드백을 수집했다. AI 도움을 받아 검색 재정렬, 조건부 재검색, MCP 반환 검증, 요청 멱등성, Redis 작업 회수, 인용 집계·채점 검증 코드를 작성하고 테스트 및 수정한 뒤 기능별로 푸시했다. [원본 변경 목록](../../docs/desk/integration.md#변경-이력과-검증-기준)

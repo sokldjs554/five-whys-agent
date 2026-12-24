@@ -6,13 +6,19 @@
 
 [**제논 공고 17개 항목과 구현 대조**](scale/ha/GENOS.md) · [직접 구현한 여섯 기능의 변경 이력](docs/desk/integration.md) · [인용 오류 재현과 수정 검증](experiments/v25/CLAIMS.md)
 
-[**V25.7.1 · 공개 웹 ZeroGPU 연결과 원본 기록**](experiments/v25-runtime/zerogpu/README.md)　Render 워커 응답이 없는 상태에서 주문 504 조사 1건을 3.286초에 완료했습니다. Qwen 1회, 인용 7개를 확인했습니다. 익명 한도 초과와 저장 자료로 전환한 별도 사례도 기록했습니다.
+| 확인할 내용 | 코드와 실행 근거 |
+|---|---|
+| 직접 작성하고 디버깅한 부분 | AI 도움을 받아 구현한 [검색 재정렬, LangGraph 재검색, MCP 반환 검증, HTTP 멱등성, Redis 회수, 인용 평가](docs/desk/integration.md)를 커밋과 테스트로 연결했습니다. |
+| 검증기가 잘못된 인용을 놓치면? | [Qwen 기록 3개](experiments/v25-runtime/zerogpu/README.md#인용-검증-실패를-재현하는-방법)로 LangGraph와 MCP를 다시 실행했습니다. 기존 수집기가 통과시킨 [오류 11종](tests/test_zerogpu_replay.py)을 모두 거부했습니다. |
+| 공개 운영과 격리 실험 | [V25.7.1 공개 조사](experiments/v25-runtime/zerogpu/README.md) · [이전 사용자 평가 20쌍](experiments/v24-paired/README.md) · [K3s 가상 머신 3대](experiments/v23/K3S.md) · [Kind 합성 부하와 처리 한계](scale/ha/LOAD.md) |
+
+**공개 웹 V25.7.1**　저장된 조사에서는 모델 호출 없이 인용 원문을 볼 수 있습니다. 새 조사에서는 Render 워커가 유휴 상태일 때 지원하는 세 유형에 ZeroGPU를 사용할 수 있습니다. 주문 504 개발자 점검 1건에서 Qwen 1회, 인용 7개, 서버 완료 3.286초를 기록했습니다. 무료 한도 초과와 저장 자료로 전환한 사례도 있습니다.
+
+## 버전별 검증
 
 [**V25.6 · 유휴 복귀와 CPU 서버 검증**](experiments/v25-runtime/HOSTING.md)　공개 경로에서 유휴 중 저장 근거 대조 5.45초, 복귀 후 별도 첫 Qwen 조사 20.24초, 다음 조사 2.42초가 걸렸습니다. 각 1회 측정했습니다. 별도 컨테이너에서 Qwen을 14회 호출해 재시작 전후 7개 유형의 답변과 인용 일치를 확인했습니다.
 
 [**V25.3 · 질문 범위 오류 수정과 응답 시간 검증**](experiments/v25-runtime/README.md)　설명 대상과 장애 서비스, 원복 효과, 상대 날짜를 구분했습니다. 수정에 사용한 합성 질문 20개는 17 → 20개, 수정 전에 따로 고정한 12개는 5 → 12개가 기준을 통과했습니다. 각 조건을 3회 반복했습니다.
-
-**빠른 확인**　먼저 저장된 조사의 인용 번호를 열어 로그와 배포 이력을 확인합니다. 공개 서비스의 **5 Whys 분석**에서 새 조사를 실행하면 가설과 시간순 근거를 비교할 수 있습니다. 무료 서버의 V25 첫 공개 점검은 137.11초가 걸렸습니다. 대기 중 보이는 원문은 예비 자료입니다. 저장된 사례는 격리 환경에서 실행한 Qwen 결과를 재생하며 새 모델 호출은 없습니다.
 
 [**V25 · 근거별 타임라인과 5 Whys**](experiments/v25/README.md) · [판정 기준](experiments/v25/evaluate.mjs) · [재현 스크립트](experiments/v25/replay.sh)
 
@@ -32,7 +38,7 @@ V25는 주문 장애 예제에서 배포와 여섯 종류의 로그를 시간순
 | 요청이 반복되거나 처리 중 워커가 교체되면? | [FastAPI 멱등성](src/fivewhys/desk/jobs.py) · [Redis Streams 작업 회수와 결과 저장](scale/ha/consumer.py) |
 | 같은 로그를 반복 인용하거나 잘못된 채점 결과가 오면? | [고유 로그 기준 집계](src/fivewhys/evaluation/harness.py) · [LLM 채점 검증](src/fivewhys/evaluation/judge.py) |
 
-**공개 웹 V25.3 · Qwen 워커 V21** [V25 공개 점검과 한계](experiments/v25/README.md#공개-배포-확인) · [여섯 기능의 적용 범위와 공개 검증 기록](deploy/v21/README.md) · [실시간 버전 확인](https://five-whys-ai.ykh13571.chatgpt.site/api/availability)
+**공개 웹 V25.7.1 · Render 워커 V21** [V25 공개 점검과 한계](experiments/v25/README.md#공개-배포-확인) · [여섯 기능의 적용 범위와 공개 검증 기록](deploy/v21/README.md) · [실시간 버전 확인](https://five-whys-ai.ykh13571.chatgpt.site/api/availability)
 
 **별도 실험**　[Qwen과 MiniLM을 연결한 뒤 임베딩 서버 중단·재시작 검증](docs/desk/verification/README.md) · [합성 벡터 10만 행까지 색인 검증](docs/desk/verification/vectors.json)
 

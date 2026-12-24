@@ -4,8 +4,12 @@
 
 1. 0:00–0:40　[저장된 조사](https://five-whys-ai.ykh13571.chatgpt.site/#examples/v25-timeline)에서 배포와 504 로그 인용을 연다. 원문 시각을 대조한다. 5 Whys의 가설과 시간순 관측값을 구분한다. 이 화면은 저장된 예제로, 워커가 꺼져 있어도 열린다.
 2. 0:40–1:15　[실습](https://five-whys-ai.ykh13571.chatgpt.site/practice)에서 심화를 고르고 가설과 추가로 확인할 증거를 적는다. 판단을 보류한 저장 기록과 비교한다.
-3. 1:15–2:10　[공개 조사](https://five-whys-ai.ykh13571.chatgpt.site/)에서 “주문 장애 504 원인을 5 Whys로 분석하고 시간순 타임라인도 보여 줘. (개발자 테스트)”를 한 번만 보낸다. 큐 순번·실제 단계·근거를 확인한다. 예비 로그와 최종 답변을 구분한다. [무료 서버 기동 실패 및 복구 기록](../../experiments/v25-runtime/README.md)을 참고한다. 첫 기동이 지연되면 조사 기록에서 나중에 연다. 공개 서버에는 자동 부하를 보내지 않는다.
-4. 2:10–3:00　[동일 부하 비교](results/pair.csv)의 sent·complete·pct429를 확인한다. [노드와 PVC](results/drain/events.jsonl)에서 evacuated와 pvc-restored를 찾고 [복제 손실](results/durability.jsonl)의 ha-disconnected와 ha-wait를 대조한다.
+3. 1:15–2:10　[공개 조사](https://five-whys-ai.ykh13571.chatgpt.site/)에서 “주문 장애 504 원인을 5 Whys로 분석하고 시간순 타임라인도 보여 줘. (개발자 테스트)”를 한 번만 보낸다. 큐 순번·실제 단계·근거를 확인한다. 예비 로그와 최종 답변을 구분한다. [GPU 조사와 저장 자료 대조의 차이](../../experiments/v25-runtime/zerogpu/README.md)를 확인한다. 첫 기동이 지연되면 조사 기록에서 나중에 연다. 공개 서버에는 자동 부하를 보내지 않는다.
+4. 2:10–3:00　[Qwen의 도구 선택과 MCP 결과](../../experiments/v25-runtime/zerogpu/gateway.json)에서 `choice`와 `plan`을 찾는다. [오류 주입 테스트](../../tests/test_zerogpu_replay.py)에서 존재하지 않는 인용 999를 거부하는지 확인한다. [로컬 재현](../../experiments/v25-runtime/zerogpu/README.md#인용-검증-실패를-재현하는-방법)은 현재 브랜치의 루트에서 실행한다.
+
+## 이전 V20 인프라 실험
+
+[동일 부하 비교](results/pair.csv)의 sent·complete·pct429를 확인한다. [노드와 PVC](results/drain/events.jsonl)에서 evacuated와 pvc-restored를 찾고 [복제 손실](results/durability.jsonl)의 ha-disconnected와 ha-wait를 대조한다.
 
 ## 모델 없이 원자료 검산
 

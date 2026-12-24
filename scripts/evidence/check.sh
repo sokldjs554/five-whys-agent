@@ -25,7 +25,7 @@ import sys
 
 cases = parse(sys.argv[1]).findall(".//testcase")
 counts = Counter(case.get("classname", "") for case in cases)
-minimum = {"tests.test_v25_grounding": 9, "tests.test_redis_recovery": 61, "tests.test_evaluation": 51, "tests.test_index_contracts": 8, "tests.test_mcp_tools": 110}
+minimum = {"tests.test_zerogpu_replay": 12, "tests.test_v25_grounding": 9, "tests.test_redis_recovery": 61, "tests.test_evaluation": 51, "tests.test_index_contracts": 8, "tests.test_mcp_tools": 110}
 missing = [name for name, number in minimum.items() if counts[name] < number]
 bad = [case.get("name") for case in cases
        if any(case.find(tag) is not None for tag in ("skipped", "error", "failure"))]
