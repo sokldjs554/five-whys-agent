@@ -18,7 +18,7 @@
 
 V25.6에서 16분 이상 요청을 보내지 않은 뒤 최근 100초간 워커 응답이 없는 것을 확인했다. 깨우기 요청이 기한을 넘겨 저장 근거를 대조했다. API 관찰자가 결과를 읽기까지는 6.42초가 걸렸다. 이어서 워커 응답이 확인된 후 별도 요청 두 건으로 실시간 경로를 검사했다. 세 건 모두 5단계 설명과 같은 인용 키 7개가 있었다. 처음 5.45초 안에 새 모델이 답한 것은 아니다. 20.243초는 별개 작업의 소요 시간으로 유휴 해제 시간을 포함하지 않으며 15초 목표를 초과했다.
 
-Hugging Face CPU Space는 계정 인증 대기 상태로 공개 서버에 연결하지 않았다. 아래 CPU 실측은 GitHub Actions에서 실행했다.
+Hugging Face 무료 계정에서 신규 Docker Space 생성이 제한되어 연결하지 않았다. 아래 Docker 실측은 GitHub Actions에서 실행했다.
 
 ## 공개 웹 V25.6의 처리 순서
 
@@ -55,7 +55,7 @@ bash experiments/v25-runtime/idle/replay.sh "$RUNNER_TEMP/rep-2"
 | 후보 | 확인한 제약과 판단 |
 |---|---|
 | [Render Free](https://render.com/docs/free) | 15분 동안 수신 요청이 없으면 중지될 수 있다. 기존 조사와 데이터 저장 경로는 유지한다. |
-| [Hugging Face CPU Basic](https://huggingface.co/docs/hub/spaces-gpus) | 2 vCPU, 16 GB, 기본 유휴 중지 기준 48시간. [Docker](https://huggingface.co/docs/hub/spaces-sdks-docker)로 같은 모델을 실행하기 적합하다. 임시 디스크에 운영 자료를 두지 않는다. |
+| [Hugging Face CPU Basic](https://huggingface.co/docs/hub/spaces-gpus) | CPU Basic은 시간당 하드웨어 요금이 0원이다. [신규 Docker Space는 개인 PRO 이상 필요](https://huggingface.co/docs/hub/spaces-overview). 무료 배포 대상에서 제외했다. |
 | [Koyeb Free](https://www.koyeb.com/docs/reference/instances) | 0.1 vCPU, 512 MB, 무수신 1시간 후 중지. 제공사가 운영 용도로 권장하지 않는다. |
 | [Railway Free](https://docs.railway.com/reference/pricing/plans) | 서비스당 0.5 GB, 1 vCPU 상한과 월 사용량 제한이 있다. |
 | [Cloud Run](https://cloud.google.com/run/pricing) | 무료 사용량을 넘으면 과금될 수 있다. 결제 연결을 진행하지 않았다. |
@@ -64,3 +64,11 @@ bash experiments/v25-runtime/idle/replay.sh "$RUNNER_TEMP/rep-2"
 | [Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | 일일 무료 한도가 있고 동일한 llama.cpp 모델 파일과 MCP 프로세스를 그대로 배포하는 방식과 다르다. |
 
 문서 조건과 직접 측정 결과를 구분했다. 위 후보 전체를 배포해 비교하지 않았다.
+
+## Gradio와 ZeroGPU 대안
+
+[공식 조건](https://huggingface.co/docs/hub/spaces-zerogpu)에 따르면 이메일을 인증하고 가입한 지 30일이 지난 정상 개인 계정은 무료로 ZeroGPU Space를 최대 2개 운영할 수 있다. 일일 할당량과 대기열이 있다. [업로드할 파일 세 개](../../deploy/gradio-space)와 [ZIP](../../deploy/five-whys-zerogpu.zip)을 제공한다. 압축을 풀고 Gradio Space 루트에 README.md, app.py, requirements.txt를 함께 올린다. 키나 운영 DB는 필요 없다.
+
+로컬에서 Gradio 5.49.1, Transformers 4.53.3, PyTorch 2.7.1 CPU, Python 3.12로 HTTP 조사 7건을 각각 1회 실행했다. ZeroGPU용 설정은 PyTorch 2.8.0이며 실제 GPU 배포 및 응답 시간은 미검증이다. 모델은 Qwen2.5-0.5B-Instruct이다. 기존 llama.cpp Q4_0과 가중치 정밀도 및 추론 엔진이 다르다. 세 글자의 조사 계획을 제약 디코딩하며 고정된 V21 코드에서 MCP 호출과 인용 검증을 수행한다.
+
+7건 모두 verified였다. 5건은 도구 계획과 답변, 인용이 같았다. demo1과 demo2에서는 기존 게이트웨이 로그 1913 대신 느린 SQL 로그 1690을 조회했다. 이 7건의 출력을 재사용한 84문항은 기존 검사 기준을 통과했지만 2문항에서 본문과 인용이 달랐다. 자동 판정 통과만으로 기존과 동일하다고 볼 수 없다. 운영 서버는 그대로 유지했다.
