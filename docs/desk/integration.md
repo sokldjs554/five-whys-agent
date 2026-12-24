@@ -17,7 +17,7 @@
 
 ## 공개 배포 이후 검증
 
-[격리 환경 재현과 실패 사례](verification/README.md)에서 모델·MCP 경계와 벡터 저장소 검사 11건을 추가했다. 현재 전체 검사 하한은 620건이다. 아래 609건은 최초 통합 당시의 결과다.
+[격리 환경 재현과 실패 사례](verification/README.md)에서 모델·MCP 경계와 벡터 저장소 검사 11건을 추가했다. V25에서 [문장별 근거 회귀 검사](../../experiments/v25/CLAIMS.md) 9건을 추가했다. 현재 전체 검사 하한은 629건이다. 아래 609건은 최초 통합 당시의 결과다.
 
 ## 결과를 읽는 법
 
@@ -50,10 +50,10 @@ python -m pytest -o addopts='' -q -rs tests/test_redis_recovery.py
 python -m pytest -o addopts='' -q tests/test_desk_engine.py -k historical_retry
 ```
 
-기존 CI의 Redis 서비스 컨테이너만으로는 테스트가 별도 프로세스를 띄울 실행 파일과 게이트웨이 모듈이 준비되지 않았다. 로컬에서 Node 모듈이 없는 상태로 복구 테스트 한 건의 건너뛰기를 재현했다. [새 워크플로](../../.github/workflows/incident-desk.yml)는 두 의존성을 설치한 뒤 JUnit에서 전체 620건, Redis 61건, 평가 51건의 하한과 건너뛰기 0건을 검사한다. Actions의 `desk-junit` 아티팩트에서 개별 결과를 확인할 수 있다.
+기존 CI의 Redis 서비스 컨테이너만으로는 테스트가 별도 프로세스를 띄울 실행 파일과 게이트웨이 모듈이 준비되지 않았다. 로컬에서 Node 모듈이 없는 상태로 복구 테스트 한 건의 건너뛰기를 재현했다. [새 워크플로](../../.github/workflows/incident-desk.yml)는 두 의존성을 설치한 뒤 JUnit에서 전체 629건, Redis 61건, 평가 51건, V25 근거 검사 9건의 하한과 건너뛰기 0건을 검사한다. Actions의 `desk-junit` 아티팩트에서 개별 결과를 확인할 수 있다.
 
 ## 배포 경계
 
-[공개 웹 V21과 Render 워커 V21](../../deploy/v21/README.md)이 위 여섯 경로를 사용한다. 워커는 [11d0f80](https://github.com/sokldjs554/five-whys-agent/commit/11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb)에 고정했다. 공개 HTTP 입구와 영구 기록은 기존 Sites와 D1에 둔다. 워커에서 FastAPI의 접수 로직과 Redis Streams의 소유권 검사를 재사용한다. 인용 집계는 자동으로 실행하고 추가 모델 검토는 사용자가 선택한다.
+[공개 웹 V25.7.1](../../experiments/v25-runtime/zerogpu/README.md)의 [Render 워커 V21 경로](../../deploy/v21/README.md)에서 여섯 기능을 연결했다. 유휴 시 일부 질문에 사용하는 ZeroGPU 분기는 Python 조사와 MCP를 실행한다. 이 분기에서 Render의 Redis 작업 회수까지 실행된다고 볼 수 없다. 워커는 [11d0f80](https://github.com/sokldjs554/five-whys-agent/commit/11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb)에 고정했다. 공개 HTTP 입구와 영구 기록은 기존 Sites와 D1에 둔다. 워커에서 FastAPI의 접수 로직과 Redis Streams의 소유권 검사를 재사용한다. 인용 집계는 자동으로 실행하고 추가 모델 검토는 사용자가 선택한다.
 
-[이전 V20.1 패키지 재구성](../../scripts/evidence/check-package.sh)은 당시 전용 커밋 4848706을 검증한다. 새 릴리스의 빌드 명령과 해시는 [V21 문서](../../deploy/v21/README.md)에서 확인할 수 있다.
+[이전 V20.1 패키지 재구성](../../scripts/evidence/check-package.sh)은 당시 전용 커밋 4848706을 검증한다. V21 워커의 빌드 명령과 해시는 [V21 문서](../../deploy/v21/README.md)에서 확인할 수 있다.

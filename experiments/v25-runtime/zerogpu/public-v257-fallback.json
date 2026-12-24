@@ -1,0 +1,41 @@
+{
+  "category_key": "dev",
+  "status": "answered",
+  "release": "V25",
+  "duration": 1.1700000762939453,
+  "queueMs": null,
+  "runnerVersion": "Sites",
+  "modelCalls": 0,
+  "evidenceOnly": true,
+  "connectionFailure": 502,
+  "cpuSpace": null,
+  "modelVersion": "edge-v1",
+  "zeroGPU": null,
+  "gpuDevice": null,
+  "weightsRevision": null,
+  "states": [
+    [
+      1.266,
+      "queued"
+    ],
+    [
+      2.737,
+      "answered"
+    ]
+  ],
+  "sources": [
+    "log:1913",
+    "log:1838",
+    "log:1749",
+    "log:1819",
+    "log:1690",
+    "change:2",
+    "log:2036"
+  ],
+  "why": 5,
+  "tools": [
+    "verified_source",
+    "scenario_index",
+    "verify"
+  ]
+}

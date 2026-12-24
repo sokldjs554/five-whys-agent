@@ -1,6 +1,6 @@
 # GenOS AI Engineer 공고 대조
 
-[현재 공고 17개 항목과 V21 구현 대조](../../scale/ha/GENOS.md) · [여섯 기능의 변경 이력](integration.md) · [모델 서빙 및 색인 성능](verification/README.md)
+[현재 공고 17개 항목과 V25 웹·V21 워커 대조](../../scale/ha/GENOS.md) · [여섯 기능의 변경 이력](integration.md) · [모델 서빙 및 색인 성능](verification/README.md)
 
 [초기 데스크 기준 대조표](https://github.com/sokldjs554/five-whys-agent/blob/aedfa7f310888ed3ab79bfe83bb3ca95958ec4c8/docs/desk/requirements.md)는 기능 통합 이전의 자료다.
 

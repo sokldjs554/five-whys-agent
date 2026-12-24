@@ -1,0 +1,90 @@
+--- a/worker/quality.mjs
++++ b/worker/quality.mjs
+@@ -4,6 +4,26 @@
+ const poolDoc = "2025-11-14-db-connection-pool",
+   cacheDoc = "2025-01-17-cache-stampede";
+ const advice = {
++  deploymentOutcome: [
++    "배포 이력은 확인했지만 롤백 실행 여부와 효과는 확인할 수 없습니다.",
++    "롤백 완료 시각과 전후 버전별 요청량, 지연과 오류율을 비교하세요.",
++    "해당 배포를 되돌린 시각과 전후 오류율이 있나요?",
++  ],
++  recoveryWindow: [
++    "이 예제의 로그 조회 범위는 7월 3일 14:00~14:15 KST입니다. 자료의 끝을 복구 시점으로 볼 수 없어 장애 지속 시간을 확정할 수 없습니다.",
++    "구간 전후의 성공률, 정상 응답 지연과 복구 선언을 대조하세요.",
++    "14:15 이후 정상화 여부를 확인할 수 있는 지표가 있나요?",
++  ],
++  schema: [
++    "느린 실행만으로 인덱스 존재 여부나 사용 여부를 단정할 수 없습니다.",
++    "장애 당시 스키마와 인덱스 목록, 동일한 조건의 EXPLAIN을 대조하세요.",
++    "당시 테이블 정의와 실행 계획을 볼 수 있나요?",
++  ],
++  onset: [
++    "검색된 한 시점만으로 최초 이상 시각과 서비스 간 발생 순서를 확정할 수 없습니다.",
++    "같은 시간대의 게이트웨이, 주문 서버, DB 기록을 시각순으로 정렬해 최초 경고와 오류를 구분하세요.",
++    "인용 시각보다 앞선 구간의 경고와 오류 로그가 있나요?",
++  ],
+   identifier: [
+     "요청 ID별 로그가 없어 해당 요청이 이 장애에 포함됐는지는 확인할 수 없습니다.",
+     "같은 요청 ID의 추적 로그와 발생 시각을 대조해 주세요.",
+@@ -241,11 +261,20 @@
+   )
+     return { hold: hold("conflict") };
+   if (time.live || time.wrong) return { hold: hold("time") };
+-  if (/롤백/.test(q)) return { hold: hold("deploy") };
++  const rollback = /롤백/.test(q);
++  if (rollback && !(order && /배포|릴리스|패치|로그/.test(q)))
++    return { hold: hold("deploy") };
++  const recovery = order && /정상화|복구|지속시간|몇분|얼마나오래/.test(q);
++  const onset = /최초|처음|가장먼저|제일먼저|어느구간에서시작/.test(q);
++  const indexQuestion = sql && /인덱스|색인/.test(q);
++  const audience = order && /고객|사용자/.test(q) && /공지|안내|설명|뭐라고/.test(q);
++  const prevention = order && /예방|재발방지|다시.{0,8}않|막으려/.test(q);
+   if (metric && !(independent && (order || pool || gateway)))
+     return { hold: hold(metric) };
+   if ((q.match(/v\d+(?:\.\d+)+/g) || []).some((v) => v !== "v2.4.0"))
+     return { hold: hold("evidence") };
++  if (recovery && !metric && !rollback && !/로그|배포|원인|근거/.test(q))
++    return { hold: hold("recoveryWindow") };
+   const label = gateway
+     ? "게이트웨이"
+     : sql
+@@ -270,7 +299,14 @@
+   return {
+     kind: "order",
+     query,
+-    pending: metric ? [metric] : [],
++    audience, prevention,
++    pending: [
++      ...(rollback ? ["deploymentOutcome"] : []),
++      ...(recovery ? ["recoveryWindow"] : []),
++      ...(indexQuestion ? ["schema"] : []),
++      ...(onset ? ["onset"] : []),
++      ...(metric ? [metric] : []),
++    ],
+     symptom: gateway ? "gateway" : sql ? "sql" : pool ? "pool" : null,
+     time,
+   };
+@@ -457,6 +493,22 @@
+     });
+     adviceText =
+       "배포 전후의 실행 계획과 쿼리 p95, 요청량, 풀 대기 시간을 대조하세요. 이 예제에는 현재 운영 환경의 실시간 지표가 없습니다.";
++    if (plan.pending.includes("deploymentOutcome")) summary = "확인한 배포 기록과 롤백 판단에 필요한 자료";
++    if (plan.pending.includes("schema")) summary = "쿼리 관측과 인덱스 확인 범위";
++    if (plan.pending.includes("onset")) summary = "로그에서 확인한 시각과 최초 발생 여부";
++    if (plan.audience || plan.prevention) {
++      points.splice(0, points.length, {text: log.date + "에 " + observed, refs: ref(log)});
++      const adviceParts = [];
++      if (plan.audience) {
++        summary = "주문 장애 예제에 대한 고객 안내 초안";
++        adviceParts.push("고객 안내 초안 · 주문 처리 중 불편을 겪으셨다면 먼저 주문 내역을 확인해 주세요. 처리 상태가 불분명하면 다시 주문하기 전에 고객센터로 문의해 주세요. 현재 정상화나 개별 주문 성공 여부는 이 예제로 확인할 수 없습니다.");
++      }
++      if (plan.prevention) {
++        summary = plan.audience ? "고객 안내와 재발 방지 점검" : "재발 방지 점검 제안";
++        adviceParts.push("재발 방지 제안 · 배포 전 개발팀은 대표 주문 조회의 실행 계획과 응답 시간을 이전 버전과 비교하세요. 배포 후 운영팀은 풀 대기 시간과 오류율을 함께 관찰하세요. 실제 시행한 조치는 확인되지 않았습니다.");
++      }
++      adviceText = adviceParts.join(" ");
++    }
+   } else {
+     if (
+       src.length !== 2 ||

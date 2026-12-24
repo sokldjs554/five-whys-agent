@@ -2,19 +2,43 @@
 
 주문 장애를 한국어로 질문하면 Qwen이 조사 계획을 세우고 Python 에이전트가 MCP로 로그, 배포 이력과 과거 보고서를 조회합니다. 인용 번호로 원문을 열고, 근거가 부족하면 어떤 자료가 더 필요한지 확인할 수 있습니다.
 
-[**공개 서비스**](https://five-whys-ai.ykh13571.chatgpt.site/) · [**저장된 조사 바로 열기**](https://five-whys-ai.ykh13571.chatgpt.site/#examples/qwen-after-reply-0) · [**실습**](https://five-whys-ai.ykh13571.chatgpt.site/practice) · [**3분 시연**](../scale/ha/REPRODUCE.md)
+[**공개 서비스**](https://five-whys-ai.ykh13571.chatgpt.site/) · [**저장된 조사 바로 열기**](https://five-whys-ai.ykh13571.chatgpt.site/#examples/v25-timeline) · [**실습**](https://five-whys-ai.ykh13571.chatgpt.site/practice) · [**3분 시연 순서**](../scale/ha/REPRODUCE.md)
+
+[**제논 공고 17개 항목과 구현 대조**](../scale/ha/GENOS.md) · [직접 구현한 여섯 기능의 변경 이력](../docs/desk/integration.md) · [인용 오류 재현과 수정 검증](../experiments/v25/CLAIMS.md)
+
+| 확인할 내용 | 코드와 실행 근거 |
+|---|---|
+| 직접 작성하고 디버깅한 부분 | AI 도움을 받아 구현한 [검색 재정렬, LangGraph 재검색, MCP 반환 검증, HTTP 멱등성, Redis 회수, 인용 평가](../docs/desk/integration.md)를 커밋과 테스트로 연결했습니다. |
+| 검증기가 잘못된 인용을 놓치면? | [Qwen 기록 3개](../experiments/v25-runtime/zerogpu/README.md#인용-검증-실패를-재현하는-방법)로 LangGraph와 MCP를 다시 실행했습니다. 기존 수집기가 통과시킨 [오류 11종](../tests/test_zerogpu_replay.py)을 모두 거부했습니다. |
+| 공개 운영과 격리 실험 | [V25.7.1 공개 조사](../experiments/v25-runtime/zerogpu/README.md) · [이전 사용자 평가 20쌍](../experiments/v24-paired/README.md) · [K3s 가상 머신 3대](../experiments/v23/K3S.md) · [Kind 합성 부하와 처리 한계](../scale/ha/LOAD.md) |
+
+**공개 웹 V25.7.1**　저장된 조사에서는 모델 호출 없이 인용 원문을 볼 수 있습니다. 새 조사에서는 Render 워커가 유휴 상태일 때 지원하는 세 유형에 ZeroGPU를 사용할 수 있습니다. 주문 504 개발자 점검 1건에서 Qwen 1회, 인용 7개, 서버 완료 3.286초를 기록했습니다. 무료 한도 초과와 저장 자료로 전환한 사례도 있습니다.
+
+## 버전별 검증
+
+[**V25.6 · 유휴 복귀와 CPU 서버 검증**](../experiments/v25-runtime/HOSTING.md)　공개 경로에서 유휴 중 저장 근거 대조 5.45초, 복귀 후 별도 첫 Qwen 조사 20.24초, 다음 조사 2.42초가 걸렸습니다. 각 1회 측정했습니다. 별도 컨테이너에서 Qwen을 14회 호출해 재시작 전후 7개 유형의 답변과 인용 일치를 확인했습니다.
+
+[**V25.3 · 질문 범위 오류 수정과 응답 시간 검증**](../experiments/v25-runtime/README.md)　설명 대상과 장애 서비스, 원복 효과, 상대 날짜를 구분했습니다. 수정에 사용한 합성 질문 20개는 17 → 20개, 수정 전에 따로 고정한 12개는 5 → 12개가 기준을 통과했습니다. 각 조건을 3회 반복했습니다.
+
+[**V25 · 근거별 타임라인과 5 Whys**](../experiments/v25/README.md) · [판정 기준](../experiments/v25/evaluate.mjs) · [재현 스크립트](../experiments/v25/replay.sh)
+
+V25는 주문 장애 예제에서 배포와 여섯 종류의 로그를 시간순으로 보여 줍니다. 별도 합성 질문 12개 중 기준 충족은 V24 4건, V25 첫 검사 10건이었습니다. 실패 두 건을 수정한 뒤 새로 작성한 10개는 V24 3건, V25 10건이었습니다. V25의 사용자 만족도는 아직 측정하지 않았습니다.
+
+[**V24 재평가 20쌍**](../experiments/v24-paired/README.md) · [집계 검산](../experiments/v24-paired/verify.py) · [Qwen 합성 질문 실험](../experiments/v24/README.md)
+
+같은 질문의 전체 만족도는 **2.60 → 2.85 / 5**였습니다. 3건 상승, 16건 유지, 1건 하락했습니다. 상승은 개선에 참고한 질문에서만 관찰됐습니다. 따로 남겨 둔 8건은 2.50 → 2.38로 일반화 효과를 확인하지 못했습니다.
 
 [**ZeroGPU 공개 시연**](https://huggingface.co/spaces/ghqrh/five-whys-router) · [**실측 응답과 한도 오류**](../experiments/v23/ZEROGPU.md)
 
 공개 Gradio API에서 Qwen과 MiniLM으로 첫 조사 도구를 선택합니다. GPU 응답 3건을 확인했고 네 번째 호출은 비로그인 한도에 걸렸습니다. 실제 사고 조사와 피드백은 위 공개 서비스에서 이용할 수 있습니다.
 
-[**신규 외부 평가 참여**](https://five-whys-ai.ykh13571.chatgpt.site/participate?wave=21b) · [**공개 로그 8종 검증**](../experiments/v22/README.md) · [**Colab T4 실측과 원본**](../experiments/v22/GPU.md) · [실행 노트북](../experiments/v22/FiveWhys_GPU.ipynb)
+[**공개 로그 8종 검증**](../experiments/v22/README.md) · [**Colab T4 실측과 원본**](../experiments/v22/GPU.md) · [실행 노트북](../experiments/v22/FiveWhys_GPU.ipynb)
 
 Colab에서 Qwen의 첫 도구 선택을 측정했습니다. 예열 후 단건 HTTP 중앙값은 CPU FP32 808.5ms, T4 FP16 40.7ms였습니다. 첫 T4 요청은 6.99초였고, 두 환경 모두 합성 질문 4개 중 2개에서 올바른 도구를 골랐습니다.
 
 [**K3s 가상머신 3대 실행**](../experiments/v23/K3S.md) · [**한국어 첫 도구 선택 실험**](../experiments/v23/README.md) · [**기존 평가 10쌍과 신규 평가 방법**](../experiments/v23/STUDY.md)
 
-V23 격리 실험에서는 한 GitHub 러너의 KVM 게스트 3대에서 Qwen 조사를 실행했습니다. [워커 VM을 세 차례 정지](https://github.com/sokldjs554/five-whys-agent/actions/runs/50742578446)했을 때 다른 워커가 정지 중 요청 3건을 처리했고, 재개 후 12~13초에 새 조사 응답을 확인했습니다. 별도 CPU 합성 평가에서 한국어 지시와 후보 제한을 적용한 Qwen은 90개 중 40개를 맞혔고, 규칙과 검색을 결합하면 82개를 맞혔습니다. 추가 45개 중 결합 방식은 35개를 맞혔습니다. 공개 서비스는 V21을 유지합니다.
+V23 격리 실험에서는 한 GitHub 러너의 KVM 게스트 3대에서 Qwen 조사를 실행했습니다. [워커 VM을 세 차례 정지](https://github.com/sokldjs554/five-whys-agent/actions/runs/50742578446)했을 때 다른 워커가 정지 중 요청 3건을 처리했고, 재개 후 12~13초에 새 조사 응답을 확인했습니다. 별도 CPU 합성 평가에서 한국어 지시와 후보 제한을 적용한 Qwen은 90개 중 40개를 맞혔고, 규칙과 검색을 결합하면 82개를 맞혔습니다. 추가 45개 중 결합 방식은 35개를 맞혔습니다. 이 실험 당시 공개 웹은 V21이었습니다.
 
 ## 통합 코드와 검증 결과
 
@@ -26,7 +50,7 @@ V23 격리 실험에서는 한 GitHub 러너의 KVM 게스트 3대에서 Qwen �
 | 요청이 반복되거나 처리 중 워커가 교체되면? | [FastAPI 멱등성](../src/fivewhys/desk/jobs.py) · [Redis Streams 작업 회수와 결과 저장](../scale/ha/consumer.py) |
 | 같은 로그를 반복 인용하거나 잘못된 채점 결과가 오면? | [고유 로그 기준 집계](../src/fivewhys/evaluation/harness.py) · [LLM 채점 검증](../src/fivewhys/evaluation/judge.py) |
 
-**공개 웹과 Qwen 워커 모두 V21을 사용합니다.** [여섯 기능의 적용 범위와 공개 검증 기록](../deploy/v21/README.md) · [실시간 버전 확인](https://five-whys-ai.ykh13571.chatgpt.site/api/availability)
+**공개 웹 V25.7.1 · Render 워커 V21** [V25 공개 점검과 한계](../experiments/v25/README.md#공개-배포-확인) · [여섯 기능의 적용 범위와 공개 검증 기록](../deploy/v21/README.md) · [실시간 버전 확인](https://five-whys-ai.ykh13571.chatgpt.site/api/availability)
 
 **별도 실험**　[Qwen과 MiniLM을 연결한 뒤 임베딩 서버 중단·재시작 검증](../docs/desk/verification/README.md) · [합성 벡터 10만 행까지 색인 검증](../docs/desk/verification/vectors.json)
 

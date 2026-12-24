@@ -1,0 +1,99 @@
+{
+  "before": {
+    "release": "V25",
+    "build": "V25.1",
+    "evidenceRevision": "11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb",
+    "db": true,
+    "workerRecent": true
+  },
+  "start": 1798013817.2278287,
+  "sample": "warm",
+  "poll": [
+    [
+      0.995,
+      [
+        "queued",
+        1,
+        true,
+        false,
+        []
+      ]
+    ],
+    [
+      2.541,
+      [
+        "running",
+        null,
+        null,
+        null,
+        [
+          "progress",
+          "progress"
+        ]
+      ]
+    ],
+    [
+      4.082,
+      [
+        "answered",
+        null,
+        null,
+        null,
+        [
+          "plan_calls",
+          "list_change_events",
+          "search_logs",
+          "search_past_incidents",
+          "scenario_index",
+          "verify"
+        ]
+      ]
+    ]
+  ],
+  "briefSeconds": 0.584,
+  "ids": [
+    1690,
+    1819,
+    1913
+  ],
+  "observed": 4.082,
+  "release": "V25",
+  "category_key": "dev",
+  "status": "answered",
+  "modelCalls": 1,
+  "runnerVersion": "V21",
+  "duration": 3.2060000896453857,
+  "queueMs": 1222,
+  "model": "qwen2.5-0.5b-instruct",
+  "cached": null,
+  "timings": {
+    "claimMs": 272.58,
+    "queueMs": 1222,
+    "wakeLagMs": 1102,
+    "sinceImportMs": 58367.62,
+    "modelInitMs": 0,
+    "inferenceMs": 1428.14,
+    "mcpInitMs": 0,
+    "mcpConnectMs": 2.8,
+    "searchMs": 194.62,
+    "verifyMs": 0.39,
+    "prepareMs": 0.23,
+    "initWaitMs": 0,
+    "progressMs": 428.5,
+    "promptMs": 323.796,
+    "decodeMs": 1097.125,
+    "mcpWaitMs": 0,
+    "workerMs": 1727.08
+  },
+  "why": 5,
+  "timeline": 7,
+  "refs": [
+    "log:1913",
+    "log:1838",
+    "log:1749",
+    "log:1819",
+    "log:1690",
+    "change:2",
+    "log:2036"
+  ]
+}

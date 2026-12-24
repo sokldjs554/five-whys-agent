@@ -1,0 +1,38 @@
+--- v25/insight.mjs
++++ v25/insight.mjs
+@@ -21,16 +21,7 @@
+   const gap =
+     /(배포|릴리스|출시)/.test(q) &&
+     /첫|최초|처음|까지|간격|경과|얼마나|몇분/.test(q);
+-  // A style constraint negates jargon, not the incident. Preserve any separate denial.
+-  const restored =
+-    /정상(?:상태)?(?:으로|을|이|로)(?:다시)?(?:돌아|회복|복귀|되)|(?:장애|지연|오류|문제)(?:가|이|는|은)?(?:해소|끝나|끝난|종료|풀린|사라진)/.test(
+-      q,
+-    );
+-  let scoped = raw.replace(
+-    /(?:전문|기술|어려운)?\s*(?:용어|은어|약어|전문어)\s*(?:를|을)?\s*없이/g,
+-    " 쉽게 ",
+-  );
+-  if (restored) scoped += " 복구";
++  let scoped = raw;
+   if (gateway)
+     scoped = scoped.replace(
+       /(^|\s)(?:뒷단|뒤쪽|후단|상류|업스트림)\s*(?:서버|서비스)/g,
+@@ -50,7 +41,7 @@
+   const target =
+     order || pool || plan.symptom === "gateway" || plan.symptom === "sql";
+   if (!target) return plan;
+-  const recovery = restored || /정상화|복구|지속시간|얼마나오래/.test(q);
++  const recovery = /정상화|복구|지속시간|얼마나오래/.test(q);
+   if (
+     recovery &&
+     !/원인|증거|배포|조회기록|장애로그|언제부터|시작|처음|최초/.test(q)
+@@ -74,7 +65,7 @@
+         q,
+       ),
+     simple:
+-      /쉽게|쉬운|비전공|비개발|개발자가아|어려운말|(?:용어|은어|약어|전문어)(?:를|을)?없이|무슨뜻|504(?:오류|에러|코드)?(?:가|는|란|의|이)?(?:뭐|뜻|의미)/.test(
++      /쉽게|쉬운|비전공|비개발|개발자가아|어려운말|용어없이|무슨뜻|504(?:오류|에러|코드)?(?:가|는|란|의|이)?(?:뭐|뜻|의미)/.test(
+         q,
+       ),
+     prevent:

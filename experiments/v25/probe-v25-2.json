@@ -1,0 +1,143 @@
+[
+  {
+    "case": 1,
+    "kind": "simple",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "log:1913",
+      "log:1690",
+      "log:1819"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 2,
+    "kind": "simple",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "log:1913",
+      "log:1690",
+      "log:1819"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 3,
+    "kind": "recovery",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 4,
+    "kind": "recovery",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 5,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 6,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 7,
+    "kind": "hold",
+    "pass": true,
+    "status": "held",
+    "partial": false,
+    "calls": 0,
+    "valid": true,
+    "keys": [],
+    "unused": 0
+  },
+  {
+    "case": 8,
+    "kind": "timeline",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1690",
+      "log:1749",
+      "log:1819",
+      "log:1838",
+      "log:1913",
+      "log:2036"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 9,
+    "kind": "why",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "log:1913",
+      "log:1838",
+      "log:1749",
+      "log:1819",
+      "log:1690",
+      "change:2"
+    ],
+    "unused": 0
+  },
+  {
+    "case": 10,
+    "kind": "gap",
+    "pass": true,
+    "status": "answered",
+    "partial": false,
+    "calls": 1,
+    "valid": true,
+    "keys": [
+      "change:2",
+      "log:1690",
+      "log:1749",
+      "log:1819",
+      "log:1838",
+      "log:1913",
+      "log:2036"
+    ],
+    "unused": 0
+  }
+]

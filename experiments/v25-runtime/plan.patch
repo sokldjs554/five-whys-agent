@@ -1,0 +1,48 @@
+--- a/deploy/v21/backend/hosted.py
++++ b/deploy/v21/backend/hosted.py
+@@ -213,6 +213,10 @@
+         raise
+
+
++from plans import Plans
++menu_cache = Plans()
++
++
+ def run(job, report, timings=None):
+     global generation_served
+     if timings is None:
+@@ -245,7 +249,17 @@
+     plan = prepare(job, MODEL)
+     timings["prepareMs"] = ms(t)
+     answer = None
+-    if plan:
++    key = menu_cache.key(job, plan, os.getenv("RENDER_GIT_COMMIT"))
++    hit = menu_cache.get(key)
++    if hit:
++        # Re-validate the recorded choice through the same CompactPlanner.
++        # This is replay, with no inference, usage or model request ID.
++        model, choice = hit
++        report("검증된 조사 계획 재사용", "로그와 문서를 다시 조회합니다.")
++        answer = dict(elapsed=0, completion=dict(
++            model=model, id=None, usage=dict(prompt_tokens=0,completion_tokens=0),
++            choices=[dict(message=dict(content=choice),finish_reason="stop")]))
++    elif plan:
+         t = time.perf_counter()
+         try:
+             timings["stage"] = "model_init"
+@@ -301,6 +315,15 @@
+     with mcp_lock:
+         timings["mcpWaitMs"] = ms(t)
+         result = asyncio.run(resolve(request, timings, report))
++    timings["planHit"] = hit is not None
++    if hit:
++        result["modelCalls"] = 0
++        for step in result.get("steps", []):
++            if step.get("tool") == "plan_calls":
++                step.update(ms=0, title="검증된 조사 계획 재사용", detail="새 추론 없음")
++                step["data"].update(model_calls=0, model_usage={"replayed": True, "choice": choice})
++    elif key and answer:
++        menu_cache.remember(key, answer["completion"], result)
+     timings["stage"] = "complete"
+     if result.get("reason") in ("model_error", "timeout", "tool_error"):
+         result.update(status="failed", advice="잠시 후 다시 조사해 주세요.")

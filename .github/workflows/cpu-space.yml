@@ -1,0 +1,21 @@
+name: "CPU Space • real Qwen restart check"
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['deploy/cpu-space/**', '.github/workflows/cpu-space.yml']
+  push:
+    branches: [proof/genos-v25-final]
+    paths: ['deploy/cpu-space/**', '.github/workflows/cpu-space.yml']
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build, run, restart and compare synthetic citations
+        run: bash deploy/cpu-space/smoke.sh

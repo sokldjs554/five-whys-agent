@@ -1,0 +1,8 @@
+transformers==4.53.3
+huggingface-hub>=0.34,<1
+safetensors>=0.4.3
+torch==2.8.0
+langgraph==1.2.24
+mcp==1.30.0
+anthropic>=0.40
+numpy>=1.26,<3
