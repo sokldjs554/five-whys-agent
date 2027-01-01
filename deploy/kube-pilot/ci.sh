@@ -3,7 +3,11 @@ set -euo pipefail
 cd "$(dirname "$0")"
 k=(kubectl -n fw-isolated)
 trap '"${k[@]}" get events --sort-by=.lastTimestamp | tail -25; for c in assets api redis;do "${k[@]}" logs deploy/fw-lab -c "$c" --tail=25 || true;done' EXIT
-kind create cluster --name fw-isolated --wait 120s
+if [[ ${PLATFORM:-kind} == k3s ]]; then
+  source ./k3s-ci.sh
+else
+  kind create cluster --name fw-isolated --wait 120s
+fi
 kubectl get nodes
 bash install.sh ci | tee /tmp/first
 "${k[@]}" logs deploy/fw-lab -c assets | tail -8

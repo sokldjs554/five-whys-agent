@@ -3,7 +3,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 case "${1:-}" in
   ci)
-    [[ $(kubectl config current-context) == kind-fw-isolated ]]
+    [[ ${GITHUB_ACTIONS:-} == true && ${RUNNER_ENVIRONMENT:-} == github-hosted ]]
+    [[ $(kubectl config current-context) =~ ^(kind-fw-isolated|fw-k3s-isolated)$ ]]
     kubectl create namespace fw-isolated
     k=(kubectl -n fw-isolated)
     sed '/^        runAsNonRoot: true/a\        runAsUser: 1002370000\n        fsGroup: 1002370000' lab.yaml >local.yaml
@@ -11,7 +12,8 @@ case "${1:-}" in
   sandbox)
     ns=$(oc project -q)
     host=$(oc whoami --show-server)
-    [[ "$ns" == *-dev && "$host" =~ ^https://api\.[a-zA-Z0-9.-]+\.openshiftapps\.com:6443$ ]] || { echo 'Use only a Red Hat Developer Sandbox -dev project.'; exit 2; }
+    console=$(oc whoami --show-console 2>/dev/null || true)
+    [[ "$ns" == *-dev && ( "$host" =~ ^https://api\.[a-zA-Z0-9.-]+\.openshiftapps\.com:6443$ || "$console" =~ ^https://console-openshift-console\.apps\.[a-zA-Z0-9.-]+\.openshiftapps\.com/?$ ) ]] || { echo 'Use only a Red Hat Developer Sandbox -dev project.'; exit 2; }
     k=(oc -n "$ns")
     file=lab.yaml;;
   *) echo 'Choose ci or sandbox'; exit 2;;

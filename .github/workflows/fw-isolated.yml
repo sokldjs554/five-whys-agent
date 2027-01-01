@@ -10,6 +10,12 @@ jobs:
   proof:
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [kind, k3s]
+    env:
+      PLATFORM: ${{ matrix.platform }}
     timeout-minutes: 24
     steps:
       - uses: actions/checkout@v5
