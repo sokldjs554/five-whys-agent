@@ -1,0 +1,19 @@
+name: Isolated Kubernetes Qwen pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [lab/openshift-free-isolated]
+    paths: [deploy/kube-pilot/**, .github/workflows/fw-isolated.yml]
+permissions:
+  contents: read
+jobs:
+  proof:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Real Qwen, Redis, citation checks and Pod recovery
+        run: bash deploy/kube-pilot/ci.sh
