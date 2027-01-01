@@ -1,0 +1,68 @@
+{
+  "164536001863": [
+    "2027-01-01T11:45:41.4838036Z fw-isolated-control-plane   Ready    control-plane   23s   v1.37.0",
+    "2027-01-01T11:45:41.8653627Z deployment.apps/fw-lab created",
+    "2027-01-01T11:46:28.4903307Z deployment \"fw-lab\" successfully rolled out",
+    "2027-01-01T11:46:28.5445715Z pod/fw-lab-7bd59f4896-ws7pm   2/2     Running   0          47s",
+    "2027-01-01T11:46:28.5447668Z persistentvolumeclaim/fw-lab-assets   Bound    pvc-27dd0fd8-c6d3-4d1f-bf7c-70cab4d9ee56   3Gi        RWO            standard       <unset>                 47s",
+    "2027-01-01T11:46:30.6610578Z {\"boot\": \"9e791bce5168\", \"source\": \"11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb\", \"model\": \"qwen2.5-0.5b-instruct\", \"calls\": 1, \"checked\": 3, \"citations\": [\"change:2\", \"doc:2025-11-14-db-connection-pool:6fc2881d21\", \"log:1913\"], \"inferenceMs\": 735.49, \"elapsedMs\": 1718, \"dispatch\": \"redis-streams\", \"status\": \"answered\"}",
+    "2027-01-01T11:46:35.4923959Z deployment \"fw-lab\" successfully rolled out",
+    "2027-01-01T11:46:35.6384792Z readyAfterSeconds=5",
+    "2027-01-01T11:46:35.6826711Z asset-cache verified",
+    "2027-01-01T11:46:37.3786057Z {\"boot\": \"2e6e3faa82df\", \"source\": \"11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb\", \"model\": \"qwen2.5-0.5b-instruct\", \"calls\": 1, \"checked\": 3, \"citations\": [\"change:2\", \"doc:2025-11-14-db-connection-pool:6fc2881d21\", \"log:1913\"], \"inferenceMs\": 724.9, \"elapsedMs\": 1498, \"dispatch\": \"redis-streams\", \"status\": \"answered\"}",
+    "2027-01-01T11:46:37.3916324Z verifiedAfterSeconds=7",
+    "2027-01-01T11:46:37.4062707Z New process, same citation IDs, two independent synthetic investigations.",
+    "2027-01-01T11:46:37.5065456Z asset-cache verified"
+  ],
+  "164537007306": [
+    "2027-01-01T11:48:40.8539062Z fw-isolated-control-plane   Ready    control-plane   24s   v1.37.0",
+    "2027-01-01T11:48:41.2959846Z deployment.apps/fw-lab created",
+    "2027-01-01T11:49:38.0722560Z deployment \"fw-lab\" successfully rolled out",
+    "2027-01-01T11:49:38.1352602Z pod/fw-lab-7bd59f4896-6mrwc   2/2     Running   0          57s",
+    "2027-01-01T11:49:38.1354079Z persistentvolumeclaim/fw-lab-assets   Bound    pvc-646667fa-f663-436d-abef-2510b135625c   3Gi        RWO            standard       <unset>                 57s",
+    "2027-01-01T11:49:41.3117628Z {\"boot\": \"544043a8c563\", \"source\": \"11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb\", \"model\": \"qwen2.5-0.5b-instruct\", \"calls\": 1, \"checked\": 3, \"citations\": [\"change:2\", \"doc:2025-11-14-db-connection-pool:6fc2881d21\", \"log:1913\"], \"inferenceMs\": 903.56, \"elapsedMs\": 2748, \"dispatch\": \"redis-streams\", \"status\": \"answered\"}",
+    "2027-01-01T11:49:46.0849972Z deployment \"fw-lab\" successfully rolled out",
+    "2027-01-01T11:49:46.2360446Z readyAfterSeconds=5",
+    "2027-01-01T11:49:46.2918340Z asset-cache verified",
+    "2027-01-01T11:49:48.3528661Z {\"boot\": \"ebefe0fbdb3d\", \"source\": \"11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb\", \"model\": \"qwen2.5-0.5b-instruct\", \"calls\": 1, \"checked\": 3, \"citations\": [\"change:2\", \"doc:2025-11-14-db-connection-pool:6fc2881d21\", \"log:1913\"], \"inferenceMs\": 901.65, \"elapsedMs\": 1825, \"dispatch\": \"redis-streams\", \"status\": \"answered\"}",
+    "2027-01-01T11:49:48.3646108Z verifiedAfterSeconds=7",
+    "2027-01-01T11:49:48.3806141Z New process, same citation IDs, two independent synthetic investigations.",
+    "2027-01-01T11:49:48.4798109Z asset-cache verified"
+  ],
+  "164537007552": [
+    "2027-01-01T11:47:58.7843950Z fw-k3s version v1.37.4+k3s1 (75430119)",
+    "2027-01-01T11:48:05.1634184Z Error from server (NotFound): deployments.apps \"local-path-provisioner\" not found"
+  ],
+  "164537308964": [
+    "2027-01-01T11:48:51.8515845Z fw-k3s version v1.37.4+k3s1 (75430119)",
+    "2027-01-01T11:49:07.6492924Z deployment \"local-path-provisioner\" successfully rolled out",
+    "2027-01-01T11:49:08.5974333Z runnervmdxvd2   Ready    control-plane   9s    v1.37.4+k3s1",
+    "2027-01-01T11:49:09.5872293Z deployment.apps/fw-lab created",
+    "2027-01-01T11:49:57.1392473Z deployment \"fw-lab\" successfully rolled out",
+    "2027-01-01T11:49:57.1964030Z pod/fw-lab-7bd59f4896-hpngg   2/2     Running   0          48s",
+    "2027-01-01T11:49:57.1966477Z persistentvolumeclaim/fw-lab-assets   Bound    pvc-aa5daccb-ee63-4f0a-b55c-c942cac7e937   3Gi        RWO            local-path     <unset>                 48s",
+    "2027-01-01T11:50:00.5352992Z {\"boot\": \"49d01e56df18\", \"source\": \"11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb\", \"model\": \"qwen2.5-0.5b-instruct\", \"calls\": 1, \"checked\": 3, \"citations\": [\"change:2\", \"doc:2025-11-14-db-connection-pool:6fc2881d21\", \"log:1913\"], \"inferenceMs\": 1385.1, \"elapsedMs\": 2871, \"dispatch\": \"redis-streams\", \"status\": \"answered\"}",
+    "2027-01-01T11:50:05.1486279Z deployment \"fw-lab\" successfully rolled out",
+    "2027-01-01T11:50:05.3063901Z readyAfterSeconds=5",
+    "2027-01-01T11:50:05.3661513Z asset-cache verified",
+    "2027-01-01T11:50:08.2097717Z {\"boot\": \"5aaba186e9fd\", \"source\": \"11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb\", \"model\": \"qwen2.5-0.5b-instruct\", \"calls\": 1, \"checked\": 3, \"citations\": [\"change:2\", \"doc:2025-11-14-db-connection-pool:6fc2881d21\", \"log:1913\"], \"inferenceMs\": 1363.76, \"elapsedMs\": 2535, \"dispatch\": \"redis-streams\", \"status\": \"answered\"}",
+    "2027-01-01T11:50:08.2226365Z verifiedAfterSeconds=8",
+    "2027-01-01T11:50:08.2424999Z New process, same citation IDs, two independent synthetic investigations.",
+    "2027-01-01T11:50:08.3563231Z asset-cache verified"
+  ],
+  "164537309281": [
+    "2027-01-01T11:49:34.3550186Z fw-isolated-control-plane   Ready    control-plane   24s   v1.37.0",
+    "2027-01-01T11:49:34.8015268Z deployment.apps/fw-lab created",
+    "2027-01-01T11:50:23.3585910Z deployment \"fw-lab\" successfully rolled out",
+    "2027-01-01T11:50:23.4095931Z pod/fw-lab-7bd59f4896-7h24z   2/2     Running   0          49s",
+    "2027-01-01T11:50:23.4098579Z persistentvolumeclaim/fw-lab-assets   Bound    pvc-95d8ecd0-9441-4210-a9a5-985bb3548292   3Gi        RWO            standard       <unset>                 49s",
+    "2027-01-01T11:50:26.0104160Z {\"boot\": \"4e7c6def1aed\", \"source\": \"11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb\", \"model\": \"qwen2.5-0.5b-instruct\", \"calls\": 1, \"checked\": 3, \"citations\": [\"change:2\", \"doc:2025-11-14-db-connection-pool:6fc2881d21\", \"log:1913\"], \"inferenceMs\": 1089.67, \"elapsedMs\": 2139, \"dispatch\": \"redis-streams\", \"status\": \"answered\"}",
+    "2027-01-01T11:50:30.3475430Z deployment \"fw-lab\" successfully rolled out",
+    "2027-01-01T11:50:30.4923316Z readyAfterSeconds=4",
+    "2027-01-01T11:50:30.5400777Z asset-cache verified",
+    "2027-01-01T11:50:32.6289163Z {\"boot\": \"33a5e5703602\", \"source\": \"11d0f807a9275caa420ffc8d9cf57b38a1eeb7eb\", \"model\": \"qwen2.5-0.5b-instruct\", \"calls\": 1, \"checked\": 3, \"citations\": [\"change:2\", \"doc:2025-11-14-db-connection-pool:6fc2881d21\", \"log:1913\"], \"inferenceMs\": 1066.12, \"elapsedMs\": 1851, \"dispatch\": \"redis-streams\", \"status\": \"answered\"}",
+    "2027-01-01T11:50:32.6407195Z verifiedAfterSeconds=6",
+    "2027-01-01T11:50:32.6552754Z New process, same citation IDs, two independent synthetic investigations.",
+    "2027-01-01T11:50:32.7518849Z asset-cache verified"
+  ]
+}
