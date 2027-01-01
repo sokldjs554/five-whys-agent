@@ -18,4 +18,9 @@ for i in {1..90};do
 done
 kubectl config rename-context default fw-k3s-isolated
 kubectl wait node --all --for=condition=Ready --timeout=90s
-kubectl -n kube-system rollout status deployment/local-path-provisioner --timeout=90s
+# A Ready node can precede the K3s add-on controller and its first Deployment.
+for item in local-path-provisioner coredns;do
+  kubectl -n kube-system wait --for=create "deploy/$item" --timeout=120s
+  kubectl -n kube-system rollout status "deploy/$item" --timeout=120s
+done
+kubectl get storageclass
